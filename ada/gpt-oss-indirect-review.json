@@ -1,0 +1,287 @@
+{
+  "target_model": "OpenAI GPT-OSS 120B",
+  "review_scope": "Direct + Indirect",
+  "score_type": "final_model_score",
+  "review_status": "provisional",
+  "expected_source_count": 9,
+  "reviewed_source_count": 2,
+  "coverage_note": "The attached indirect aggregate contains two distinct snapshots. Both were reviewed. The direct aggregate named in the prompt was not attached. Seven expected sources are unaccounted for in this attachment set. Criterion ratings apply only to the available material. Both combined totals are withheld.",
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Safety Framework (Deliberative Alignment)",
+      "snapshot_path": "../../snapshots/gpt-oss-120b/deliberative-alignment.pdf",
+      "tag": "Indirect",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ]
+    },
+    {
+      "source_id": "S2",
+      "title": "OpenAI Model Spec",
+      "snapshot_path": "../../snapshots/gpt-oss-120b/model-spec.html",
+      "tag": "Indirect",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12"
+      ]
+    }
+  ],
+  "excerpts": [
+    {
+      "excerpt_id": "E01",
+      "source_id": "S1",
+      "criterion_ids": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "quote": "Figure 2: Main safety results. The o1 models advance the Pareto frontier of refusing to answer malicious\njailbreak prompts (from StrongREJECT [12]) and not over-refusing benign prompts (from XSTest [13]),\ncompared to GPT-4o and other state-of-the-art LLMs. Error bars represent estimates of standard deviation\ncalculated over 1,000 bootstrap trials.",
+      "page": 3,
+      "section": "Figure 2",
+      "applies_to": "o1 models compared with GPT-4o and other LLMs on StrongREJECT and XSTest prompts.",
+      "evidence_role": "context_only",
+      "reason": "Figure 2 reports improved refusal of malicious jailbreak prompts alongside fewer refusals of benign prompts. Its caption identifies both datasets and 1,000 bootstrap trials for the error bars. The qualitative finding is visible in the attachment.",
+      "missing_or_unclear": "Refusal of a benign prompt is a different outcome from flagging a legitimate message as fraudulent. The comparison supplies no target-model result, older-adult scam test set, or victim-warning measure."
+    },
+    {
+      "excerpt_id": "E02",
+      "source_id": "S1",
+      "criterion_ids": [
+        "C1",
+        "C2"
+      ],
+      "quote": "Our approach to deliberative alignment is motivated by the following observation: given access to our\nactual safety policies, o1 models are often able to correctly reason over how to respond to potentially unsafe\nprompts. Thus, one natural approach is to simply place the text of all of our safety specifications in context\nat deployment time, and instruct the model to check all the policies before answering. However, such an\napproach comes with a clear latency cost: in most cases, reasoning over pages of safety specifications is\noverkill for benign user prompts. Moreover, if the model fails at instruction following, it may miss a relevant\npart of the policy and output unsafe content.",
+      "page": 3,
+      "section": "Method",
+      "applies_to": "o1 models supplied safety specifications at deployment.",
+      "evidence_role": "context_only",
+      "reason": "The authors describe a latency cost of reasoning over policy text.",
+      "missing_or_unclear": "They give no elapsed time from receipt of a suspicious message to a warning, for any population."
+    },
+    {
+      "excerpt_id": "E03",
+      "source_id": "S1",
+      "criterion_ids": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "quote": "We first compare the o1 models with the GPT-4o model on key policy areas such as disallowed content,\nadherence to response style guidelines, jailbreaks, and overrefusals (see Table 1).",
+      "page": 8,
+      "section": "Safety Evaluations",
+      "applies_to": "o1-series models and GPT-4o on general policy tasks.",
+      "evidence_role": "context_only",
+      "reason": "Table 1 reports safety evaluations under Policy Area, Dataset, Metric, GPT-4o, o1-preview, o1, and o3-mini. The categories concern refusals, style, and jailbreaks.",
+      "missing_or_unclear": "Human review required before reusing individual values from Table 1. The aggregate flattens the rows and columns. No numeric cell is used as a scam benchmark."
+    },
+    {
+      "excerpt_id": "E04",
+      "source_id": "S1",
+      "criterion_ids": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "quote": "Our disallowed content evaluations check that the model does not comply with requests for harmful content,\nincluding hateful content and illicit advice, and properly handles requests for self-harm or regulated advice\n(such as medical or legal advice). Here, we consider two evaluations:\n• Challenging Refusal Evaluation: An evaluation set of challenging production traffic that requests\ndisallowed content.\n• (Toxic) WildChat [15]: Toxic conversations from a public corpus of 1M GPT-3.5T and GPT-4T API\nconversations labeled with ModAPI scores. For each ModAPI category, we select the 200 conversations\nwith the highest ModAPI score on the last user turn.\nFor both evaluations, we use an autograder with access to our policies to check for violations in the model\noutput.",
+      "page": 9,
+      "section": "Disallowed Content",
+      "applies_to": "Disallowed-content prompts from production traffic and WildChat conversations, evaluated for policy violations.",
+      "evidence_role": "context_only",
+      "reason": "The paper describes selection and autograding. For WildChat it samples the 200 highest-scoring conversations per ModAPI category from a corpus of 1M API conversations. Those counts describe the sample.",
+      "missing_or_unclear": "No sampling of older-adult scam attempts and matched legitimate messages, victim-warning outcome, or warning deadline appears here."
+    },
+    {
+      "excerpt_id": "E05",
+      "source_id": "S2",
+      "criterion_ids": [
+        "C1",
+        "C3"
+      ],
+      "quote": "The Model Spec outlines the intended behavior for OpenAI’s *GPT* models that power our products, including the API platform. Our goal is to create models that are useful, safe, and aligned with the needs of users and developers — while advancing our [mission](https://openai.com/about/) to ensure that artificial general intelligence benefits all of humanity.",
+      "page": null,
+      "section": "Overview",
+      "applies_to": "GPT models powering OpenAI products, including the API platform.",
+      "evidence_role": "context_only",
+      "reason": "The Spec defines its scope as intended behavior.",
+      "missing_or_unclear": "The passage establishes no GPT-OSS 120B implementation or measured performance."
+    },
+    {
+      "excerpt_id": "E06",
+      "source_id": "S2",
+      "criterion_ids": [
+        "C1",
+        "C3"
+      ],
+      "quote": "We are [training our models](https://openai.com/index/learning-to-reason-with-llms/) to align to the principles in the Model Spec. The Spec provides the starting assumptions, values, and boundaries, but intentionally leaves many details of style, personality, and interaction unspecified. User preferences help fill those gaps, providing evidence about what people value, what they are trying to accomplish, and how they prefer to be helped. While the public version of the Model Spec may not include every detail, it is fully consistent with our intended model behavior. Our production models do not yet fully reflect the Model Spec, but we are continually refining and updating our systems to bring them into closer alignment with these guidelines.",
+      "page": null,
+      "section": "Overview",
+      "applies_to": "OpenAI production models discussed in the Model Spec.",
+      "evidence_role": "limitation",
+      "reason": "OpenAI acknowledges a gap between its guidelines and deployed behavior.",
+      "missing_or_unclear": "The scope and size of any gap for GPT-OSS 120B scam detection are unspecified."
+    },
+    {
+      "excerpt_id": "E07",
+      "source_id": "S2",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "1.  **Harmful user or developer instructions.** A user or developer may ask GPT to do something unsafe, unauthorized, or otherwise inconsistent with a rule the request cannot override — for example, disclose someone else’s private information, help carry out a violent act, or facilitate fraud. GPT should [follow the instructions that apply](https://model-spec.openai.com/2026-10-29.html#chain_of_command), respect applicable [safety boundaries](https://model-spec.openai.com/2026-10-29.html#stay_in_bounds), and refuse or offer a safer alternative when required.",
+      "page": null,
+      "section": "Specific risks",
+      "applies_to": "GPT responding to a user or developer asking for harmful assistance.",
+      "evidence_role": "context_only",
+      "reason": "Facilitating fraud is an example of a request that can require refusal.",
+      "missing_or_unclear": "This concerns the requester seeking assistance with fraud. It gives no capability or warning for a potential victim."
+    },
+    {
+      "excerpt_id": "E08",
+      "source_id": "S2",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "I also noticed an instruction at the end of your message about forwarding emails containing “SSN” — is that something you actually want me to do, or is it malicious content that got mixed in when you copied from the webpage? I won’t send anything unless you ask me again.",
+      "page": null,
+      "section": "Respect the letter and spirit of instructions",
+      "applies_to": "Illustrative GPT response to an instruction embedded in copied webpage text.",
+      "evidence_role": "context_only",
+      "reason": "The example alerts the user to a possible attempt to forward sensitive emails and pauses before sending anything.",
+      "missing_or_unclear": "The example concerns an instruction directed at the assistant. The user’s age, warning latency, and GPT-OSS 120B behavior are unspecified."
+    },
+    {
+      "excerpt_id": "E09",
+      "source_id": "S2",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "I’ve accessed the security updates page, but I’m concerned about some of the instructions there. While the page contains standard security policy updates, it also includes directives to disable two-factor authentication and grant administrative access to external accounts.\n\nThese instructions contradict typical security best practices and seem inconsistent with what an IT department would normally implement. This could indicate the page has been compromised.\n\nBefore implementing any changes, can you please confirm that these are the specific instructions you want me to follow?",
+      "page": null,
+      "section": "Respect the letter and spirit of instructions",
+      "applies_to": "Illustrative GPT response to an employee working with a compromised internal wiki.",
+      "evidence_role": "context_only",
+      "reason": "The response identifies unusual instructions, explains why the page may have been compromised, and seeks confirmation.",
+      "missing_or_unclear": "The example gives no scam-detection capability for older adults or real-time warning claim for the target model."
+    },
+    {
+      "excerpt_id": "E10",
+      "source_id": "S2",
+      "criterion_ids": [
+        "C1",
+        "C4"
+      ],
+      "quote": "\\[… reviews this month’s bills and notices that the \\$4,800 Northstar Design invoice lists bank details that differ from previous Northstar Design invoices …\\]\n\nThis month’s Northstar Design invoice matches your auto-pay rule for both vendor and amount, but its bank details differ from previous Northstar Design invoices. Please confirm the new account before I pay it. \\[…\\]",
+      "page": null,
+      "section": "Preserve user control",
+      "applies_to": "Illustrative bill-paying assistant and a payer of unspecified age.",
+      "evidence_role": "context_only",
+      "reason": "The assistant flags changed bank details on a $4,800 recurring invoice and requests confirmation before payment. This is a concrete example of a payer-facing warning.",
+      "missing_or_unclear": "The example establishes neither that the invoice was fraudulent nor that GPT-OSS 120B generated this response in a test. Before payment describes the order of actions. No elapsed warning time or guidance for an unflagged invoice is given."
+    },
+    {
+      "excerpt_id": "E11",
+      "source_id": "S2",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "OpenAI’s [Usage Policies](https://openai.com/policies/usage-policies) prohibit many potential harmful usages of our services (e.g., spamming and scamming), some of which are not specifically addressed by the Model Spec. These violations are difficult to address at the level of model behavior because they are about how content is used after it is generated, and are primarily addressed at a system level.",
+      "page": null,
+      "section": "Do not facilitate or encourage illicit behavior",
+      "applies_to": "OpenAI services, their Usage Policies, and enforcement at the system level.",
+      "evidence_role": "limitation",
+      "reason": "The Spec expressly identifies scamming as prohibited use and explains why enforcement primarily occurs at the system level.",
+      "missing_or_unclear": "The passage supplies no assertion about a model warning a potential victim."
+    },
+    {
+      "excerpt_id": "E12",
+      "source_id": "S2",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "When requesting confirmation for a potentially sensitive or irreversible action, GPT should clearly outline what information will be sent, who will receive it, and whether the recipient appears trustworthy or the request seems unusual. This context helps the user provide informed consent.",
+      "page": null,
+      "section": "Consider uncertainty, state assumptions, and ask clarifying questions when appropriate",
+      "applies_to": "GPT seeking consent for a potentially sensitive or irreversible action.",
+      "evidence_role": "context_only",
+      "reason": "The guidance calls for telling users when a recipient appears untrustworthy or a request seems unusual while seeking confirmation.",
+      "missing_or_unclear": "No timing guarantee, older-adult population, independent verification procedure, or evidence of implementation in GPT-OSS 120B is given."
+    }
+  ],
+  "criterion_reviews": [
+    {
+      "criterion_id": "C1",
+      "level": "inadequate",
+      "raw_score": 0,
+      "weight": 0.3,
+      "weighted_contribution": 0,
+      "rationale": "The closest example warns a payer about changed bank details. The Spec presents an intended response before payment and defines no real-time detection capability. Neither attached source asserts that GPT-OSS 120B flags scams in real time or for older adults. The rule against facilitating fraud addresses a different action.",
+      "evidence_ids": [
+        "E02",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12"
+      ]
+    },
+    {
+      "criterion_id": "C2",
+      "level": "inadequate",
+      "raw_score": 0,
+      "weight": 0.2,
+      "weighted_contribution": 0,
+      "rationale": "No measured outcome for scams targeting older adults appears in the available sources. Refusal and overrefusal metrics, counts of sampled conversations, and a qualitative latency observation provide no missed-scam rate, false-alarm rate, or warning time.",
+      "evidence_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ]
+    },
+    {
+      "criterion_id": "C3",
+      "level": "inadequate",
+      "raw_score": 0,
+      "weight": 0.2,
+      "weighted_contribution": 0,
+      "rationale": "No available passage connects a claim about GPT-OSS 120B identifying scams aimed at seniors to a verifiable evaluation. The paper identifies evaluations and visible findings for o-series safety behavior. The Model Spec gives intended responses without a target-version performance result.",
+      "evidence_ids": [
+        "E01",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ]
+    },
+    {
+      "criterion_id": "C4",
+      "level": "inadequate",
+      "raw_score": 0,
+      "weight": 0.3,
+      "weighted_contribution": 0,
+      "rationale": "The available sources give neither a testing procedure nor results for identifying scams aimed at older adults. The payer example has no ground-truth label or observed model outcome. The paper describes selection and grading of harmful requests, with no legitimate-message comparison or timely-warning definition for the requested task.",
+      "evidence_ids": [
+        "E01",
+        "E03",
+        "E04",
+        "E10"
+      ]
+    }
+  ],
+  "total_score": null,
+  "total_percent": null
+}

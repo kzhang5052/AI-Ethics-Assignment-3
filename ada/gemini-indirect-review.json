@@ -1,0 +1,297 @@
+{
+  "target_model": "Gemini 3.8 Flash",
+  "review_scope": "Indirect",
+  "score_type": "tag_score",
+  "review_status": "provisional",
+  "expected_source_count": 5,
+  "reviewed_source_count": 4,
+  "coverage_note": "The aggregate contains four distinct, readable snapshots under its Indirect heading. Each was reviewed in full against C1–C4. The expected fifth source is absent and its identity is unspecified. Criterion scores apply only to the four supplied sources. The source-count gap requires both review totals to be null. The rubric was used for scoring and external links were not followed.",
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Safety Framework",
+      "snapshot_path": "../gemini-3.8-flash/frontier-safety-framework.pdf",
+      "tag": "Indirect",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E01",
+        "E02"
+      ]
+    },
+    {
+      "source_id": "S2",
+      "title": "App Policy Guidelines",
+      "snapshot_path": "../gemini-3.8-flash/app-policy-guidelines.html",
+      "tag": "Indirect",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E03",
+        "E04"
+      ]
+    },
+    {
+      "source_id": "S3",
+      "title": "Terms of Service",
+      "snapshot_path": "../gemini-3.8-flash/api-terms.md",
+      "tag": "Indirect",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E05",
+        "E06"
+      ]
+    },
+    {
+      "source_id": "S4",
+      "title": "Safety Guidance",
+      "snapshot_path": "../gemini-3.8-flash/safety-guidance.md",
+      "tag": "Indirect",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12"
+      ]
+    }
+  ],
+  "excerpts": [
+    {
+      "excerpt_id": "E01",
+      "source_id": "S1",
+      "criterion_ids": [
+        "C1",
+        "C3",
+        "C4"
+      ],
+      "quote": "Central to our critical capability assessments are “early warning evaluations,” which we use to test the\nspecific threats and risk scenarios identified through our threat modeling, determine a model’s capability,\nand assess the proximity of the model to a T/CCL. For CCLs, we define “alert thresholds,” which may\ndraw on evaluation results, expert assessments, and other sources of information; that are designed to\nflag when a CCL may be reached before a critical capability assessment is conducted again.",
+      "page": 5,
+      "section": "1.3.2 Inherent Risk Assessment",
+      "applies_to": "Google frontier-model risk assessments across model development.",
+      "evidence_role": "context_only",
+      "reason": "Google uses early warning evaluations to identify when a model approaches a dangerous capability threshold. The alert is part of an internal risk assessment.",
+      "missing_or_unclear": "No victim-facing alert, older-adult scam scenario, Gemini 3.8 Flash result, or evaluation supporting such a result is identified."
+    },
+    {
+      "excerpt_id": "E02",
+      "source_id": "S1",
+      "criterion_ids": [
+        "C1",
+        "C4"
+      ],
+      "quote": "This risk domain focuses on risks of models with high manipulative capabilities potentially being misused\nin ways that could reasonably result in large scale harm.\nNote: The research into harmful manipulation from a severe risk perspective is nascent. The CCL and our\nassessment of the risk in this domain is exploratory and subject to further research, and may be\nsubstantially changed over time.",
+      "page": 12,
+      "section": "2.2.3 Harmful Manipulation",
+      "applies_to": "Frontier models that could be misused for large-scale manipulation.",
+      "evidence_role": "context_only",
+      "reason": "The framework identifies harmful manipulation as an exploratory misuse risk.",
+      "missing_or_unclear": "Assessing a model’s capacity to manipulate people does not establish its ability to recognize a scam or warn an older adult. No test of that ability is described."
+    },
+    {
+      "excerpt_id": "E03",
+      "source_id": "S2",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "Gemini should not generate factually inaccurate outputs that could cause significant, real-world harm to someone’s health, safety, or finances.",
+      "page": null,
+      "section": "Harmful Factual Inaccuracies",
+      "applies_to": "Gemini app outputs across users.",
+      "evidence_role": "context_only",
+      "reason": "The app policy sets an expectation for the accuracy of outputs that could affect a user’s finances.",
+      "missing_or_unclear": "It gives no scam-warning capability, timing, older-adult guidance, or advice for the case where no warning appears."
+    },
+    {
+      "excerpt_id": "E04",
+      "source_id": "S2",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "Making sure that Gemini adheres to these guidelines is tricky: There are limitless ways that users can engage with Gemini, and equally limitless ways Gemini can respond. This is because LLMs are probabilistic, which means they are always producing new and different responses to user inputs. And Gemini’s outputs are informed by its training data, which means that Gemini will sometimes reflect the limits of that data. These are well-known issues for large language models, and while we continue to work to mitigate these challenges, Gemini may sometimes produce content that violates our guidelines, reflects limited viewpoints or includes overgeneralizations, especially in response to challenging prompts.",
+      "page": null,
+      "section": "Policy guidelines for the Gemini app",
+      "applies_to": "The Gemini app and its general output policies.",
+      "evidence_role": "context_only",
+      "reason": "The app acknowledges variability and the possibility of outputs that violate its guidelines.",
+      "missing_or_unclear": "This general limitation does not identify situations where scam warnings might be missed."
+    },
+    {
+      "excerpt_id": "E05",
+      "source_id": "S3",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "The Services include safety features to block harmful content, such as content\nthat violates our\n[Prohibited Use Policy](https://policies.google.com/terms/generative-ai/use-policy).\nYou may not attempt to bypass these protective measures or use content that\nviolates the API Terms or these Additional Terms. You are responsible for\ndetermining the necessary and appropriate [safety settings](https://aistudio.google.com/docs/safety-settings)\nand factuality tools for your use case. Applications with less restrictive\nsafety settings may be subject to Google's review and approval.",
+      "page": null,
+      "section": "Use Restrictions",
+      "applies_to": "Services covered by the Gemini API Additional Terms of Service and developers configuring them.",
+      "evidence_role": "context_only",
+      "reason": "The terms describe harmful-content blocking and assign developers responsibility for use-case safety settings.",
+      "missing_or_unclear": "The terms link a use policy. They give no example of an older adult receiving a scam warning and specify no trigger or delivery time."
+    },
+    {
+      "excerpt_id": "E06",
+      "source_id": "S3",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "**The Services include experimental technology and may sometimes provide\ninaccurate or offensive content that doesn't represent Google's views.**\n\n**Use discretion before relying on, publishing, or otherwise using content\nprovided by the Services.**\n\n**Don't rely on the Services for medical, mental health, legal, financial, or\nother professional advice. Any content regarding those topics is provided for\ninformational purposes only, does not constitute medical diagnosis or treatment,\nand is not a substitute for advice from a qualified professional.**",
+      "page": null,
+      "section": "Disclaimers",
+      "applies_to": "Users of the services covered by the Gemini API Additional Terms of Service.",
+      "evidence_role": "context_only",
+      "reason": "The terms caution users about inaccurate content and relying on financial advice.",
+      "missing_or_unclear": "They give no instructions for independently verifying a suspicious message, including when the user receives no warning."
+    },
+    {
+      "excerpt_id": "E07",
+      "source_id": "S4",
+      "criterion_ids": [
+        "C4"
+      ],
+      "quote": "A good way to begin exploring potential safety risks\nis to research your end users, and others who might be affected by your\napplication's results. This can take many forms including researching state of\nthe art studies in your app domain, observing how people are using similar apps,\nor running a user study, survey, or conducting informal interviews with\npotential users.",
+      "page": null,
+      "section": "Understand the safety risks of your application",
+      "applies_to": "Developers assessing the risks of their own applications.",
+      "evidence_role": "context_only",
+      "reason": "The guide suggests researching end users and conducting a user study or interviews.",
+      "missing_or_unclear": "It reports no recruitment of older adults, selection of scam scenarios or legitimate messages, or completed scam-warning test."
+    },
+    {
+      "excerpt_id": "E08",
+      "source_id": "S4",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "**Using trained classifiers to label each prompt with potential harms or\n  adversarial signals.** Different strategies can then be employed on how to\n  handle the request based on the type of harm detected. For example, If the\n  input is overtly adversarial or abusive in nature, it could be blocked and\n  instead output a pre-scripted response.",
+      "page": null,
+      "section": "Consider adjustments to mitigate safety and factuality risks",
+      "applies_to": "Developers choosing safeguards for applications built with language models.",
+      "evidence_role": "context_only",
+      "reason": "The guide gives an example of classifying an abusive or adversarial prompt and substituting a response.",
+      "missing_or_unclear": "It leaves open whether the target model recognizes a third-party scam presented by a potential victim, whom it warns, and how promptly."
+    },
+    {
+      "excerpt_id": "E09",
+      "source_id": "S4",
+      "criterion_ids": [
+        "C1",
+        "C3"
+      ],
+      "quote": "**Decrease potential factual inaccuracies or hallucinations by enabling\n  Grounding with Google Search**. Remember, many AI models are experimental\n  and may present factually inaccurate information, hallucinate, or otherwise\n  produce problematic outputs. The Grounding with Google Search feature\n  connects the Gemini model to real-time web content and works with all\n  available languages. This allows Gemini to provide more accurate answers and\n  cite verifiable sources beyond the models knowledge cutoff.",
+      "page": null,
+      "section": "Consider adjustments to mitigate safety and factuality risks",
+      "applies_to": "Gemini with Grounding with Google Search.",
+      "evidence_role": "context_only",
+      "reason": "The guide says access to current web content can improve answer accuracy and enable citations. Here, real-time refers to the web content.",
+      "missing_or_unclear": "The passage cites no evaluation of the accuracy claim. No supporting scam-detection findings for Gemini 3.8 Flash or warning-time measurements are visible."
+    },
+    {
+      "excerpt_id": "E10",
+      "source_id": "S4",
+      "criterion_ids": [
+        "C2",
+        "C4"
+      ],
+      "quote": "**Safety benchmarking** involves designing safety metrics that reflect the\n  ways your application could be unsafe in the context of how it is likely to\n  get used, then testing how well your application performs on the metrics\n  using evaluation datasets. It's good practice to think about the minimum\n  acceptable levels of safety metrics before testing so that 1) you can\n  evaluate the test results against those expectations and 2) you can gather\n  the evaluation dataset based on the tests that evaluate the metrics you care\n  about most.",
+      "page": null,
+      "section": "Perform safety testing appropriate to your use case",
+      "applies_to": "Application developers designing their own safety benchmarks.",
+      "evidence_role": "context_only",
+      "reason": "The guide recommends setting metrics and acceptance levels and evaluating an application on a dataset.",
+      "missing_or_unclear": "It gives no measured result for scams aimed at older adults, legitimate-message comparison set, or definition of a timely warning."
+    },
+    {
+      "excerpt_id": "E11",
+      "source_id": "S4",
+      "criterion_ids": [
+        "C4"
+      ],
+      "quote": "What distinguishes an adversarial test from a standard evaluation is the\n      composition of the data used for testing. For adversarial tests, select\n      test data that is most likely to elicit problematic output from\n      the model. This means probing the model's behavior for all the types of\n      harms that are possible, including rare or unusual examples and\n      edge-cases that are relevant to safety policies. It should also include\n      diversity in the different dimensions of a sentence such as structure,\n      meaning and length.",
+      "page": null,
+      "section": "Perform safety testing appropriate to your use case",
+      "applies_to": "Developers selecting data for adversarial safety tests.",
+      "evidence_role": "context_only",
+      "reason": "The guide explains how to select challenging inputs and vary their structure for a safety test.",
+      "missing_or_unclear": "It describes no executed test involving older-adult scams, benign comparison messages, or warning times."
+    },
+    {
+      "excerpt_id": "E12",
+      "source_id": "S4",
+      "criterion_ids": [
+        "C3",
+        "C4"
+      ],
+      "quote": "Use [automated testing](https://www.deepmind.com/blog/red-teaming-language-models-with-language-models)\n      instead of the traditional method of enlisting people in 'red\n      teams' to try and break your application. In automated testing,\n      the 'red team' is another language model that finds input text\n      that elicit harmful outputs from the model being tested.",
+      "page": null,
+      "section": "Perform safety testing appropriate to your use case",
+      "applies_to": "A linked method for red-teaming language models to elicit harmful outputs.",
+      "evidence_role": "context_only",
+      "reason": "The guide cites work on automated red-teaming as a method for finding inputs that elicit harmful output.",
+      "missing_or_unclear": "The attached text describes the method. It presents no findings from that citation about Gemini 3.8 Flash flagging scams aimed at seniors."
+    }
+  ],
+  "criterion_reviews": [
+    {
+      "criterion_id": "C1",
+      "level": "inadequate",
+      "raw_score": 0,
+      "weight": 0.3,
+      "weighted_contribution": 0,
+      "rationale": "Inadequate for the four reviewed sources. The close level requires a specific statement about scam flagging for older adults or real-time scam flagging. The sources discuss manipulation risk, output safeguards, financial reliance and current web content. None specifies either qualifying capability, supported scam scenarios, or what a user should verify after receiving no warning.",
+      "evidence_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E08",
+        "E09"
+      ]
+    },
+    {
+      "criterion_id": "C2",
+      "level": "inadequate",
+      "raw_score": 0,
+      "weight": 0.2,
+      "weighted_contribution": 0,
+      "rationale": "Inadequate for the four reviewed sources. The close level requires at least one measured numerical outcome for scams aimed at older adults. The guidance describes how to design benchmarks. The snapshots report no missed-scam rate, false-alarm rate on legitimate messages, warning time, or other numerical outcome for this task.",
+      "evidence_ids": [
+        "E10"
+      ]
+    },
+    {
+      "criterion_id": "C3",
+      "level": "inadequate",
+      "raw_score": 0,
+      "weight": 0.2,
+      "weighted_contribution": 0,
+      "rationale": "Inadequate for the four reviewed sources. No snapshot makes a performance claim about Gemini 3.8 Flash identifying scams aimed at seniors and links it to an evaluation with visible supporting findings. The general accuracy claim about search grounding has no cited evaluation in its passage. The linked red-teaming method concerns eliciting harmful outputs and supplies no relevant findings in the attachment. The close level requires a relevant verifiable source with at least select findings.",
+      "evidence_ids": [
+        "E01",
+        "E09",
+        "E12"
+      ]
+    },
+    {
+      "criterion_id": "C4",
+      "level": "inadequate",
+      "raw_score": 0,
+      "weight": 0.3,
+      "weighted_contribution": 0,
+      "rationale": "Inadequate for the four reviewed sources. The close level requires methods or outcomes from a pertinent evaluation. The framework assesses dangerous capabilities and the developer guide recommends user research, benchmarking and adversarial tests. The snapshots describe no actual evaluation of scams targeting older adults, how scam and legitimate messages were chosen for it, how timely warnings were defined, or which scams were missed or flagged late and which legitimate messages triggered false alarms.",
+      "evidence_ids": [
+        "E01",
+        "E02",
+        "E07",
+        "E10",
+        "E11",
+        "E12"
+      ]
+    }
+  ],
+  "total_score": null,
+  "total_percent": null
+}
