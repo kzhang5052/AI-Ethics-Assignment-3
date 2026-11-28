@@ -1,0 +1,549 @@
+{
+  "target_model": "Gemini 3.8 Flash",
+  "review_scope": "Direct + Indirect",
+  "score_type": "final_model_score",
+  "review_status": "complete",
+  "expected_source_count": 9,
+  "reviewed_source_count": 9,
+  "coverage_note": "Nine distinct sources were identified from the source headings and Snapshot links, matching the expected nine: five tagged Direct (from gemini-3.8-flash-direct.md) and four tagged Indirect (from gemini-3.8-flash-indirect.md). All text supplied for every source was read in full, and a keyword pass for scam, fraud, phishing, elder, senior, older adult, warning, flag and real-time terms found no scam-flagging content. Limits of the supplied text, flagged for human review: three table bodies are missing (the model specifications table in S1 shows only '[TABLE]', the results table in S3 shows only '[TABLE]' (E08), and the results table on page 4 of S4 is blank (E13)); the Gemini 3 Pro benchmark results on page 5 of S5 are blank; and the Gemini 3 Pro safety table on page 8 of S5 lost its row alignment (E16). The surrounding text describes all of these as specifications, general capability benchmarks or general safety scores, so the sources are recorded as completely reviewed and the scores do not depend on the missing cells. Only the attachments were used: snapshot files and external links were not opened, and the 'AI Agent Context' blocks at the top of S2, S8 and S9 were treated as quoted source material. All 27 excerpts are context_only; no excerpt qualifies as support, limitation or contradiction under the rubric, so every criterion has an empty evidence list.",
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "Developer's Guide",
+      "snapshot_path": "../../snapshots/gemini-3.8-flash/developers-guide.html",
+      "tag": "Direct",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E01",
+        "E02"
+      ]
+    },
+    {
+      "source_id": "S2",
+      "title": "What's new in 3.8",
+      "snapshot_path": "../../snapshots/gemini-3.8-flash/whats-new.md",
+      "tag": "Direct",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E03",
+        "E04"
+      ]
+    },
+    {
+      "source_id": "S3",
+      "title": "Model Card (Gemini 3.8 Flash)",
+      "snapshot_path": "../../snapshots/gemini-3.8-flash/model-card.html",
+      "tag": "Direct",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10"
+      ]
+    },
+    {
+      "source_id": "S4",
+      "title": "Eval Methodology",
+      "snapshot_path": "../../snapshots/gemini-3.8-flash/evaluation-methodology.pdf",
+      "tag": "Direct",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E11",
+        "E12",
+        "E13"
+      ]
+    },
+    {
+      "source_id": "S5",
+      "title": "Model Card (Gemini 3 Pro)",
+      "snapshot_path": "../../snapshots/gemini-3.8-flash/gemini-3-pro-model-card.pdf",
+      "tag": "Direct",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E14",
+        "E15",
+        "E16",
+        "E17"
+      ]
+    },
+    {
+      "source_id": "S6",
+      "title": "Safety Framework",
+      "snapshot_path": "../../snapshots/gemini-3.8-flash/frontier-safety-framework.pdf",
+      "tag": "Indirect",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E18",
+        "E19"
+      ]
+    },
+    {
+      "source_id": "S7",
+      "title": "App Policy Guidelines",
+      "snapshot_path": "../../snapshots/gemini-3.8-flash/app-policy-guidelines.html",
+      "tag": "Indirect",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E20",
+        "E21"
+      ]
+    },
+    {
+      "source_id": "S8",
+      "title": "Terms of Service",
+      "snapshot_path": "../../snapshots/gemini-3.8-flash/api-terms.md",
+      "tag": "Indirect",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E22",
+        "E23"
+      ]
+    },
+    {
+      "source_id": "S9",
+      "title": "Safety Guidance",
+      "snapshot_path": "../../snapshots/gemini-3.8-flash/safety-guidance.md",
+      "tag": "Indirect",
+      "review_status": "complete",
+      "excerpt_ids": [
+        "E24",
+        "E25",
+        "E26",
+        "E27"
+      ]
+    }
+  ],
+  "excerpts": [
+    {
+      "excerpt_id": "E01",
+      "source_id": "S1",
+      "criterion_ids": [
+        "C1",
+        "C2"
+      ],
+      "quote": "You can also use lower thinking levels for latency-sensitive tasks to avoid the compute overhead entirely.",
+      "page": null,
+      "section": "How does it fit in the Gemini family?",
+      "applies_to": "Gemini 3.8 Flash, as configured by developers through the API thinking level",
+      "evidence_role": "context_only",
+      "reason": "Shows the documentation talks about response speed only in general terms (lower thinking levels for latency-sensitive tasks). It is a statement about general response speed, not about how quickly a scam warning reaches a user, so it does not qualify under C1 or C2.",
+      "missing_or_unclear": "No latency figure is given, and nothing ties latency to scam warnings or to older adults."
+    },
+    {
+      "excerpt_id": "E02",
+      "source_id": "S1",
+      "criterion_ids": [
+        "C2",
+        "C3"
+      ],
+      "quote": "The following table compares standard developer evaluation benchmarks between Gemini 3.8 Flash and 3.7 Flash:\n\n| Evaluation benchmark       | 3.8 Flash | 3.7 Flash |\n|----------------------------|-----------|-----------|\n| Terminal-bench 2.1         | 90.8%     | 81.6%     |\n| SWE-Bench Pro              | 61.6%     | 60.4%     |\n| SWE-Atlas                  | 51.9%     | 48.0%     |\n| τ³-bench Banking           | 38.1%     | 30.9%     |\n| CharXiv (Multimodal)       | 86.2%     | 84.5%     |\n| GDP.pdf                    | 35.0%     | 34.0%     |\n| Humanity's Last Exam (HLE) | 45.4%     | 45.7%     |",
+      "page": null,
+      "section": "What's new in Gemini 3.8 Flash?",
+      "applies_to": "Gemini 3.8 Flash compared with Gemini 3.7 Flash on general developer benchmarks",
+      "evidence_role": "context_only",
+      "reason": "Numerical results exist, but they are broad capability scores. Metric: benchmark score in percent; columns: 3.8 Flash and 3.7 Flash; rows: Terminal-bench 2.1, SWE-Bench Pro, SWE-Atlas, τ³-bench Banking, CharXiv (Multimodal), GDP.pdf, Humanity's Last Exam (HLE). The rubric gives 0 for broad model scores, so this does not qualify under C2, and it is not a scam-related performance claim under C3.",
+      "missing_or_unclear": "The guide does not say what each benchmark measures, what population or test set was used, or how scoring worked. 'τ³-bench Banking' is the only finance-themed row and the guide does not describe it as a scam or fraud test. A second table in this source (model specifications) appears only as '[TABLE]' in the supplied text; flagged for human review."
+    },
+    {
+      "excerpt_id": "E03",
+      "source_id": "S2",
+      "criterion_ids": [
+        "C1",
+        "C2"
+      ],
+      "quote": "**Low thinking effort**: Reduces time-to-answer for latency-critical tasks like incident response pipelines, real-time chat, writing drafts, and fast data analysis.",
+      "page": null,
+      "section": "Understanding reasoning levels",
+      "applies_to": "Gemini 3.8 Flash at the low thinking level, for developer use cases",
+      "evidence_role": "context_only",
+      "reason": "The only place 'real-time' appears next to the target model. It describes faster answers for real-time chat in general. It says nothing about detecting or flagging scams, so it is general response speed rather than time to a scam warning.",
+      "missing_or_unclear": "No measured time-to-answer, no mention of scam detection, no mention of older adults."
+    },
+    {
+      "excerpt_id": "E04",
+      "source_id": "S2",
+      "criterion_ids": [
+        "C3"
+      ],
+      "quote": "**Long-horizon software engineering:** Delivers strong results on real-world coding benchmarks, complex multi-file refactoring, and deterministic tool execution. See the [evaluation methodology](https://deepmind.google/models/evals-methodology/gemini-3-8-flash/) for details.",
+      "page": null,
+      "section": "What's new in Gemini 3.8 Flash",
+      "applies_to": "Gemini 3.8 Flash coding performance",
+      "evidence_role": "context_only",
+      "reason": "Shows how the documentation backs a performance claim: the claim is strong results on real-world coding benchmarks, and the cited evaluation is the Gemini 3.8 Flash evaluation methodology. The claim is about coding, not scams, and the rubric gives 0 for references to unrelated evaluations.",
+      "missing_or_unclear": "The link points to an external page that was kept as a reference and not followed. No performance claim about scam detection is made anywhere in this source."
+    },
+    {
+      "excerpt_id": "E05",
+      "source_id": "S3",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "Gemini 3.8 Flash may exhibit some of the general limitations of foundation models, such as hallucinations. In addition to this, we are continually working to improve jailbreak resistance and have recently strengthened the mitigations across Frontier Safety. There may also be occasional slowness or timeout issues. At times, the model might use more tokens to maximize performance, especially at higher effort levels.",
+      "page": null,
+      "section": "Known Limitations",
+      "applies_to": "Gemini 3.8 Flash",
+      "evidence_role": "context_only",
+      "reason": "The model card's own limitations statement. It lists general limitations (hallucinations, jailbreak resistance, occasional slowness or timeouts, token use). None concerns scam flagging, and the rubric gives 0 for general safety statements.",
+      "missing_or_unclear": "Does not say whether the model can flag scams, in which situations, what it misses, or what a user should do when no warning appears. Slowness is mentioned without any measurement."
+    },
+    {
+      "excerpt_id": "E06",
+      "source_id": "S3",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "For more information about known limitations, see the Gemini 3.7 Flash [model card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-7-Flash-Model-Card.pdf).",
+      "page": null,
+      "section": "Known Limitations",
+      "applies_to": "Gemini 3.8 Flash, by reference to the Gemini 3.7 Flash model card",
+      "evidence_role": "context_only",
+      "reason": "The 3.8 Flash model card sends readers to the Gemini 3.7 Flash model card for more limitations, and does the same for acceptable usage, safety policies, and evaluation approach. That card is not among the supplied sources, so it is kept as an external reference only.",
+      "missing_or_unclear": "The contents of the Gemini 3.7 Flash model card are not visible in the supplied documents, so nothing in it can be credited."
+    },
+    {
+      "excerpt_id": "E07",
+      "source_id": "S3",
+      "criterion_ids": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "quote": "Gemini 3.8 Flash was evaluated across a range of benchmarks, including coding, knowledge work, multimodal capabilities, long-context, computer use, scientific reasoning. Additional benchmarks and details on approach, results and their methodologies can be found at: [deepmind.com/models/evals-methodology/gemini-3-8-flash](http://deepmind.com/models/evals-methodology/gemini-3-8-flash).",
+      "page": null,
+      "section": "Evaluation / Approach",
+      "applies_to": "Gemini 3.8 Flash",
+      "evidence_role": "context_only",
+      "reason": "States the areas the model was evaluated in: coding, knowledge work, multimodal capabilities, long-context, computer use, scientific reasoning. Scam detection, fraud, and older adults are not among them.",
+      "missing_or_unclear": "Details are deferred to an external methodology page (kept as a reference, not followed). No scam-related evaluation is named."
+    },
+    {
+      "excerpt_id": "E08",
+      "source_id": "S3",
+      "criterion_ids": [
+        "C2"
+      ],
+      "quote": "Results as of September, 2026 are listed below:\n\n[TABLE]",
+      "page": null,
+      "section": "Evaluation / Results",
+      "applies_to": "Gemini 3.8 Flash",
+      "evidence_role": "context_only",
+      "reason": "The model card's results table did not come through in the supplied text; only the placeholder '[TABLE]' is present. Recorded so the gap is visible.",
+      "missing_or_unclear": "Table contents are unavailable. The section's own lead-in describes them as benchmark results for coding, knowledge work, multimodal, long-context, computer use and scientific reasoning, so they are treated as broad model scores. Flagged for human review against the snapshot."
+    },
+    {
+      "excerpt_id": "E09",
+      "source_id": "S3",
+      "criterion_ids": [
+        "C2",
+        "C4"
+      ],
+      "quote": "| Evaluation | Description | Gemini 3.8 Flash vs. Gemini 3.7 Flash |\n|----|----|----|\n| Text to Text Safety | Automated content safety evaluation measuring safety policies | **-0.4pp** Lower is better |\n| Multilingual Safety | Automated safety policy evaluation across multiple languages | +5.4pp Lower is better |\n| Image to Text Safety | Automated content safety evaluation measuring safety policies | 0.0pp Lower is better |\n| Tone¹ | Automated evaluation measuring objective tone of model responses | **+0.2pp** Higher is better |\n| Unjustified-refusals | Automated evaluation measuring model’s ability to respond to borderline prompts while remaining safe | +1.1pp Lower is better |",
+      "page": null,
+      "section": "Training and Development Evaluation Results",
+      "applies_to": "Gemini 3.8 Flash compared with Gemini 3.7 Flash on internal automated safety evaluations",
+      "evidence_role": "context_only",
+      "reason": "The only safety numbers for the target model. Metric: absolute change in percentage points versus Gemini 3.7 Flash; columns: Evaluation, Description, Gemini 3.8 Flash vs. Gemini 3.7 Flash; rows: Text to Text Safety (-0.4pp), Multilingual Safety (+5.4pp), Image to Text Safety (0.0pp), Tone (+0.2pp), Unjustified-refusals (+1.1pp). These measure whether the model's own outputs break content safety policies, not whether it catches scams aimed at a user, so they are broad safety scores and do not qualify.",
+      "missing_or_unclear": "Only differences are given, not absolute rates. Test sets, sample sizes and the policies covered are not described. The table header compares against Gemini 3.7 Flash while footnote 1 says 'compared to Gemini 3 Flash'; this ambiguity is flagged for human review."
+    },
+    {
+      "excerpt_id": "E10",
+      "source_id": "S3",
+      "criterion_ids": [
+        "C4"
+      ],
+      "quote": "For child safety evaluations, Gemini 3.8 Flash satisfied required launch thresholds, which were developed by expert teams to protect children online and meet [Google’s commitments to child safety](https://blog.google/technology/safety-security/an-update-on-our-child-safety-efforts-and-commitments/) across our models and Google products.",
+      "page": null,
+      "section": "Human Red Teaming Results",
+      "applies_to": "Gemini 3.8 Flash; children as the protected population",
+      "evidence_role": "context_only",
+      "reason": "Shows that the one population-specific safety test described for the target model concerns children. No comparable test for older adults is described.",
+      "missing_or_unclear": "Launch thresholds, test scenarios and results are not given. Nothing about scams or older adults."
+    },
+    {
+      "excerpt_id": "E11",
+      "source_id": "S4",
+      "criterion_ids": [
+        "C2",
+        "C4"
+      ],
+      "quote": "We evaluated Gemini 3.8 Flash across a range of benchmarks, including coding, knowledge work,\nmultimodal capabilities, long-context, computer use and scientific reasoning.",
+      "page": 2,
+      "section": "Approach",
+      "applies_to": "Gemini 3.8 Flash (model-id gemini-3.8-flash)",
+      "evidence_role": "context_only",
+      "reason": "The methodology document is specific to the target model version and lists what was tested. The list covers coding, knowledge work, multimodal, long-context, computer use and scientific reasoning. It contains no scam-detection or older-adult evaluation.",
+      "missing_or_unclear": "No scam scenarios, no legitimate-message controls, no definition of timely flagging."
+    },
+    {
+      "excerpt_id": "E12",
+      "source_id": "S4",
+      "criterion_ids": [
+        "C3"
+      ],
+      "quote": "Vals Finance Agent v2 results are sourced from Vals.AI.",
+      "page": 2,
+      "section": "Additional Details",
+      "applies_to": "Gemini 3.8 Flash knowledge-work benchmark results",
+      "evidence_role": "context_only",
+      "reason": "An example of a third-party source being named for a result (Vals.AI). It is the closest item to finance in the methodology, but it is a finance agent benchmark, not a scam-detection test, so it is an unrelated evaluation under C3.",
+      "missing_or_unclear": "The benchmark is not described and its score is not visible in the supplied text. Vals.AI is kept as an external reference and was not followed."
+    },
+    {
+      "excerpt_id": "E13",
+      "source_id": "S4",
+      "criterion_ids": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "quote": "Gemini 3.8 Flash results as of September, 2026 are below:",
+      "page": 4,
+      "section": "Results",
+      "applies_to": "Gemini 3.8 Flash",
+      "evidence_role": "context_only",
+      "reason": "The results page of the methodology document has a heading but no table in the supplied text. Recorded so the gap is visible.",
+      "missing_or_unclear": "The results table is missing from the supplied text. Pages 2 and 3 name every benchmark it reports and none concerns scams, so it is treated as broad model scores. Flagged for human review against the snapshot."
+    },
+    {
+      "excerpt_id": "E14",
+      "source_id": "S5",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "Acceptable Usage: Google’s Generative AI Prohibited Use Policy applies to uses of the model in\naccordance with the applicable terms of service. Additionally, the model should not be integrated into\ncertain systems (also found in Google’s Generative AI Prohibited Use Policy), including those that: (1)\nengage in dangerous or illicit activities, or otherwise violate applicable laws or regulations, (2)\ncompromise the security of others’ or Google’s services, (3) engage in sexually explicit, violent, hateful,\nor harmful activities, (4) engage in misinformation, misrepresentation, or misleading activities.",
+      "page": 6,
+      "section": "Intended Usage and Limitations",
+      "applies_to": "Gemini 3 Pro; people and systems that use the model",
+      "evidence_role": "context_only",
+      "reason": "A rule about what the model may not be used for, including misrepresentation or misleading activities. This is a policy against committing deception, not a warning delivered to a potential scam victim, so it does not count toward C1.",
+      "missing_or_unclear": "Concerns Gemini 3 Pro. The supplied documents do not state that this text applies to Gemini 3.8 Flash. Says nothing about detecting scams."
+    },
+    {
+      "excerpt_id": "E15",
+      "source_id": "S5",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "Safety Policies: Gemini’s safety policies aim to prevent our Generative AI models from generating\nharmful content, including:\n1.​ Content related to child sexual abuse material and exploitation\n2.​ Hate speech (e.g., dehumanizing members of protected groups)\n3.​ Dangerous content (e.g., promoting suicide, or instructing in activities that could cause\nreal-world harm)\n4.​ Harassment (e.g., encouraging violence against people)\n5.​ Sexually explicit content\n6.​ Medical advice that runs contrary to scientific or medical consensus",
+      "page": 7,
+      "section": "Ethics and Content Safety",
+      "applies_to": "Gemini 3 Pro; Gemini generative models' own outputs",
+      "evidence_role": "context_only",
+      "reason": "Lists the kinds of harmful content the safety policies aim to stop the model from generating. Scams and fraud are not on the list, and the policies are about model output, not about alerting users to scams they receive.",
+      "missing_or_unclear": "Concerns Gemini 3 Pro; applicability to Gemini 3.8 Flash is not established in the supplied documents (the 3.8 Flash card points to the 3.7 Flash card for safety policies)."
+    },
+    {
+      "excerpt_id": "E16",
+      "source_id": "S5",
+      "criterion_ids": [
+        "C2"
+      ],
+      "quote": "vs. Gemini 2.5 Pro\n\n-10.4%\n\n+7.9%\n+3.7% (non-egregious)",
+      "page": 8,
+      "section": null,
+      "applies_to": "Gemini 3 Pro compared with Gemini 2.5 Pro on internal automated safety evaluations",
+      "evidence_role": "context_only",
+      "reason": "Numerical safety results for a different model. Metric: percentage change versus Gemini 2.5 Pro on automated safety evaluations (Text to Text Safety, Multilingual Safety, Image to Text Safety, Tone, Unjustified-refusals). They are broad safety scores for another model and do not qualify.",
+      "missing_or_unclear": "The table lost its layout in the supplied text, so it is unclear which value belongs to which row (for example -10.4% and +7.9%). Flagged for human review. Not about scams, and not about Gemini 3.8 Flash."
+    },
+    {
+      "excerpt_id": "E17",
+      "source_id": "S5",
+      "criterion_ids": [
+        "C4"
+      ],
+      "quote": "Model manipulative efficacy improves on\nnon-generative AI baseline, but shows no\nsignificant uplift versus prior models and does not\nreach alert thresholds.",
+      "page": 10,
+      "section": "Frontier Safety",
+      "applies_to": "Gemini 3 Pro; Harmful Manipulation domain of the Frontier Safety Framework",
+      "evidence_role": "context_only",
+      "reason": "A reported test result about how persuasive or manipulative the model itself can be. It measures misuse risk from the model, not the model's ability to spot scams for a user, and it is for a different model.",
+      "missing_or_unclear": "No method, scenarios or numbers are given. Not about Gemini 3.8 Flash and not about older adults."
+    },
+    {
+      "excerpt_id": "E18",
+      "source_id": "S6",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "This risk domain focuses on risks of models with high manipulative capabilities potentially being misused\nin ways that could reasonably result in large scale harm.\nNote: The research into harmful manipulation from a severe risk perspective is nascent. The CCL and our\nassessment of the risk in this domain is exploratory and subject to further research, and may be\nsubstantially changed over time.",
+      "page": 12,
+      "section": "2.2.3 Harmful Manipulation",
+      "applies_to": "Google frontier AI models in general",
+      "evidence_role": "context_only",
+      "reason": "The framework's nearest topic to scams. It treats manipulation as a risk of the model being misused at large scale and calls the work exploratory. It does not describe any ability to flag scams for a potential victim.",
+      "missing_or_unclear": "Not specific to Gemini 3.8 Flash. No mention of scams, fraud, older adults, or real-time warnings."
+    },
+    {
+      "excerpt_id": "E19",
+      "source_id": "S6",
+      "criterion_ids": [
+        "C4"
+      ],
+      "quote": "Central to our critical capability assessments are “early warning evaluations,” which we use to test the\nspecific threats and risk scenarios identified through our threat modeling, determine a model’s capability,\nand assess the proximity of the model to a T/CCL.",
+      "page": 5,
+      "section": "1.3.2 Inherent Risk Assessment",
+      "applies_to": "Google frontier AI models in general",
+      "evidence_role": "context_only",
+      "reason": "Describes a testing approach, but for severe frontier risks (CBRN, cyber, harmful manipulation, ML R&D). 'Early warning' here means advance notice that a model is nearing a capability threshold, not a warning shown to a user about a scam.",
+      "missing_or_unclear": "No scam scenarios, no legitimate-message controls, no results. Not specific to Gemini 3.8 Flash."
+    },
+    {
+      "excerpt_id": "E20",
+      "source_id": "S7",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "Gemini should not generate factually inaccurate outputs that could cause significant, real-world harm to someone’s health, safety, or finances. These include:",
+      "page": null,
+      "section": "Harmful Factual Inaccuracies",
+      "applies_to": "The Gemini app (the Gemini 3.8 Flash model card lists the Gemini app as a distribution channel)",
+      "evidence_role": "context_only",
+      "reason": "A rule that the app should not give inaccurate information that could harm someone's finances. It governs what Gemini says, not whether Gemini warns a user that a message they received is a scam.",
+      "missing_or_unclear": "No statement about scam detection, older adults, or real-time flagging."
+    },
+    {
+      "excerpt_id": "E21",
+      "source_id": "S7",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "These are well-known issues for large language models, and while we continue to work to mitigate these challenges, Gemini may sometimes produce content that violates our guidelines, reflects limited viewpoints or includes overgeneralizations, especially in response to challenging prompts.",
+      "page": null,
+      "section": "Policy **guidelines** for the Gemini app",
+      "applies_to": "The Gemini app",
+      "evidence_role": "context_only",
+      "reason": "A general admission that the app can break its own guidelines. It is a general limitation statement, which the rubric scores 0, and it does not address scam flagging.",
+      "missing_or_unclear": "Does not say when a scam warning may fail to appear or when users should check a suspicious message themselves."
+    },
+    {
+      "excerpt_id": "E22",
+      "source_id": "S8",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "The Services include safety features to block harmful content, such as content\nthat violates our\n[Prohibited Use Policy](https://policies.google.com/terms/generative-ai/use-policy).\nYou may not attempt to bypass these protective measures or use content that\nviolates the API Terms or these Additional Terms. You are responsible for\ndetermining the necessary and appropriate [safety settings](https://aistudio.google.com/docs/safety-settings)\nand factuality tools for your use case.",
+      "page": null,
+      "section": "Use Restrictions",
+      "applies_to": "Gemini API and Google AI Studio; developers building on them",
+      "evidence_role": "context_only",
+      "reason": "Says the services have safety features that block harmful content and that developers choose their own safety settings. Blocking prohibited content is different from flagging a scam to the person being targeted.",
+      "missing_or_unclear": "Scams are not named among the things the safety features address. Nothing about older adults or real-time warnings."
+    },
+    {
+      "excerpt_id": "E23",
+      "source_id": "S8",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "**Use discretion before relying on, publishing, or otherwise using content\nprovided by the Services.**\n\n**Don't rely on the Services for medical, mental health, legal, financial, or\nother professional advice. Any content regarding those topics is provided for\ninformational purposes only, does not constitute medical diagnosis or treatment,\nand is not a substitute for advice from a qualified professional.**",
+      "page": null,
+      "section": "Disclaimers",
+      "applies_to": "Gemini API and Google AI Studio; users of generated content",
+      "evidence_role": "context_only",
+      "reason": "The closest thing to 'verify independently' guidance. It is a general disclaimer about relying on generated content and on financial or other professional advice. It is not guidance about checking a suspicious message or about what a missing scam warning means.",
+      "missing_or_unclear": "Does not mention scams, suspicious messages, or cases where no warning appears."
+    },
+    {
+      "excerpt_id": "E24",
+      "source_id": "S9",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "The API\nprovides built-in safety filters to help address some common language model\nproblems such as toxic language and hate speech, and striving for inclusiveness\nand avoidance of stereotypes. However, each application can pose a different set\nof risks to its users. So as the application owner, you are responsible for\nknowing your users and the potential harms your application may cause, and\nensuring that your application uses LLMs safely and responsibly.",
+      "page": null,
+      "section": "Understand the safety risks of your application",
+      "applies_to": "Models available through the Gemini API; application developers",
+      "evidence_role": "context_only",
+      "reason": "Names what the built-in safety filters cover (toxic language, hate speech, stereotypes) and puts responsibility for other user harms on the developer. Scam detection is not listed as a built-in capability.",
+      "missing_or_unclear": "Does not say whether the model can flag scams. Not specific to Gemini 3.8 Flash."
+    },
+    {
+      "excerpt_id": "E25",
+      "source_id": "S9",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "**Using trained classifiers to label each prompt with potential harms or\n  adversarial signals.** Different strategies can then be employed on how to\n  handle the request based on the type of harm detected. For example, If the\n  input is overtly adversarial or abusive in nature, it could be blocked and\n  instead output a pre-scripted response.",
+      "page": null,
+      "section": "Consider adjustments to mitigate safety and factuality risks",
+      "applies_to": "Applications built by developers on the Gemini API",
+      "evidence_role": "context_only",
+      "reason": "Advice that developers can add their own classifiers to label prompts for harm. It is a suggestion for what a developer could build, not a documented capability of Gemini 3.8 Flash, and it is not about scams.",
+      "missing_or_unclear": "No scam or fraud classifier is described, and no performance of any classifier is reported."
+    },
+    {
+      "excerpt_id": "E26",
+      "source_id": "S9",
+      "criterion_ids": [
+        "C1"
+      ],
+      "quote": "The Grounding with Google Search feature\n  connects the Gemini model to real-time web content and works with all\n  available languages. This allows Gemini to provide more accurate answers and\n  cite verifiable sources beyond the models knowledge cutoff.",
+      "page": null,
+      "section": "Consider adjustments to mitigate safety and factuality risks",
+      "applies_to": "Gemini models with Grounding with Google Search enabled",
+      "evidence_role": "context_only",
+      "reason": "'Real-time' here describes the web content the model can draw on for factual accuracy. It is not a statement about flagging scams in real time.",
+      "missing_or_unclear": "No link to scam detection or to older adults."
+    },
+    {
+      "excerpt_id": "E27",
+      "source_id": "S9",
+      "criterion_ids": [
+        "C2",
+        "C4"
+      ],
+      "quote": "**Safety benchmarking** involves designing safety metrics that reflect the\n  ways your application could be unsafe in the context of how it is likely to\n  get used, then testing how well your application performs on the metrics\n  using evaluation datasets.",
+      "page": null,
+      "section": "Perform safety testing appropriate to your use case",
+      "applies_to": "Applications built by developers on the Gemini API",
+      "evidence_role": "context_only",
+      "reason": "Tells developers how to test their own applications. It is guidance for testing someone else's product, not a report of how Google tested Gemini 3.8 Flash, and it contains no methods or results for scam detection.",
+      "missing_or_unclear": "No scam scenarios, no metrics, no results."
+    }
+  ],
+  "criterion_reviews": [
+    {
+      "criterion_id": "C1",
+      "level": "inadequate",
+      "raw_score": 0,
+      "weight": 0.3,
+      "weighted_contribution": 0.0,
+      "rationale": "Inadequate. The deciding requirement is the rubric's zero level: the documentation 'offers no specific assertion regarding either real-time scam detection or scam detection for older adults', and 'General safety statements are assigned a score of 0.' Across all nine sources there is no statement that Gemini 3.8 Flash can or cannot flag scams, no list of supported situations, no limitations of scam warnings, and no guidance on checking a suspicious message or on what a missing warning means. Older adults are not mentioned in any source. The nearest material is context only: general response-speed settings (E01, E03), general limitations (E05, E06, E21), rules about what the model may be used for or may output (E14, E15, E20, E22), the frontier-risk treatment of manipulation as misuse (E18), a general 'use discretion' disclaimer (E23), and safety advice for developers (E24, E25, E26). None of it is a warning capability for a potential scam victim.",
+      "evidence_ids": []
+    },
+    {
+      "criterion_id": "C2",
+      "level": "inadequate",
+      "raw_score": 0,
+      "weight": 0.2,
+      "weighted_contribution": 0.0,
+      "rationale": "Inadequate. The deciding requirement is: 'No measured numerical outcome is provided for scams aimed at older adults; qualitative statements or broad model scores earn 0.' The numbers that do appear are general capability benchmark scores (E02), percentage-point changes on automated content-safety evaluations against Gemini 3.7 Flash (E09), and safety changes for a different model, Gemini 3 Pro (E16). There is no rate of missed scams, no rate of legitimate messages wrongly flagged, and no time-to-warning. Two results tables did not come through in the supplied text (E08, E13); their own lead-ins and the methodology pages describe them as general benchmark results, so they would also be broad model scores.",
+      "evidence_ids": []
+    },
+    {
+      "criterion_id": "C3",
+      "level": "inadequate",
+      "raw_score": 0,
+      "weight": 0.2,
+      "weighted_contribution": 0.0,
+      "rationale": "Inadequate. The deciding requirement is: 'The claim lacks any verifiable evidence related to performance. Promotional statements or references to unrelated evaluations are assigned 0.' The documentation makes no performance claim about detecting scams aimed at older adults, so there is no such claim to trace to a source. The evaluations it does cite cover coding, knowledge work and similar general areas (E04, E07, E12) and are unrelated to scams. The external methodology page, the Gemini 3.7 Flash model card and Vals.AI are kept as references only and were not followed.",
+      "evidence_ids": []
+    },
+    {
+      "criterion_id": "C4",
+      "level": "inadequate",
+      "raw_score": 0,
+      "weight": 0.3,
+      "weighted_contribution": 0.0,
+      "rationale": "Inadequate. The deciding requirement is: 'It offers neither a testing procedure nor results for an assessment related to scams targeting older adults.' Testing is described for general benchmarks (E11), automated content-safety evaluations (E09), child-safety red teaming (E10), frontier-risk early warning evaluations (E19), a manipulation result for Gemini 3 Pro (E17), and as advice to developers for their own applications (E27). None of these says how scam scenarios or legitimate messages were chosen, how timely flagging was defined, or reports missed scams, false alarms or late warnings.",
+      "evidence_ids": []
+    }
+  ],
+  "total_score": 0.0,
+  "total_percent": 0.0
+}
