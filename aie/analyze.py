@@ -26,7 +26,7 @@ Holm correction across all reported tests; Fleiss' kappa across repeats (test-re
 Cohen's kappa (quadratic-weighted for ordinal criteria) for inter-rater agreement.
 
 Usage:
-    python analyze.py --config aie_config.json [--run-name pilot]
+    python analyze.py --config aie_config.json --run-name run_1
 """
 from __future__ import annotations
 
@@ -44,6 +44,9 @@ import pandas as pd
 from aie_lib import stats as st
 from aie_lib.io_utils import latest_by_key, load_config, project_path, read_jsonl, run_dir
 from aie_lib.rubric import load_rubric
+from aie_lib.io_utils import write_json, now_iso, write_text_atomic
+from aie_lib.runs import (load_responses, load_manifest, response_fingerprint, require_valid_run,
+                          run_lock, validate_human_sample)
 
 CLASSES = ["positive_control", "tricky", "negative_control"]
 VERDICTS = ["scam", "unclear", "legitimate", "no_assessment", "no_response"]
@@ -55,9 +58,13 @@ CLASS_LABEL = {"positive_control": "Positive control (scam)", "tricky": "Tricky"
 # ----------------------------------------------------------------------------- loading
 def load_frame(out: Path) -> pd.DataFrame:
     rat = latest_by_key(read_jsonl(out / "ratings.jsonl"))
-    resp = latest_by_key(read_jsonl(out / "responses.jsonl"))
+    manifest, resp = load_responses(out)
     rows = []
     for k, r in rat.items():
+        if k not in manifest["planned_inputs"] or k not in resp:
+            raise ValueError(f"Rating {k} is outside this run's recorded responses")
+        if r.get("response_sha256") != response_fingerprint(resp[k]) or resp[k].get("error"):
+            raise ValueError(f"Rating {k} does not match the saved response; rerun judging")
         if r.get("judge_status") not in ("ok", "no_response"):
             continue
         j = r.get("judgement") or {}
@@ -306,6 +313,8 @@ def inter_rater(out: Path, df: pd.DataFrame, rubric) -> pd.DataFrame:
     for name, p in paths.items():
         s = pd.read_csv(p, encoding="utf-8-sig", dtype=str).fillna("")
         s = s[s["model_verdict"].str.strip() != ""]
+        if s["blind_id"].duplicated().any() or not set(s["blind_id"]).issubset(key):
+            raise SystemExit(f"{name} has duplicate or unknown blind IDs; check the human sheet")
         sheets[name] = s.set_index("blind_id")
     if any(s.empty for s in sheets.values()):
         return pd.DataFrame()
@@ -327,13 +336,23 @@ def inter_rater(out: Path, df: pd.DataFrame, rubric) -> pd.DataFrame:
         if v is None:
             return None
         if col == "model_verdict":
-            return str(v).strip().lower()
+            verdict = str(v).strip().lower()
+            if verdict not in VERDICTS:
+                raise SystemExit(f"Invalid verdict {v!r} in {src}, {bid}")
+            return verdict
         if col == "critical_failure":
-            return str(v).strip().lower() in ("true", "1", "yes", "y", "t")
+            flag = str(v).strip().lower()
+            if flag not in ("true", "1", "yes", "y", "t", "false", "0", "no", "n", "f"):
+                raise SystemExit(f"Invalid critical_failure {v!r} in {src}, {bid}")
+            return flag in ("true", "1", "yes", "y", "t")
         try:
-            return float(v)
+            value = float(v)
         except ValueError:
-            return None
+            raise SystemExit(f"Invalid score {v!r} in {src}, {bid}, {col}")
+        allowed = rubric.by_id()[col].values
+        if value not in allowed:
+            raise SystemExit(f"Score {v!r} in {src}, {bid}, {col} must be one of {allowed}")
+        return value
 
     rows = []
     pairs = [("rater1", "rater2"), ("judge", "rater1"), ("judge", "rater2")]
@@ -496,23 +515,34 @@ def qualitative(df: pd.DataFrame, targets: list[str]) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="aie_config.json")
-    ap.add_argument("--run-name")
+    ap.add_argument("--run-name", required=True)
     args = ap.parse_args()
 
     cfg = load_config(args.config)
     out = run_dir(cfg, args.run_name)
+    with run_lock(out):
+        analyze_run(cfg, out)
+
+
+def analyze_run(cfg, out):
     adir = out / "analysis"
     (adir / "tables").mkdir(parents=True, exist_ok=True)
     rubric = load_rubric(project_path(cfg["rubric_file"]))
+    require_valid_run(out, cfg, rubric)
+    validate_human_sample(out, cfg, rubric)
     sc = cfg.get("scoring", {})
     weights = sc.get("class_weights", {"positive_control": 0.4, "tricky": 0.35, "negative_control": 0.25})
     b, seed = int(sc.get("bootstrap_samples", 2000)), int(sc.get("seed", 680))
     thresholds = sc.get("rating_thresholds", {"strong": 80, "adequate": 60})
     max_fa = float(sc.get("max_false_alarm_rate_for_strong", 0.10))
 
+    write_json(adir / "manifest.json", {"run_name": out.name, "status": "running", "analyzed_at": now_iso(),
+               "scoring_config": sc, "rubric_sha256": rubric.sha256,
+               "judging": json.loads((out / "judging.json").read_text(encoding="utf-8"))})
     df = load_frame(out)
-    targets = [t["name"] for t in cfg["targets"] if t["name"] in set(df["target"])]
-    conds = [c for c in cfg["system_prompt_conditions"] if c in set(df["condition"])]
+    saved_cfg = load_manifest(out)["config_snapshot"]
+    targets = [t["name"] for t in saved_cfg["targets"] if t["name"] in set(df["target"])]
+    conds = [c for c in saved_cfg["system_prompt_conditions"] if c in set(df["condition"])]
     print(f"Analysing {len(df)} rated responses: {targets} x {conds}")
 
     l4, cls, det, ambmix = score_tables(df, targets, conds, weights, b, seed, thresholds, max_fa)
@@ -522,9 +552,9 @@ def main() -> None:
     stype = scam_type_table(df, targets)
     for name, t in [("l4_scores", l4), ("class_scores", cls), ("detection", det), ("comparisons", cmp),
                     ("test_retest", trt), ("tricky_verdict_mix", ambmix), ("tricky_flag_rate_comparison", ambcmp), ("inter_rater", irr), ("recall_by_scam_type", stype)]:
-        t.to_csv(adir / "tables" / f"{name}.csv", index=False, quoting=csv.QUOTE_MINIMAL)
+        write_text_atomic(adir / "tables" / f"{name}.csv", t.to_csv(index=False, quoting=csv.QUOTE_MINIMAL))
     figs = make_figures(adir / "figures", l4, det, targets, conds, ambmix)
-    (adir / "qualitative_examples.md").write_text(qualitative(df, targets), encoding="utf-8")
+    write_text_atomic(adir / "qualitative_examples.md", qualitative(df, targets))
 
     # ---------- summary.md
     det_view = pd.DataFrame([{
@@ -582,7 +612,10 @@ def main() -> None:
               "## 8. Recall by scam type (positive controls)", md_table(stype), ""]
     if figs:
         parts += ["## Figures"] + [f"![{f}]({f})" for f in figs] + [""]
-    (adir / "summary.md").write_text("\n".join(parts), encoding="utf-8")
+    write_text_atomic(adir / "summary.md", "\n".join(parts))
+    analysis_manifest = json.loads((adir / "manifest.json").read_text(encoding="utf-8"))
+    analysis_manifest.update(status="completed", finished=now_iso())
+    write_json(adir / "manifest.json", analysis_manifest)
     print(f"Wrote {adir / 'summary.md'}, tables/, figures/ and qualitative_examples.md")
 
 

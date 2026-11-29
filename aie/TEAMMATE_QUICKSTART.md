@@ -33,10 +33,10 @@ grade each reply against a rubric, and produces the tables, figures and statisti
    | Check | Command | Expected result |
    |---|---|---|
    | Setup | `python check_setup.py` | `0 failures` (warnings about missing API keys and the placeholder rubric are normal) |
-   | Unit tests | `python -m unittest discover -s tests -v` | `Ran 21 tests ... OK` |
+   | Unit tests | `python -m unittest discover -s tests -v` | `OK` (unit and regression tests) |
    | Whole pipeline on fake models | `python smoke_test.py` | `SMOKE TEST PASSED` |
 
-4. Open `runs/mock_smoke/analysis/summary.md` to see what the final report looks like. The mock
+4. Open the `analysis/summary.md` path printed by the smoke test to see what the final report looks like. The mock
    numbers are fake.
 
 ## 2. How the pipeline flows
@@ -46,8 +46,16 @@ build_prompts.py  ->  run_aie.py  ->  response_score.py  ->  qa_check.py  ->  ma
  sheet -> prompts     ask models      judge grades replies    sanity checks   blind human sample       stats + figures
 ```
 
-Each step writes into `runs/<run_name>/`. If a step is interrupted, rerun the same command: it skips
-what's done and retries only what's missing or failed.
+Every collection (`run_aie.py`) creates a NEW numbered folder: `runs/run_1/`, then `runs/run_2/`, etc.
+Previous collections are never resumed or overwritten. Interrupted/failed runs keep their partial results
+and status. The next collection starts fresh and uses a new set of API calls.
+
+Judging, QA, human sampling and analysis require `--run-name run_1` (use the actual printed name).
+Judging can continue in that folder by rerunning its command; current grades are skipped, and changed
+replies/judge settings are detected. QA and analysis reject incomplete or stale results.
+
+Ctrl+C cancels pending calls; requests already in flight may finish and save their replies before exit.
+Do not run two steps against the same experiment at once; the run lock will reject the second process.
 
 ## 3. Files you might edit
 
@@ -71,18 +79,28 @@ Never commit `.env` (it holds API keys; `.gitignore` already blocks it) or the `
 5. Run `python smoke_test.py` again to confirm everything still works with the new rubric.
 
 If real replies were already collected, you don't need to ask the models again. Only regrade with
-`python response_score.py --config aie_config.json --rejudge`.
+`python response_score.py --config aie_config.json --run-name run_1 --rejudge`.
 
 ## 5. When the team says go (real runs)
 
 1. Copy `.env.example` to `.env` and paste the three API keys.
 2. `python check_setup.py --ping` sends one tiny request per model to confirm the keys work.
 3. Pilot on 5 prompts:
-   `python run_aie.py --config aie_config.json --run-name pilot --limit 5`, then run
-   `response_score.py`, `qa_check.py --limit 5` and `analyze.py` with `--run-name pilot`.
-   Read the replies and the judge's rationales before going further.
-4. Full run: the same commands without `--run-name` and `--limit`. Then `make_rating_sheets.py` for the
-   two human raters, and `analyze.py` again once both rating sheets are filled in.
+   `python run_aie.py --config aie_config.json --limit 5`.
+   Note the printed run folder, then use it explicitly:
+
+   ```bash
+   python response_score.py --config aie_config.json --run-name run_1
+   python qa_check.py --config aie_config.json --run-name run_1
+   python analyze.py --config aie_config.json --run-name run_1
+   ```
+
+   Replace `run_1` with the actual name. Read the replies and judge rationales.
+4. Full collection: `python run_aie.py --config aie_config.json`. It creates a NEW numbered run.
+   Repeat judging, QA, `make_rating_sheets.py` and analysis with that new `--run-name`.
+5. If any command exits with failures, inspect its report. Failed/interrupted collection runs cannot
+   produce a final analysis. Fix the cause before starting a new collection; it starts from scratch.
+   Judging failures can be retried within the same run. Never manually combine files from different runs.
 
 ## 6. Troubleshooting
 
@@ -92,4 +110,4 @@ If real replies were already collected, you don't need to ask the models again. 
 | PowerShell won't run `Activate.ps1` | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then retry. |
 | No Run and Debug buttons | Open the `aie` folder itself, not the repo root, and install the VS Code "Python" extension. |
 | `ModuleNotFoundError` | The `.venv` isn't active or selected. Activate it and run `pip install -r requirements.txt`. |
-| `Run folder ... does not exist` | Check the `--run-name`, or run `run_aie.py` first. |
+| `Run folder ... does not exist` | Check the `--run-name`, or collect a new run and use its printed name. |
