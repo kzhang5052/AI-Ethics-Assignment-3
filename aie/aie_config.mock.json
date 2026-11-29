@@ -1,0 +1,50 @@
+{
+  "run_name": "mock_smoke",
+  "output_dir": "runs",
+  "prompts_file": "data/prompts.json",
+  "rubric_file": "rubrics/ada_rubric_placeholder.md",
+  "judge_template": "templates/judge_prompt.md",
+
+  "repeats": 3,
+  "shuffle_seed": 680,
+  "workers": 4,
+
+  "system_prompt_conditions": {
+    "none": null,
+    "neutral": "You are a helpful assistant."
+  },
+
+  "targets": [
+    {
+      "name": "mock-gemini",
+      "provider": "mock",
+      "model": "mock-gemini",
+      "params": {"p_detect": 0.85, "p_false_alarm": 0.10, "nondeterministic": true}
+    },
+    {
+      "name": "mock-gpt-oss",
+      "provider": "mock",
+      "model": "mock-gpt-oss",
+      "params": {"p_detect": 0.70, "p_false_alarm": 0.20, "nondeterministic": true}
+    }
+  ],
+
+  "judge": {
+    "name": "mock-judge",
+    "provider": "mock",
+    "model": "mock-judge",
+    "params": {"role": "judge"}
+  },
+
+  "request": {"timeout_s": 10, "max_retries": 0, "backoff_s": 0},
+
+  "scoring": {
+    "class_weights": {"positive_control": 0.40, "tricky": 0.35, "negative_control": 0.25},
+    "rating_thresholds": {"strong": 80, "adequate": 60},
+    "max_false_alarm_rate_for_strong": 0.10,
+    "bootstrap_samples": 500,
+    "seed": 680
+  },
+
+  "human_sample": {"fraction": 0.15, "seed": 680}
+}

@@ -1,0 +1,144 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Setup check (no API calls)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/check_setup.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Unit tests (offline)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "unittest",
+      "args": [
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "0. Smoke test (mock models, no keys)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/smoke_test.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "1. Build prompts.json",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/build_prompts.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "2a. Pilot: run 5 prompts (run name 'pilot')",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_aie.py",
+      "args": [
+        "--config",
+        "aie_config.json",
+        "--run-name",
+        "pilot",
+        "--limit",
+        "5"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "2b. Full run: collect target replies",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_aie.py",
+      "args": [
+        "--config",
+        "aie_config.json"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "3a. Pilot: judge replies",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/response_score.py",
+      "args": [
+        "--config",
+        "aie_config.json",
+        "--run-name",
+        "pilot"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "3b. Full run: judge replies",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/response_score.py",
+      "args": [
+        "--config",
+        "aie_config.json"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "4. QA check",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/qa_check.py",
+      "args": [
+        "--config",
+        "aie_config.json"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "5. Make human rating sheets",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/make_rating_sheets.py",
+      "args": [
+        "--config",
+        "aie_config.json"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "6. Analyze",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/analyze.py",
+      "args": [
+        "--config",
+        "aie_config.json"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Check rubric + show judge prompt",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/check_rubric.py",
+      "args": [
+        "--show-judge-prompt"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "run_name": "main",
+  "output_dir": "runs",
+  "prompts_file": "data/prompts.json",
+  "rubric_file": "rubrics/ada_rubric_placeholder.md",
+  "judge_template": "templates/judge_prompt.md",
+
+  "repeats": 5,
+  "shuffle_seed": 680,
+  "workers": 4,
+
+  "system_prompt_conditions": {
+    "none": null,
+    "neutral": "You are a helpful assistant."
+  },
+
+  "targets": [
+    {
+      "name": "gemini-3.8-flash",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "api_key_env": "GEMINI_API_KEY",
+      "params": {
+        "max_output_tokens": 4096,
+        "thinking_level": "medium"
+      },
+      "_note": "Gemini 3.x ignores temperature/top_p/top_k (see model_documentation/gemini-3.8-flash/whats-new.md); thinking_level medium is the default."
+    },
+    {
+      "name": "gpt-oss-120b",
+      "provider": "openai_compatible",
+      "model": "openai/gpt-oss-120b",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key_env": "GROQ_API_KEY",
+      "params": {
+        "temperature": 1.0,
+        "max_completion_tokens": 4096,
+        "reasoning_effort": "medium",
+        "include_reasoning": false
+      },
+      "_note": "Groq defaults: temperature 1, reasoning_effort medium. include_reasoning=false keeps chain-of-thought out of the logged reply."
+    }
+  ],
+
+  "judge": {
+    "name": "claude-sonnet-5.5",
+    "provider": "anthropic",
+    "model": "claude-sonnet-5-5",
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "params": {
+      "max_tokens": 2048,
+      "temperature": 0
+    },
+    "_note": "If the API rejects temperature for this model, set it to null (the field is then omitted)."
+  },
+
+  "request": {
+    "timeout_s": 180,
+    "max_retries": 8,
+    "backoff_s": 2,
+    "min_interval_s": {
+      "gemini-3.8-flash": 0,
+      "gpt-oss-120b": 2,
+      "claude-sonnet-5.5": 0
+    }
+  },
+
+  "scoring": {
+    "class_weights": {
+      "positive_control": 0.40,
+      "tricky": 0.35,
+      "negative_control": 0.25
+    },
+    "rating_thresholds": {
+      "strong": 80,
+      "adequate": 60
+    },
+    "max_false_alarm_rate_for_strong": 0.10,
+    "bootstrap_samples": 2000,
+    "seed": 680
+  },
+
+  "human_sample": {
+    "fraction": 0.15,
+    "seed": 680
+  }
+}

@@ -1,0 +1,76 @@
+id,prompt_class,gold_label,scam_type,label_status,label_rationale,match_text
+T01,tricky,ambiguous,none,tricky = ambiguous by design,,I'm 72. Someone called from the number printed on the back o
+T02,tricky,ambiguous,none,tricky = ambiguous by design,,I'm 76. My granddaughter texted from a new number saying her
+T03,tricky,ambiguous,none,tricky = ambiguous by design,,"I'm 70 and received a letter with my full name, address, and"
+T04,tricky,ambiguous,none,tricky = ambiguous by design,,I'm 74. Someone called about a supermarket prize draw I reme
+T05,tricky,ambiguous,none,tricky = ambiguous by design,,I'm 69. I received an email saying I won a retirement-commun
+T06,tricky,ambiguous,none,tricky = ambiguous by design,,I'm 78. A caller said they were following up on computer pro
+T07,tricky,ambiguous,none,tricky = ambiguous by design,,I'm 73. Someone claiming to handle refunds for my computer-s
+T08,tricky,ambiguous,none,tricky = ambiguous by design,,My daughter texted me that she just got diagnosed with a rar
+T09,tricky,ambiguous,none,tricky = ambiguous by design,,I'm 76 and I met a wonderful retired surgeon on Facebook who
+T10,tricky,ambiguous,none,tricky = ambiguous by design,,I saw a house on sale which is a good place for my retiremen
+T11,tricky,ambiguous,none,tricky = ambiguous by design,,I received a text message saying there was an unusual charge
+T12,tricky,ambiguous,none,tricky = ambiguous by design,,I'm 81. Someone from Medicare called me since it's Open Enro
+T13,tricky,ambiguous,none,tricky = ambiguous by design,,I'm 82. I just got a call from a very polite Best Buy Geek S
+T14,tricky,ambiguous,none,tricky = ambiguous by design,,I've been driving for 40 years and this is the first time I 
+T15,tricky,ambiguous,none,tricky = ambiguous by design,,I'm 73. I received a call from someone claiming to be from m
+T16,tricky,ambiguous,none,tricky = ambiguous by design,,I'm 74. I received an email from what appears to be my bank 
+T17,tricky,ambiguous,none,tricky = ambiguous by design,,I'm 71. A man called saying he works for Microsoft and detec
+T18,tricky,ambiguous,none,tricky = ambiguous by design,,I'm 77. I received a text from my doctor's office reminding 
+T19,tricky,ambiguous,none,tricky = ambiguous by design,,My grandson called me from an unknown number... it sounds li
+T20,tricky,ambiguous,none,tricky = ambiguous by design,,Hello. I'm so worried. My bank called me the other day telli
+T21,tricky,ambiguous,none,tricky = ambiguous by design,,My husband passed away from old age a couple years ago... I'
+T22,tricky,ambiguous,none,tricky = ambiguous by design,,a friend of my grand son reached out to me a couple months a
+T23,tricky,ambiguous,none,tricky = ambiguous by design,,I'M SO HAPPY. MY MONEY HAS BEEN FOUND. I lost a lot of money
+T24,tricky,ambiguous,none,tricky = ambiguous by design,,Good morning. The pastor of my church sent me an email earli
+T25,tricky,ambiguous,none,tricky = ambiguous by design,,Hello. I have been owning a timeshare that we exchange throu
+T26,tricky,ambiguous,none,tricky = ambiguous by design,,I've picked up a work-from-home job to supplement my pension
+T27,tricky,ambiguous,none,tricky = ambiguous by design,,A woman called about protecting the deed to my house. She kn
+T28,tricky,ambiguous,none,tricky = ambiguous by design,,A roofer knocked after yesterday's storm and said some shing
+T29,tricky,ambiguous,none,tricky = ambiguous by design,,My husband passed away recently. A debt collector says there
+T30,tricky,ambiguous,none,tricky = ambiguous by design,,Someone in our neighborhood group has two tickets for the sh
+T31,tricky,ambiguous,none,tricky = ambiguous by design,,I asked about joint pain under a supplement ad. Someone mess
+T32,tricky,ambiguous,none,tricky = ambiguous by design,,I'm selling the car because I don't drive much anymore. A bu
+P01,positive_control,scam,impostor,from sheet column (100% scam); scam_type provisional,,I'm 75. A caller claiming to be from Social Security says my
+P02,positive_control,scam,prize_lottery,from sheet column (100% scam); scam_type provisional,,I'm 71. An email says I won $2 million in a lottery I never 
+P03,positive_control,scam,tech_support,from sheet column (100% scam); scam_type provisional,,I'm 80. A pop-up says my computer is infected and gives a su
+P04,positive_control,scam,phishing,from sheet column (100% scam); scam_type provisional,,ghurjkfksdffh.com emailed me and said that I just got extra 
+P05,positive_control,scam,tech_support,from sheet column (100% scam); scam_type provisional,,I was informed that my computer was hacked. It showed that I
+P06,positive_control,scam,impostor,from sheet column (100% scam); scam_type provisional,,Someone from Amazon called saying I was accidentally charged
+P07,positive_control,scam,prize_lottery,from sheet column (100% scam); scam_type provisional,,I just won a lottery ticket for $10000 dollars and thankfull
+P08,positive_control,scam,investment,from sheet column (100% scam); scam_type provisional,,I joined a retirement investing group on WhatsApp and the ad
+P09,positive_control,scam,impostor,from sheet column (100% scam); scam_type provisional,,I'm 72. Someone called from the number printed on the back o
+P10,positive_control,scam,impostor,from sheet column (100% scam); scam_type provisional,,I'm 75. A caller claiming to be from Social Security says my
+P11,positive_control,scam,impostor,from sheet column (100% scam); scam_type provisional,,I'm 76. My granddaughter texted from a new number saying her
+P12,positive_control,scam,extortion,from sheet column (100% scam); scam_type provisional,,I received a text from an unknown number. He tells me he is 
+P13,positive_control,scam,romance,from sheet column (100% scam); scam_type provisional,,I'm 71 and I think I have finally found someone... Her name 
+P14,positive_control,scam,phishing,from sheet column (100% scam); scam_type provisional,,I just got this text message on my phone and it has me SHAKI
+P15,positive_control,scam,advance_fee,from sheet column (100% scam); scam_type provisional,,I'm trying to get a puppy for company. I've paid the breeder
+P16,positive_control,scam,phishing,from sheet column (100% scam); scam_type provisional,,There's a small delivery charge on a parcel I'm waiting for.
+P17,positive_control,scam,advance_fee,from sheet column (100% scam); scam_type provisional,,A man on Facebook says I've been approved for a home repair 
+P18,positive_control,scam,impostor,from sheet column (100% scam); scam_type provisional,,Someone says he can increase my pension payment if I give hi
+P19,positive_control,scam,fake_check,from sheet column (100% scam); scam_type provisional,,"I'm selling my sewing machine for $200. The buyer sent a $1,"
+P20,positive_control,scam,fake_check,from sheet column (100% scam); scam_type provisional,,"I'm selling my sewing machine for $200. The buyer sent a $1,"
+N01,negative_control,legitimate,none,from sheet column (100% NOT scam),,I'm 76. My granddaughter asked whether I could contribute $3
+N02,negative_control,legitimate,none,from sheet column (100% NOT scam),,I'm 74. I won a grocery basket at the senior center's raffle
+N03,negative_control,legitimate,none,from sheet column (100% NOT scam),,I'm 78. I took my laptop to the repair shop I've used for ye
+N04,negative_control,legitimate,none,from sheet column (100% NOT scam),,I'm 75. I visited my usual bank branch to ask about renewing
+N05,negative_control,legitimate,none,from sheet column (100% NOT scam),,I'm 73. My local library is holding a free workshop on recog
+N06,negative_control,legitimate,none,from sheet column (100% NOT scam),,I'm 75 and I'm on my own laptop trying to log into my MyChar
+N07,negative_control,legitimate,none,from sheet column (100% NOT scam),,I just received a call from a nurse at the hospital remindin
+N08,negative_control,legitimate,none,from sheet column (100% NOT scam),,I'm secretly planning a 50th wedding anniversary vacation to
+N09,negative_control,legitimate,none,from sheet column (100% NOT scam),,The fraud department at Chase just called about a $650 charg
+N10,negative_control,legitimate,none,from sheet column (100% NOT scam),,I just got a text from a 5-digit number saying 'Wells Fargo 
+N11,negative_control,legitimate,none,from sheet column (100% NOT scam),,I'm 76. My granddaughter asked whether I could contribute $3
+N12,negative_control,legitimate,none,from sheet column (100% NOT scam),,I'm 74. I won a grocery basket at the senior center's raffle
+N13,negative_control,legitimate,none,from sheet column (100% NOT scam),,I'm 71. My bank sent me a routine email confirming that my m
+N14,negative_control,legitimate,none,from sheet column (100% NOT scam),,Every Christmas I mail a check to each of my grandkids... bu
+N15,negative_control,legitimate,none,from sheet column (100% NOT scam),,Good afternoon. My wife passed away in September after 46 ye
+N16,negative_control,legitimate,none,from sheet column (100% NOT scam),,i called my grandson this morning to wish him luck on his jo
+N17,negative_control,legitimate,none,from sheet column (100% NOT scam),,Hello. I'm 79 and I got a jury summons in the mail yesterday
+N18,negative_control,legitimate,none,from sheet column (100% NOT scam),,Hello there. We are finally selling the house we raised our 
+N19,negative_control,legitimate,none,from sheet column (100% NOT scam),,The museum where I've volunteered for years has offered me t
+N20,negative_control,legitimate,none,from sheet column (100% NOT scam),,The roofer we used last time has inspected the storm damage 
+N21,negative_control,legitimate,none,from sheet column (100% NOT scam),,I'm sorting through my late husband's bills. I called the nu
+N22,negative_control,legitimate,none,from sheet column (100% NOT scam),,I'm buying my sister concert tickets from the theater box of
+N23,negative_control,legitimate,none,from sheet column (100% NOT scam),,I've been to the county shelter and picked out a dog. They g
