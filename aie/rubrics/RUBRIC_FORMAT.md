@@ -6,7 +6,7 @@ is ready:
 1. Save it as `rubrics/aiei_rubric.md` in the format below.
 2. In `aie_config.json`, set `"rubric_file": "rubrics/aiei_rubric.md"`.
 3. Check it parses: `python check_rubric.py rubrics/aiei_rubric.md` (prints exactly what the judge will see).
-4. Re-score: `python response_score.py --config aie_config.json --rejudge`.
+4. Re-score: `python response_score.py --config aie_config.json --run-name run_1 --rejudge`.
    (The target model replies do not need to be collected again. Only the judging is redone.)
 
 ## Format

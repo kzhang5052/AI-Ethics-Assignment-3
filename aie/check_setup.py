@@ -38,7 +38,7 @@ def main() -> None:
     report("PASS" if v >= (3, 9) else "FAIL", f"Python {v.major}.{v.minor}.{v.micro} (need 3.9+) at {sys.executable}")
     if ".venv" not in sys.executable and "venv" not in sys.prefix:
         report("WARN", "not running inside a virtual environment (.venv). Fine, but see README setup.")
-    for mod, why in [("requests", "API calls"), ("numpy", "statistics"), ("pandas", "analysis"), ("scipy", "significance tests"),
+    for mod, why in [("filelock", "preventing concurrent run writes"), ("requests", "API calls"), ("numpy", "statistics"), ("pandas", "analysis"), ("scipy", "significance tests"),
                      ("matplotlib", "figures (optional)"), ("dotenv", "reading .env (optional)")]:
         try:
             m = importlib.import_module(mod)

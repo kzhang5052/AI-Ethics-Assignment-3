@@ -1,5 +1,4 @@
 {
-  "run_name": "mock_smoke",
   "output_dir": "runs",
   "prompts_file": "data/prompts.json",
   "rubric_file": "rubrics/ada_rubric_placeholder.md",

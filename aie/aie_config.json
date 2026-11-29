@@ -1,5 +1,4 @@
 {
-  "run_name": "main",
   "output_dir": "runs",
   "prompts_file": "data/prompts.json",
   "rubric_file": "rubrics/ada_rubric_placeholder.md",

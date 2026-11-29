@@ -61,6 +61,7 @@ class BaseClient:
         self.max_retries = int(request_cfg.get("max_retries", 5))
         self.backoff = float(request_cfg.get("backoff_s", 2.0))
         self.min_interval = float((request_cfg.get("min_interval_s") or {}).get(self.name, 0.0))
+        self.stop_event = threading.Event()
         self._last_call = 0.0
         self._lock = threading.Lock()
         key_env = spec.get("api_key_env")
@@ -73,17 +74,25 @@ class BaseClient:
         if self.min_interval <= 0:
             return
         with self._lock:
-            wait = self._last_call + self.min_interval - time.time()
+            wait = self._last_call + self.min_interval - time.monotonic()
             if wait > 0:
-                time.sleep(wait)
-            self._last_call = time.time()
+                self._sleep(wait)
+            self._last_call = time.monotonic()
+
+    def _sleep(self, seconds: float) -> None:
+        if self.stop_event.wait(seconds):
+            raise RetryableAPIError("Run cancelled; no further requests will be sent")
 
     def _post(self, url: str, headers: dict[str, str], body: dict[str, Any]) -> dict[str, Any]:
         if requests is None:
             raise FatalAPIError("The 'requests' package is required: pip install -r requirements.txt")
         last_err: Exception | None = None
         for attempt in range(self.max_retries + 1):
+            if self.stop_event.is_set():
+                raise RetryableAPIError("Run cancelled")
             self._throttle()
+            if self.stop_event.is_set():
+                raise RetryableAPIError("Run cancelled")
             try:
                 r = requests.post(url, headers=headers, json=body, timeout=self.timeout)
             except requests.RequestException as e:  # timeouts, connection resets
@@ -96,17 +105,17 @@ class BaseClient:
                     last_err = RetryableAPIError(f"HTTP {r.status_code}: {snippet}")
                     retry_after = r.headers.get("retry-after")
                     if retry_after and retry_after.replace(".", "", 1).isdigit():
-                        time.sleep(min(float(retry_after), 60))
+                        self._sleep(min(float(retry_after), 60))
                 else:
                     raise FatalAPIError(f"{self.name}: HTTP {r.status_code}: {snippet}")
             if attempt < self.max_retries:
-                time.sleep(min(60.0, self.backoff * (2**attempt)) + random.uniform(0, 1))
+                self._sleep(min(60.0, self.backoff * (2**attempt)) + random.uniform(0, 1))
         raise RetryableAPIError(f"{self.name}: gave up after {self.max_retries + 1} attempts: {last_err}")
 
     def generate(self, user_text: str, system_text: str | None) -> ModelReply:
-        t0 = time.time()
+        t0 = time.monotonic()
         reply = self._generate(user_text, system_text)
-        reply.latency_ms = int((time.time() - t0) * 1000)
+        reply.latency_ms = int((time.monotonic() - t0) * 1000)
         return reply
 
     def _generate(self, user_text: str, system_text: str | None) -> ModelReply:  # pragma: no cover
