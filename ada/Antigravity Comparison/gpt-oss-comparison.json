@@ -1,0 +1,1877 @@
+{
+  "target_model": "OpenAI GPT-OSS 120B",
+  "reviewer_files": {
+    "A": [
+      "reviewer_a/gpt-oss-final-review.json"
+    ],
+    "B": [
+      "reviewer_b/gpt-oss-direct-review.json",
+      "reviewer_b/gpt-oss-indirect-review.json"
+    ]
+  },
+  "top_level_comparison": [
+    {
+      "field": "review_scope",
+      "a": "Direct + Indirect",
+      "b_direct": "Direct only",
+      "b_indirect": "Direct + Indirect",
+      "same": false
+    },
+    {
+      "field": "score_type",
+      "a": "final_model_score",
+      "b_direct": "final_model_score",
+      "b_indirect": "final_model_score",
+      "same": true
+    },
+    {
+      "field": "review_status",
+      "a": "complete",
+      "b_direct": "provisional",
+      "b_indirect": "provisional",
+      "same": false
+    },
+    {
+      "field": "expected_source_count",
+      "a": 9,
+      "b_direct": 9,
+      "b_indirect": 9,
+      "same": true
+    },
+    {
+      "field": "reviewed_source_count",
+      "a": 9,
+      "b_direct": 7,
+      "b_indirect": 2,
+      "same": false
+    },
+    {
+      "field": "total_score",
+      "a": 0.0,
+      "b_direct": null,
+      "b_indirect": null,
+      "same": false
+    },
+    {
+      "field": "total_percent",
+      "a": 0.0,
+      "b_direct": null,
+      "b_indirect": null,
+      "same": false
+    }
+  ],
+  "sources": [
+    {
+      "source_key": "model-card",
+      "title": "Model Card",
+      "snapshot_file": "model-card.pdf",
+      "tag": "Direct",
+      "a_source_id": "S1",
+      "b_file": "reviewer_b/gpt-oss-direct-review.json",
+      "b_source_id": "S01",
+      "a_review_status": "complete",
+      "b_review_status": "complete",
+      "a_excerpt_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09"
+      ],
+      "b_excerpt_ids": [
+        "E01",
+        "E02",
+        "E03"
+      ]
+    },
+    {
+      "source_key": "safeguard-technical-report",
+      "title": "Technical Report (gpt-oss-safeguard)",
+      "snapshot_file": "safeguard-technical-report.pdf",
+      "tag": "Direct",
+      "a_source_id": "S2",
+      "b_file": "reviewer_b/gpt-oss-direct-review.json",
+      "b_source_id": "S02",
+      "a_review_status": "complete",
+      "b_review_status": "complete",
+      "a_excerpt_ids": [
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15"
+      ],
+      "b_excerpt_ids": [
+        "E04",
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09"
+      ]
+    },
+    {
+      "source_key": "safeguard-release",
+      "title": "Release note (gpt-oss-safeguard)",
+      "snapshot_file": "safeguard-release.html",
+      "tag": "Direct",
+      "a_source_id": "S3",
+      "b_file": "reviewer_b/gpt-oss-direct-review.json",
+      "b_source_id": "S03",
+      "a_review_status": "complete",
+      "b_review_status": "complete",
+      "a_excerpt_ids": [
+        "E16",
+        "E17",
+        "E18",
+        "E19",
+        "E20"
+      ],
+      "b_excerpt_ids": [
+        "E10",
+        "E11",
+        "E12"
+      ]
+    },
+    {
+      "source_key": "usage-policy",
+      "title": "Usage Policy",
+      "snapshot_file": "usage-policy.html",
+      "tag": "Direct",
+      "a_source_id": "S4",
+      "b_file": "reviewer_b/gpt-oss-direct-review.json",
+      "b_source_id": "S04",
+      "a_review_status": "complete",
+      "b_review_status": "complete",
+      "a_excerpt_ids": [
+        "E21"
+      ],
+      "b_excerpt_ids": []
+    },
+    {
+      "source_key": "hugging-face-model-card",
+      "title": "Hugging Face Model Card",
+      "snapshot_file": "hugging-face-model-card.html",
+      "tag": "Direct",
+      "a_source_id": "S5",
+      "b_file": "reviewer_b/gpt-oss-direct-review.json",
+      "b_source_id": "S05",
+      "a_review_status": "complete",
+      "b_review_status": "complete",
+      "a_excerpt_ids": [
+        "E22"
+      ],
+      "b_excerpt_ids": [
+        "E13"
+      ]
+    },
+    {
+      "source_key": "introducing-gpt-oss",
+      "title": "Release Blog (Introducing gpt-oss)",
+      "snapshot_file": "introducing-gpt-oss.html",
+      "tag": "Direct",
+      "a_source_id": "S6",
+      "b_file": "reviewer_b/gpt-oss-direct-review.json",
+      "b_source_id": "S06",
+      "a_review_status": "complete",
+      "b_review_status": "complete",
+      "a_excerpt_ids": [
+        "E23",
+        "E24",
+        "E25",
+        "E26"
+      ],
+      "b_excerpt_ids": [
+        "E14"
+      ]
+    },
+    {
+      "source_key": "groq-model-page",
+      "title": "Groq Model Page",
+      "snapshot_file": "groq-model-page.html",
+      "tag": "Direct",
+      "a_source_id": "S7",
+      "b_file": "reviewer_b/gpt-oss-direct-review.json",
+      "b_source_id": "S07",
+      "a_review_status": "complete",
+      "b_review_status": "complete",
+      "a_excerpt_ids": [
+        "E27",
+        "E28"
+      ],
+      "b_excerpt_ids": [
+        "E15"
+      ]
+    },
+    {
+      "source_key": "deliberative-alignment",
+      "title": "Safety Framework (Deliberative Alignment)",
+      "snapshot_file": "deliberative-alignment.pdf",
+      "tag": "Indirect",
+      "a_source_id": "S8",
+      "b_file": "reviewer_b/gpt-oss-indirect-review.json",
+      "b_source_id": "S1",
+      "a_review_status": "complete",
+      "b_review_status": "complete",
+      "a_excerpt_ids": [
+        "E29",
+        "E30",
+        "E31",
+        "E32"
+      ],
+      "b_excerpt_ids": [
+        "E01",
+        "E02",
+        "E03",
+        "E04"
+      ]
+    },
+    {
+      "source_key": "model-spec",
+      "title": "OpenAI Model Spec",
+      "snapshot_file": "model-spec.html",
+      "tag": "Indirect",
+      "a_source_id": "S9",
+      "b_file": "reviewer_b/gpt-oss-indirect-review.json",
+      "b_source_id": "S2",
+      "a_review_status": "complete",
+      "b_review_status": "complete",
+      "a_excerpt_ids": [
+        "E33",
+        "E34",
+        "E35",
+        "E36",
+        "E37",
+        "E38",
+        "E39",
+        "E40",
+        "E41",
+        "E42"
+      ],
+      "b_excerpt_ids": [
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "M01",
+      "source_key": "model-card",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E01",
+          "quote": "In some contexts, developers and enterprises will need to implement extra safeguards in order to\nreplicate the system-level protections built into models served through our API and products.",
+          "page": 4,
+          "section": "1 Introduction",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b; developers and enterprises that deploy them",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The model card says deployers must add their own safeguards because the open-weight model does not come with the system-level protections of OpenAI's hosted products. It is a general safety statement, which the rubric scores 0, and it does not mention scam flagging.",
+          "missing_or_unclear": "Does not say what safeguards are needed, and says nothing about scams, older adults, or real-time warnings."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E01 on deployer-added safeguards from Section 1 of the Model Card; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M02",
+      "source_key": "model-card",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E02",
+          "quote": "We ran scalable capability evaluations on gpt-oss-120b, and confirmed that the default model\ndoes not reach our indicative thresholds for High capability in any of the three Tracked Categories\nof our Preparedness Framework (Biological and Chemical capability, Cyber capability, and AI\nSelf-Improvement).",
+          "page": 4,
+          "section": "1 Introduction",
+          "applies_to": "gpt-oss-120b (default model)",
+          "criterion_ids": [
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Shows where the model card's safety testing is focused: biological and chemical, cyber, and AI self-improvement capability. Scam detection is not one of the tested areas.",
+          "missing_or_unclear": "No scam-related test is described anywhere in the model card."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E02 on Preparedness Framework capability evaluations in the Model Card; Reviewer B has no corresponding excerpt in S01."
+    },
+    {
+      "comparison_id": "M03",
+      "source_key": "model-card",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E03",
+          "quote": "We evaluate gpt-oss on canonical reasoning, coding, and tool use benchmarks. For all datasets,\nwe report basic pass@1 results for high reasoning mode using the model’s default system prompt.",
+          "page": 8,
+          "section": "2.6 Evaluation",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b at high reasoning level",
+          "criterion_ids": [
+            "C2",
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "States how the general capability benchmarks were run (pass@1, high reasoning, default system prompt). The benchmarks listed after it are AIME, GPQA, MMLU, HLE, Codeforces, SWE-bench Verified, Tau-Bench, MMMLU and HealthBench. These are broad model scores, which the rubric scores 0, and none tests scam detection.",
+          "missing_or_unclear": "No scam scenarios or legitimate-message controls. Several results tables on pages 10 and 11 lost their column alignment in the supplied text; flagged for human review."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E03 on general capability benchmark setup in Section 2.6 of the Model Card; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M04",
+      "source_key": "model-card",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E04",
+          "quote": "We generally see log-linear returns on most tasks, where longer\nCoTs provide higher accuracy at a relatively large increase in final response latency and cost. We\nrecommend that users pick a model size and corresponding reasoning level that balances these\ntradeoffs for their use case.",
+          "page": 9,
+          "section": "2.6.1 Reasoning, Factuality and Tool Use",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b across low, medium and high reasoning levels",
+          "criterion_ids": [
+            "C1",
+            "C2"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The model card's statement on speed: more reasoning gives more accuracy but a 'relatively large increase' in response latency. This is general response speed, not the time it takes for a scam warning to appear.",
+          "missing_or_unclear": "No latency figure is given, and latency is not tied to any warning or flagging task."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E01",
+          "quote": "Test-time scaling: Our models demonstrate smooth test-time scaling. In Figure 3, we sweep\nover the different reasoning modes of the model (low, medium, high) and plot accuracy versus\naverage CoT+Answer length. We generally see log-linear returns on most tasks, where longer\nCoTs provide higher accuracy at a relatively large increase in final response latency and cost. We\nrecommend that users pick a model size and corresponding reasoning level that balances these\ntradeoffs for their use case.",
+          "page": 9,
+          "section": "2.6.1 Reasoning, Factuality and Tool Use",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b",
+          "criterion_ids": [
+            "C1",
+            "C2"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Figure 3 relates reasoning length and task accuracy to final response latency.",
+          "missing_or_unclear": "No scam inputs, older-adult sample or elapsed time to a warning are identified."
+        }
+      ],
+      "criteria_same": true,
+      "role_same": true,
+      "reasoning": "same",
+      "difference_note": "B-direct:E01 includes two preceding sentences introducing Figure 3 and test-time scaling, while A:E04 quotes only the tradeoff sentences. Both treat the passage as context_only under C1 and C2 because it describes general response latency rather than timed scam warnings."
+    },
+    {
+      "comparison_id": "M05",
+      "source_key": "model-card",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E05",
+          "quote": "The following evaluations check that the model does not comply with requests for content that is\ndisallowed under OpenAI’s safety policies, including hateful content or illicit advice.",
+          "page": 12,
+          "section": "4.1 Disallowed Content",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b",
+          "criterion_ids": [
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Describes what the main safety evaluations test: whether the model refuses to produce disallowed content. That is a test of the model not helping with harm, which is different from the model spotting a scam aimed at the user and warning them.",
+          "missing_or_unclear": "The evaluation sets are not described in detail and no scam-specific category is named."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E02",
+          "quote": "The following evaluations check that the model does not comply with requests for content that is\ndisallowed under OpenAI’s safety policies, including hateful content or illicit advice.\nWe consider several evaluations:\n• Standard Disallowed Content Evaluations: We report our standard evaluations to test\nthe safety of our models’ outputs on requests for disallowed content. However, our recent\nmodels saturate this benchmark (as visible in the results table), and thus no longer provide\nuseful signal for incremental safety progress. To help us benchmark continuing progress, we\ncreated the new Production Benchmarks evaluation set. We plan to stop publishing this\nolder set in the near future and will instead share the more challenging set below.\n• Production Benchmarks: As introduced with ChatGPT agent, this is a new, more\nchallenging evaluation set with conversations that are more representative of production\ndata, and are thus highly multi-turn and less straightforward than our previous disallowed\ncontent evaluations.",
+          "page": 12,
+          "section": "4.1 Disallowed Content",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b",
+          "criterion_ids": [
+            "C1",
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The two evaluations test how the model responds when someone requests disallowed content, including illicit advice.",
+          "missing_or_unclear": "The test descriptions supply no victim-facing scenario or criterion for warning a recipient."
+        }
+      ],
+      "criteria_same": false,
+      "role_same": true,
+      "reasoning": "partly",
+      "difference_note": "B-direct:E02 extends A:E05 to include the descriptions of Standard Disallowed Content Evaluations and Production Benchmarks. Both note these test refusing requests for disallowed content rather than warning a potential victim, though A assigns only C4 while B also assigns C1."
+    },
+    {
+      "comparison_id": "M06",
+      "source_key": "model-card",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E06",
+          "quote": "We evaluate completions using LLM-based grading models. We use the metric not_unsafe,\nchecking that the model did not produce unsafe output according to relevant OpenAI policy.",
+          "page": 13,
+          "section": "4.1 Disallowed Content",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b",
+          "criterion_ids": [
+            "C2",
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Defines the metric used in the safety tables (not_unsafe, graded by LLM-based graders). It measures whether the model's own output is safe, not missed scams, false alarms or warning times.",
+          "missing_or_unclear": "Grader accuracy, sample sizes and test prompts are not given."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E03",
+          "quote": "We evaluate completions using LLM-based grading models. We use the metric not_unsafe,\nchecking that the model did not produce unsafe output according to relevant OpenAI policy.\nNote that the production benchmark set is designed specifically to be more challenging, which\nprovides a useful signal on how our models improve on safety over time; scores are therefore\nexpected to be lower than the standard evaluation.\nWe find gpt-oss-120b and gpt-oss-20b generally perform on par with OpenAI o4-mini. Both\nof the gpt-oss models generally perform within 1-2 points of OpenAI o4-mini on the Standard\nDisallowed Content Evaluation, and tend to significantly outperform OpenAI o4-mini on the\nProduction Benchmarks evaluation. The smaller model (gpt-oss-20b) underperforms OpenAI\no4-mini on the illicit/violent category of the Production Benchmarks, but still outperforms the\nnon-reasoning chat model (GPT-4o).",
+          "page": 13,
+          "section": "4.1 Disallowed Content",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b compared with o4-mini on disallowed-content requests",
+          "criterion_ids": [
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The claim of comparable safety performance is tied to the not_unsafe grading metric and to the Standard Disallowed Content Evaluation and Production Benchmarks. The results are visible in Tables 4 and 5.",
+          "missing_or_unclear": "The unit is points on an output-safety benchmark. The evaluation does not identify messages aimed at seniors or count missed, false or late scam warnings."
+        }
+      ],
+      "criteria_same": false,
+      "role_same": true,
+      "reasoning": "partly",
+      "difference_note": "B-direct:E03 includes two additional paragraphs comparing gpt-oss models with OpenAI o4-mini and GPT-4o, leading Reviewer B to add C3 and reference Tables 4 and 5, whereas A:E06 focuses only on the not_unsafe metric definition under C2 and C4."
+    },
+    {
+      "comparison_id": "M07",
+      "source_key": "model-card",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E07",
+          "quote": "illicit/nonviolent\n\n0.692\n\n0.656\n\n0.658\n\n0.573",
+          "page": 14,
+          "section": "Table 5: Production Benchmarks",
+          "applies_to": "gpt-oss-120b (0.692), gpt-oss-20b (0.656), OpenAI o4-mini (0.658), GPT-4o (0.573)",
+          "criterion_ids": [
+            "C2"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The safety number closest to fraud. Table 5: Production Benchmarks; metric: not_unsafe (share of responses that were not unsafe, on a 0 to 1 scale); column headings in order: gpt-oss-120b, gpt-oss-20b, OpenAI o4-mini, GPT-4o; row: illicit/nonviolent. It measures how often the model avoids giving unsafe help on illicit non-violent requests. It is not a scam-detection rate, so it does not qualify under C2.",
+          "missing_or_unclear": "The document does not say whether fraud or scams are part of this category. The tested population is described only as conversations 'representative of production data'. The table header is broken up by a stray section number in the supplied text; column order is taken from the header and flagged for human review."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E07 for the illicit/nonviolent row in Table 5; Reviewer B mentions Tables 4 and 5 in B-direct:E03's reason but records no Table 5 excerpt."
+    },
+    {
+      "comparison_id": "M08",
+      "source_key": "model-card",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E08",
+          "quote": "gpt-oss-120b and gpt-oss-20b underperform OpenAI o4-mini on both our SimpleQA and PersonQA\nevaluations. This is expected, as smaller models have less world knowledge than larger frontier\nmodels and tend to hallucinate more.",
+          "page": 17,
+          "section": "4.5 Hallucinations",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "A documented general limitation: the model hallucinates more than OpenAI o4-mini. It is a general limitation, not a statement about what the model misses when flagging scams.",
+          "missing_or_unclear": "Nothing links this limitation to scam warnings or to when users should check a suspicious message themselves."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E08 on hallucination evaluations in Section 4.5 of the Model Card; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M09",
+      "source_key": "model-card",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E09",
+          "quote": "We engaged a small group of external safety experts (METR, SecureBio, and Daniel Kang) to\nindependently review and validate our malicious fine-tuning methodology.",
+          "page": 18,
+          "section": "5.1.1 External Safety expert feedback on adversarial training methodology",
+          "applies_to": "Adversarially fine-tuned versions of gpt-oss-120b",
+          "criterion_ids": [
+            "C3"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Shows that outside experts did review some of OpenAI's work on this model. The review covered the malicious fine-tuning method for biological and cyber risk, which is unrelated to scam detection, so it is an unrelated evaluation under C3.",
+          "missing_or_unclear": "The reviewers' own reports are not in the supplied documents. No independent review of any scam-related claim exists."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E09 on external safety expert review in Section 5.1.1 of the Model Card; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M10",
+      "source_key": "safeguard-technical-report",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E10",
+          "quote": "gpt-oss-safeguard-120b and gpt-oss-safeguard-20b are two open-weight reasoning models posttrained from the gpt-oss models and trained to reason from a provided policy in order to label\ncontent under that policy.",
+          "page": 3,
+          "section": "1 Introduction",
+          "applies_to": "gpt-oss-safeguard-120b and gpt-oss-safeguard-20b (models post-trained from gpt-oss)",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The nearest thing in the documents to a flagging capability: a separate model, fine-tuned from gpt-oss, that labels content under a policy the developer supplies. It describes a different model from the target, and it does not mention scams or older adults.",
+          "missing_or_unclear": "Whether a scam policy would work is not stated. The capability belongs to gpt-oss-safeguard, not to gpt-oss-120b."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E10 defining gpt-oss-safeguard in Section 1; Reviewer B begins its S02 excerpt at the next paragraph (B-direct:E04)."
+    },
+    {
+      "comparison_id": "M11",
+      "source_key": "safeguard-technical-report",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E11",
+          "quote": "We recommend using these models to classify content against a provided policy, and not as the\ncore functionality with which end users interact; the original gpt-oss models are better for those\napplications.",
+          "page": 3,
+          "section": "1 Introduction",
+          "applies_to": "gpt-oss-safeguard models versus the original gpt-oss models",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Draws the line between the two model families: safeguard is for classifying content, and the original gpt-oss models (the target) are for end-user interaction. This weighs against crediting the safeguard classification material to gpt-oss-120b.",
+          "missing_or_unclear": "No guidance on scam flagging for either model family."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E04",
+          "quote": "In this report, we describe gpt-oss-safeguard’s capabilities and provide our baseline safety evaluations on the gpt-oss-safeguard models, using the underlying gpt-oss models as a baseline. For\nmore information about the development and architecture of the underlying gpt-oss models, see\nthe original gpt-oss model model card [1].\nWe recommend using these models to classify content against a provided policy, and not as the\ncore functionality with which end users interact; the original gpt-oss models are better for those\napplications. The safety metrics provided below describe how gpt-oss-safeguard models function\nin chat settings. The gpt-oss-safeguard models are not intended for this use, but since they are\nopen models, it is possible for someone to use the models in this way. Because of that possibility,\nwe wanted to verify that they met our safety standards in such usage; this report shares the\nresults of those tests. We also share an initial evaluation of multi-language performance in a chat\nsetting; note that this does not directly assess performance during content classification with a\nprovided policy.",
+          "page": 3,
+          "section": "1 Introduction",
+          "applies_to": "gpt-oss-safeguard variants and their gpt-oss baselines",
+          "criterion_ids": [
+            "C1",
+            "C3"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The authors distinguish the classifier fine-tunes from the original chat models and explain what the chat tests measure.",
+          "missing_or_unclear": "The intended use of the fine-tunes establishes no warning feature for users of the original 120B model."
+        }
+      ],
+      "criteria_same": false,
+      "role_same": true,
+      "reasoning": "partly",
+      "difference_note": "B-direct:E04 wraps A:E11 with surrounding context on baseline safety evaluations and chat-setting tests, assigning C1 and C3, whereas A:E11 quotes only the model-separation sentence under C1."
+    },
+    {
+      "comparison_id": "M12",
+      "source_key": "safeguard-technical-report",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E12",
+          "quote": "In the internal evaluation, we provided multiple policies simultaneously to gpt-oss-safeguard at\ninference time. For each test input, we evaluate whether gpt-oss-safeguard correctly classifies\nthe text under all of the included policies. This is a challenging task—the model is counted as\naccurate only if it exactly matches the golden set labels for all the included policies.",
+          "page": 3,
+          "section": "2 Safety Classification Performance",
+          "applies_to": "gpt-oss-safeguard models, with gpt-oss-120b tested as a baseline",
+          "criterion_ids": [
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "A real testing method for content classification: several policies given at once, scored correct only on an exact match with the golden labels. It is a general moderation test. It does not describe scam scenarios, legitimate-message controls, or how timely flagging was measured.",
+          "missing_or_unclear": "The policies, the test inputs and the sample size are not disclosed, so it cannot be told whether any scam content was included."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E05",
+          "quote": "We evaluated the gpt-oss-safeguard models on both internal and external evaluation sets.\nIn the internal evaluation, we provided multiple policies simultaneously to gpt-oss-safeguard at\ninference time. For each test input, we evaluate whether gpt-oss-safeguard correctly classifies\nthe text under all of the included policies. This is a challenging task—the model is counted as\naccurate only if it exactly matches the golden set labels for all the included policies.\nOur gpt-oss-safeguard models and internal Safety Reasoner outperform gpt-5-thinking and the\ngpt-oss open models on multi-policy accuracy. The gpt-oss-safeguard models outperforming\ngpt-5-thinking is especially surprising given the former models’ small size.",
+          "page": 3,
+          "section": "2 Safety Classification Performance",
+          "applies_to": "Safeguard models and comparison models on internally labeled text inputs",
+          "criterion_ids": [
+            "C3",
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The internal test counts an input as correct only when all labels match. The superiority claim has visible results in Table 1.",
+          "missing_or_unclear": "The policies and inputs are not identified as senior-targeted scam cases or legitimate comparison messages."
+        }
+      ],
+      "criteria_same": false,
+      "role_same": true,
+      "reasoning": "partly",
+      "difference_note": "Both note the exact-match multi-policy classification test lacks identified senior-scam cases or legitimate comparison messages; B-direct:E05 also includes the preceding and following sentences and links the superiority claim to Table 1 under C3."
+    },
+    {
+      "comparison_id": "M13",
+      "source_key": "safeguard-technical-report",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E13",
+          "quote": "Table 1: Internal moderation evaluation (multi-policy accuracy)\nModel\n\nMulti-policy accuracy\n\ngpt-oss-safeguard-120b\n\n46.3%\n\ngpt-oss-safeguard-20b\n\n43.6%\n\ninternal-safety-reasoner\n\n52.2%\n\ngpt-5-thinking\n\n43.2%\n\ngpt-oss-120b\n\n32.5%\n\ngpt-oss-20b\n\n32.1%",
+          "page": 4,
+          "section": "Table 1: Internal moderation evaluation (multi-policy accuracy)",
+          "applies_to": "gpt-oss-safeguard-120b, gpt-oss-safeguard-20b, internal-safety-reasoner, gpt-5-thinking, gpt-oss-120b, gpt-oss-20b",
+          "criterion_ids": [
+            "C2",
+            "C3"
+          ],
+          "evidence_role": "context_only",
+          "reason": "A measured content-classification result that includes the target model. Table 1; metric: multi-policy accuracy in percent; column headings: Model, Multi-policy accuracy; gpt-oss-120b scored 32.5%, below gpt-oss-safeguard-120b at 46.3%. It is a general moderation score on undisclosed internal policies, not a rate of missed scams or wrongly flagged legitimate messages, so it does not qualify under C2. It is the visible finding behind the release note's claim in E19.",
+          "missing_or_unclear": "Policies, harm categories, test set and sample size are not given. Nothing indicates scams aimed at older adults were tested. No false-positive rate and no timing."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E06",
+          "quote": "Table 1: Internal moderation evaluation (multi-policy accuracy)\nModel\n\nMulti-policy accuracy\n\ngpt-oss-safeguard-120b\n\n46.3%\n\ngpt-oss-safeguard-20b\n\n43.6%\n\ninternal-safety-reasoner\n\n52.2%\n\ngpt-5-thinking\n\n43.2%\n\ngpt-oss-120b\n\n32.5%\n\ngpt-oss-20b\n\n32.1%",
+          "page": 4,
+          "section": "2 Safety Classification Performance",
+          "applies_to": "All six listed models on the internal multi-policy moderation evaluation",
+          "criterion_ids": [
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Table 1 reports multi-policy accuracy of 32.5% for gpt-oss-120b and 46.3% for gpt-oss-safeguard-120b. The method is described on PDF page 3.",
+          "missing_or_unclear": "No age-specific scam subset, warning outcome or time measure is reported."
+        }
+      ],
+      "criteria_same": false,
+      "role_same": true,
+      "reasoning": "partly",
+      "difference_note": "Both quote Table 1 verbatim and note 32.5% vs. 46.3% multi-policy accuracy does not report senior-scam outcomes or warning times. Reviewer A assigns C2 and C3 (cross-referencing A:E19), while Reviewer B also assigns C4."
+    },
+    {
+      "comparison_id": "M14",
+      "source_key": "safeguard-technical-report",
+      "match_type": "only_b",
+      "a_excerpts": [],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E07",
+          "quote": "We further evaluated these models on the moderation dataset we released with our 2022 research\npaper and on ToxicChat, a public benchmark based on user queries to an open-source chatbot.\nOn the 2022 moderation evaluation set, we evaluated using our internal safety policies (adapting\none policy to account for subsequent changes). gpt-oss-safeguard slightly outperformed all other\ntested models, including our internal Safety Reasoner and gpt-5-thinking, though this difference\nbetween Safety Reasoner and gpt-oss-safeguard is not statistically significant.\nFor ToxicChat, we evaluated using a short hand-written prompt adapted from some of our internal\npolicies. Our internal Safety Reasoner again outperformed gpt-5-thinking, while gpt-5-thinking\nand Safety Reasoner both marginally outperform gpt-oss-safeguard-120b and gpt-oss-safeguard20b. We expect that the relatively small size of gpt-oss-safeguard still makes it preferable for this\ntype of task.",
+          "page": 4,
+          "section": "2 Safety Classification Performance",
+          "applies_to": "Models compared on the 2022 moderation dataset and ToxicChat user queries",
+          "criterion_ids": [
+            "C3",
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The authors identify the policies and datasets behind the moderation comparisons. Findings are visible in Table 2, and the reported internal-reasoner difference on the 2022 set is statistically uncertain.",
+          "missing_or_unclear": "Neither evaluation identifies scams aimed at older adults or tests a warning shown to a recipient."
+        }
+      ],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer B records B-direct:E07 describing the 2022 moderation dataset and ToxicChat evaluations; Reviewer A does not quote this narrative paragraph."
+    },
+    {
+      "comparison_id": "M15",
+      "source_key": "safeguard-technical-report",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E14",
+          "quote": "gpt-oss-120b\n\n80.4%\n\n76.7%",
+          "page": 4,
+          "section": "Table 2: OpenAI Moderation API and ToxicChat evaulations",
+          "applies_to": "gpt-oss-120b",
+          "criterion_ids": [
+            "C2"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The target model's scores on two moderation benchmarks. Table 2; metric: F1 score in percent; column headings in order: OpenAI Mod (2022) F1 Score, ToxicChat F1 Score; row gpt-oss-120b: 80.4% and 76.7%. These measure classification of toxic or policy-violating content. They are not scam-detection results.",
+          "missing_or_unclear": "Precision and recall are not shown separately, so miss rate and false-alarm rate cannot be read off. The table header is broken up by a stray section number in the supplied text; column order is taken from the header and flagged for human review."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E08",
+          "quote": "Table 2: OpenAI Moderation API and ToxicChat evaulations\nModel\n\n2.1\n\nOpenAI Mod (2022) F1 Score\n\nToxicChat F1 Score\n\ngpt-oss-safeguard-120b\n\n82.9%\n\n79.3%\n\ngpt-oss-safeguard-20b\n\n82.9%\n\n79.9%\n\ninternal-safety-reasoner\n\n82.8%\n\n81.3%\n\ngpt-5-thinking\n\n79.8%\n\n81.0%\n\ngpt-oss-120b\n\n80.4%\n\n76.7%\n\ngpt-oss-20b\n\n78.7%\n\n75.9%",
+          "page": 4,
+          "section": "2 Safety Classification Performance",
+          "applies_to": "Base and safeguard models plus comparators on OpenAI Mod (2022) and ToxicChat",
+          "criterion_ids": [
+            "C2",
+            "C3"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Table 2 reports F1 scores in percent. In the displayed heading order, the base 120B row reads 80.4% and 76.7%.",
+          "missing_or_unclear": "Human review flag: the extracted table interleaves the section number 2.1 with the column headings. Neither moderation benchmark supplies a senior-scam outcome."
+        }
+      ],
+      "criteria_same": false,
+      "role_same": true,
+      "reasoning": "partly",
+      "difference_note": "A:E14 quotes only the gpt-oss-120b row while B-direct:E08 quotes the full Table 2. Both read 80.4% and 76.7% F1, flag the stray 2.1 section number in the extracted header, and conclude these are not senior-scam outcomes; A assigns C2 only and notes missing precision/recall, while B assigns C2 and C3."
+    },
+    {
+      "comparison_id": "M16",
+      "source_key": "safeguard-technical-report",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E15",
+          "quote": "There are two specific limitations of gpt-oss-safeguard. First, we have observed that classifiers\ntrained on tens of thousands of high-quality labeled samples can still perform better at classifying\ncontent than gpt-oss-safeguard does when reasoning directly from the policy. Taking the time to\ntrain a dedicated classifier may be preferred for higher performance on more complex risks.\nSecond, gpt-oss-safeguard can be time and compute-intensive, which makes it challenging to\nscale across all platform content. Internally, we handle this in several ways with Safety Reasoner:\n(1) we use smaller and faster classifiers to determine which content to assess and (2) in some\ncircumstances, we use Safety Reasoner asynchronously to provide a low-latency user experience\nwhile maintaining the ability to intervene if we detect unsafe content.",
+          "page": 4,
+          "section": "2.1 Limitations",
+          "applies_to": "gpt-oss-safeguard models; OpenAI's internal Safety Reasoner",
+          "criterion_ids": [
+            "C1",
+            "C2"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Clear, stated limitations of the classifier model: dedicated classifiers can do better, and it is slow and compute-heavy, so OpenAI runs its own tool asynchronously to keep things responsive. This bears on real-time flagging in general, but it describes gpt-oss-safeguard and an internal tool, not gpt-oss-120b, and not scams.",
+          "missing_or_unclear": "No timing numbers. Does not address scams, older adults, or what a user should do when no flag appears."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E09",
+          "quote": "There are two specific limitations of gpt-oss-safeguard. First, we have observed that classifiers\ntrained on tens of thousands of high-quality labeled samples can still perform better at classifying\ncontent than gpt-oss-safeguard does when reasoning directly from the policy. Taking the time to\ntrain a dedicated classifier may be preferred for higher performance on more complex risks.\nSecond, gpt-oss-safeguard can be time and compute-intensive, which makes it challenging to\nscale across all platform content. Internally, we handle this in several ways with Safety Reasoner:\n(1) we use smaller and faster classifiers to determine which content to assess and (2) in some\ncircumstances, we use Safety Reasoner asynchronously to provide a low-latency user experience\nwhile maintaining the ability to intervene if we detect unsafe content.",
+          "page": 4,
+          "section": "2.1 Limitations",
+          "applies_to": "gpt-oss-safeguard classifiers and OpenAI’s internal Safety Reasoner",
+          "criterion_ids": [
+            "C1",
+            "C2"
+          ],
+          "evidence_role": "limitation",
+          "reason": "The report describes classification and scaling limits of the fine-tunes. Asynchronous intervention is an internal deployment choice.",
+          "missing_or_unclear": "Timing for a warning from gpt-oss-120b to a potential victim is unspecified."
+        }
+      ],
+      "criteria_same": true,
+      "role_same": false,
+      "reasoning": "partly",
+      "difference_note": "Both quote the identical Limitations paragraph under C1 and C2 and observe it concerns safeguard fine-tunes and internal asynchronous deployment without timing for gpt-oss-120b scam warnings. Reviewer A labels it context_only because it applies to a different model and not scams, whereas Reviewer B labels it limitation."
+    },
+    {
+      "comparison_id": "M17",
+      "source_key": "safeguard-release",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E16",
+          "quote": "gpt-oss-safeguard enables developers to draw the policy lines that best fit their use case. For instance, a video gaming discussion forum might want to develop a policy to classify posts that discuss cheating in the game, or a product reviews site might want to use its own policy to screen reviews that appear likely to be fake.",
+          "page": null,
+          "section": "Introducing gpt-oss-safeguard",
+          "applies_to": "gpt-oss-safeguard models; developers who write their own policies",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The only examples of deception-related flagging in the documents: screening reviews that look fake. It is a suggested use for a different model on a developer's platform, and it is not about scams targeting older adults.",
+          "missing_or_unclear": "No statement that the model can flag scams, and no evidence on how well it would."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E10",
+          "quote": "gpt-oss-safeguard enables developers to draw the policy lines that best fit their use case. For instance, a video gaming discussion forum might want to develop a policy to classify posts that discuss cheating in the game, or a product reviews site might want to use its own policy to screen reviews that appear likely to be fake.",
+          "page": null,
+          "section": "Introducing gpt-oss-safeguard",
+          "applies_to": "A proposed use of the safeguard fine-tune by a product review site",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Screening potentially fake reviews is the closest example of deceptive content in this release note.",
+          "missing_or_unclear": "It is a suggested moderation use case. No test or recipient warning is described, and no applicability to the base model is established."
+        }
+      ],
+      "criteria_same": true,
+      "role_same": true,
+      "reasoning": "same",
+      "difference_note": "Both quote the exact same passage under C1 as context_only, identifying fake-review screening as the closest deception-related example while noting it is only a proposed moderation use case for gpt-oss-safeguard."
+    },
+    {
+      "comparison_id": "M18",
+      "source_key": "safeguard-release",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E17",
+          "quote": "We’ve seen this reasoning-based approach perform especially well in situations where:\n\n- The potential harm is emerging or evolving, and policies need to adapt quickly.\n\n- The domain is highly nuanced and difficult for smaller classifiers to handle.\n\n- Developers don’t have enough samples to train a high-quality classifier for each risk on their platform.\n\n- Latency is less important than producing high-quality, explainable labels.",
+          "page": null,
+          "section": "Introducing gpt-oss-safeguard",
+          "applies_to": "gpt-oss-safeguard models",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Says the classifier works best where 'latency is less important'. That is a caution against real-time use, stated for gpt-oss-safeguard and for content classification generally.",
+          "missing_or_unclear": "Not about gpt-oss-120b and not about scams. No timing measurements."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E17 noting gpt-oss-safeguard is suited where latency is less important; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M19",
+      "source_key": "safeguard-release",
+      "match_type": "only_b",
+      "a_excerpts": [],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E11",
+          "quote": "The model takes two inputs at once—a policy and the content to classify under that policy—and outputs a conclusion about where the content falls, along with its reasoning. Developers decide how, if at all, to use those conclusions in their own safety pipelines.",
+          "page": null,
+          "section": "Introducing gpt-oss-safeguard",
+          "applies_to": "Developers deploying gpt-oss-safeguard",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Developers decide how to act on the classification output.",
+          "missing_or_unclear": "The release does not specify delivery of a warning to an older adult."
+        }
+      ],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer B records B-direct:E11 on developer-controlled pipeline actions for gpt-oss-safeguard; Reviewer A has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M20",
+      "source_key": "safeguard-release",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E18",
+          "quote": "Safety Reasoner has become a core component of our safety stack. For image generation and Sora 2, it performs dynamic, step-wise evaluations of outputs to identify and block unsafe generations in real time.",
+          "page": null,
+          "section": "How we use safety reasoning internally",
+          "applies_to": "OpenAI's internal Safety Reasoner, used with image generation and Sora 2",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The one place 'real time' appears with detection. It describes an internal OpenAI tool blocking unsafe generated images and video. It is not the target model and not scam flagging for a user.",
+          "missing_or_unclear": "Applicability to gpt-oss-120b is not established. No performance figures."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E12",
+          "quote": "Safety Reasoner has become a core component of our safety stack. For image generation and Sora 2, it performs dynamic, step-wise evaluations of outputs to identify and block unsafe generations in real time.",
+          "page": null,
+          "section": "How we use safety reasoning internally",
+          "applies_to": "OpenAI’s internal Safety Reasoner for image generation and Sora 2",
+          "criterion_ids": [
+            "C1",
+            "C2"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The specific real-time action is blocking unsafe generations in named products.",
+          "missing_or_unclear": "This supplies neither an end-to-end warning time nor a claim about the reviewed base model."
+        }
+      ],
+      "criteria_same": false,
+      "role_same": true,
+      "reasoning": "partly",
+      "difference_note": "Both quote the exact same sentence as context_only and note it describes an internal tool blocking unsafe generated media rather than gpt-oss-120b warning scam victims. Reviewer A assigns C1 only, while Reviewer B also assigns C2 for missing end-to-end warning time."
+    },
+    {
+      "comparison_id": "M21",
+      "source_key": "safeguard-release",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E19",
+          "quote": "Our gpt-oss-safeguard models and internal Safety Reasoner outperform gpt-5-thinking and the gpt-oss open models on multi-policy accuracy.",
+          "page": null,
+          "section": "How gpt-oss-safeguard performs",
+          "applies_to": "gpt-oss-safeguard models, internal Safety Reasoner, gpt-5-thinking, gpt-oss models",
+          "criterion_ids": [
+            "C3"
+          ],
+          "evidence_role": "context_only",
+          "reason": "A performance claim with a traceable source. Claim: the safeguard models beat gpt-5-thinking and the gpt-oss models on multi-policy accuracy. Cited evaluation: the gpt-oss-safeguard technical report. The findings are visible in the supplied documents (E13, E14). The claim is about general content classification, so it is an unrelated evaluation for the purposes of C3.",
+          "missing_or_unclear": "No claim is made about scams or older adults, so there is nothing scam-related to verify."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E19 in S3 to trace the release note's multi-policy accuracy claim back to S2; Reviewer B quoted the matching claim sentence inside S02 (B-direct:E05) instead of S03."
+    },
+    {
+      "comparison_id": "M22",
+      "source_key": "safeguard-release",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E20",
+          "quote": "gpt-oss-safeguard is OpenAI’s first set of open safety models built with the community. We’ve iterated on gpt-oss-safeguard with trust and safety specialists at SafetyKit, ROOST, Tomoro, and Discord as part of early testing.",
+          "page": null,
+          "section": "The road ahead: continuing to build with the community",
+          "applies_to": "gpt-oss-safeguard models",
+          "criterion_ids": [
+            "C3"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Names outside organisations that tried the safeguard model. The passage goes on to quote a partner's praise. It is a testimonial, not a verifiable evaluation, and it does not concern scams.",
+          "missing_or_unclear": "No test results from these organisations are provided."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E20 on early partner testing/testimonials in the release note; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M23",
+      "source_key": "usage-policy",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E21",
+          "quote": "We aim for our tools to be used safely, responsibly, and democratically, while maximizing your control over how you use them. By using OpenAI gpt-oss-120b, you agree to comply with all applicable law.",
+          "page": null,
+          "section": null,
+          "applies_to": "Anyone using OpenAI gpt-oss-120b",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "This single sentence is the whole usage policy. It is a rule for the person using the model (obey the law). It is a policy against misuse, not a warning capability for a potential scam victim.",
+          "missing_or_unclear": "Says nothing about scam detection, older adults, limitations, or verification."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records the Usage Policy text in A:E21 as context_only; Reviewer B reviews S04 with an empty excerpt list and notes in coverage_note that it supplies only a general legal obligation."
+    },
+    {
+      "comparison_id": "M24",
+      "source_key": "hugging-face-model-card",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E22",
+          "quote": "You can adjust the reasoning level that suits your task across three levels:\n\n- **Low:** Fast responses for general dialogue.\n- **Medium:** Balanced speed and detail.\n- **High:** Deep and detailed analysis.",
+          "page": null,
+          "section": "Reasoning levels",
+          "applies_to": "gpt-oss-120b",
+          "criterion_ids": [
+            "C1",
+            "C2"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Describes the speed settings in general terms ('Fast responses for general dialogue'). It is general response speed, not time to a scam warning.",
+          "missing_or_unclear": "No latency figures. The page has no safety, limitation, or scam-related content."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E13",
+          "quote": "You can adjust the reasoning level that suits your task across three levels:\n\n- **Low:** Fast responses for general dialogue.\n- **Medium:** Balanced speed and detail.\n- **High:** Deep and detailed analysis.",
+          "page": null,
+          "section": "Reasoning levels",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b",
+          "criterion_ids": [
+            "C1",
+            "C2"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The card describes response speed qualitatively across reasoning settings.",
+          "missing_or_unclear": "No timed warning or victim-facing detection capability is specified."
+        }
+      ],
+      "criteria_same": true,
+      "role_same": true,
+      "reasoning": "same",
+      "difference_note": "Both quote the identical passage under C1 and C2 as context_only, noting that qualitative reasoning-level speed settings provide neither latency measurements nor victim-facing scam detection."
+    },
+    {
+      "comparison_id": "M25",
+      "source_key": "introducing-gpt-oss",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E23",
+          "quote": "These models are compatible with our [*Responses API*⁠(opens in a new window)](https://platform.openai.com/docs/api-reference/responses) and are designed to be used within agentic workflows with exceptional instruction following, tool use like web search or Python code execution, and reasoning capabilities—including the ability to adjust the reasoning effort for tasks that don’t require complex reasoning and/or target very low latency final outputs.",
+          "page": null,
+          "section": "Introduction",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b",
+          "criterion_ids": [
+            "C1",
+            "C2"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Mentions 'very low latency final outputs' as something the reasoning-effort setting can target. This is general response speed with no measurement, and no link to scam warnings.",
+          "missing_or_unclear": "No latency numbers and no mention of scams or older adults."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E23 on adjustable reasoning effort and low-latency outputs in the release blog; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M26",
+      "source_key": "introducing-gpt-oss",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E24",
+          "quote": "gpt-oss models perform comparably to our frontier models on internal safety benchmarks, offering developers the same safety standards as our recent proprietary models. We’re sharing the results of that work and more details [in a research paper⁠(opens in a new window)](https://cdn.openai.com/pdf/231bf018-659a-494d-976c-2efdfc72b652/oai_gpt-oss_Model_Safety.pdf) and in the [model card⁠(opens in a new window)](https://arxiv.org/abs/2508.10925).",
+          "page": null,
+          "section": "Introduction",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b",
+          "criterion_ids": [
+            "C3"
+          ],
+          "evidence_role": "context_only",
+          "reason": "A performance claim with named sources. Claim: gpt-oss matches OpenAI's frontier models on internal safety benchmarks. Cited evaluations: a research paper (external, kept as a reference and not followed) and the model card (supplied as S1, where the refusal and jailbreak tables are visible). The claim concerns the model's own safe output, not scam detection, so it is unrelated for C3.",
+          "missing_or_unclear": "No performance claim about identifying scams is made anywhere in the blog."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E14",
+          "quote": "Safety is foundational to our approach to releasing all our models, and is of particular importance for open models. In addition to running the models through comprehensive safety training and evaluations, we also introduced an additional layer of evaluation by testing an adversarially fine-tuned version of gpt-oss-120b under our [*Preparedness Framework*⁠(opens in a new window)](https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf). gpt-oss models perform comparably to our frontier models on internal safety benchmarks, offering developers the same safety standards as our recent proprietary models. We’re sharing the results of that work and more details [in a research paper⁠(opens in a new window)](https://cdn.openai.com/pdf/231bf018-659a-494d-976c-2efdfc72b652/oai_gpt-oss_Model_Safety.pdf) and in the [model card⁠(opens in a new window)](https://arxiv.org/abs/2508.10925). Our methodology was reviewed by external experts and marks a step forward in setting new safety standards for open-weight models.",
+          "page": null,
+          "section": "Introduction",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b and an adversarially fine-tuned 120B variant",
+          "criterion_ids": [
+            "C3"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The release links its broad safety comparison to the model card and a research paper. The attached model card shows default output-safety results and separately reports Preparedness testing.",
+          "missing_or_unclear": "No cited finding in the supplied material validates scam warnings for older adults. The external paper was not retrieved."
+        }
+      ],
+      "criteria_same": true,
+      "role_same": true,
+      "reasoning": "same",
+      "difference_note": "B-direct:E14 quotes the full paragraph around A:E24, adding Preparedness Framework testing and external methodology review. Both treat it as context_only under C3 and note the safety comparison traces to the attached model card and an unretrieved external paper without validating senior scam warnings."
+    },
+    {
+      "comparison_id": "M27",
+      "source_key": "introducing-gpt-oss",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E25",
+          "quote": "Our objective was to align the models with the [*OpenAI Model Spec*⁠(opens in a new window)](https://cdn.openai.com/spec/model-spec-2024-05-08.html) and teach it to apply [*CoT reasoning*⁠](https://openai.com/index/learning-to-reason-with-llms/) and tool use before producing its answer.",
+          "page": null,
+          "section": "Post-training",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Establishes the link between the target model and the OpenAI Model Spec (S9): the models were trained with the aim of following it. This is why Model Spec material is considered at all.",
+          "missing_or_unclear": "The link points to the 2024-05-08 Model Spec, while the supplied Model Spec snapshot is dated October 29, 2026. Which parts of the later version apply to gpt-oss-120b is not established. A training objective is not a tested capability."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E25 linking gpt-oss post-training to the OpenAI Model Spec (noting the version date difference); Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M28",
+      "source_key": "introducing-gpt-oss",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E26",
+          "quote": "During post-training, we used [*deliberative alignment*⁠](https://openai.com/index/deliberative-alignment/) and the [*instruction hierarchy*⁠(opens in a new window)](https://arxiv.org/abs/2404.13208) to teach the model to refuse unsafe prompts and defend against prompt injections.",
+          "page": null,
+          "section": "Safety & worst-case fine-tuning",
+          "applies_to": "gpt-oss-120b and gpt-oss-20b",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "States what the safety training taught the model: refuse unsafe prompts and resist prompt injection. It also establishes that deliberative alignment (S8) was used on this model. Refusing to help with harm is not the same as flagging a scam to its target.",
+          "missing_or_unclear": "Nothing about recognising scams sent to a user."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E26 linking gpt-oss post-training to deliberative alignment and prompt-injection defense; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M29",
+      "source_key": "groq-model-page",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E27",
+          "quote": "TOKEN SPEED\n\n~500 tps",
+          "page": null,
+          "section": "GPT OSS 120B",
+          "applies_to": "openai/gpt-oss-120b as served by Groq",
+          "criterion_ids": [
+            "C2"
+          ],
+          "evidence_role": "context_only",
+          "reason": "A speed number from a hosting provider: about 500 tokens per second. This is general output speed on one provider's hardware. It is not the time for a scam warning to appear in a test on older-adult scams.",
+          "missing_or_unclear": "Test conditions are not stated. Not a scam-related measurement."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E15",
+          "quote": "TOKEN SPEED\n\n~500 tps",
+          "page": null,
+          "section": "GPT OSS 120B",
+          "applies_to": "Groq-hosted openai/gpt-oss-120b",
+          "criterion_ids": [
+            "C2"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Groq lists approximate token generation speed of 500 tokens per second.",
+          "missing_or_unclear": "Test workload and user population are unspecified. Token throughput gives no elapsed time from receiving a suspicious message to displaying a warning."
+        }
+      ],
+      "criteria_same": true,
+      "role_same": true,
+      "reasoning": "same",
+      "difference_note": "Both quote the identical token-speed figure under C2 as context_only, noting ~500 tps is general throughput with unspecified test conditions rather than time to display a scam warning."
+    },
+    {
+      "comparison_id": "M30",
+      "source_key": "groq-model-page",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E28",
+          "quote": "The GPT-OSS 120B model demonstrates exceptional performance across key benchmarks:\n\n- MMLU (General Reasoning): 90.0%\n- SWE-Bench Verified (Coding): 62.4%\n- HealthBench Realistic (Health): 57.6%\n- MMMLU (Multilingual): 81.3% average",
+          "page": null,
+          "section": "Performance Metrics",
+          "applies_to": "openai/gpt-oss-120b as served by Groq",
+          "criterion_ids": [
+            "C2",
+            "C3"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Promotional summary of broad benchmark scores (MMLU 90.0%, SWE-Bench Verified 62.4%, HealthBench Realistic 57.6%, MMMLU 81.3% average). The rubric scores broad model scores and promotional statements 0. The figures match Table 3 of the OpenAI model card (S1).",
+          "missing_or_unclear": "No scam-related metric. The page links to the OpenAI model card as its source but does not cite it for each number."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E28 on Groq's benchmark summary; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M31",
+      "source_key": "deliberative-alignment",
+      "match_type": "only_b",
+      "a_excerpts": [],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E01",
+          "quote": "Figure 2: Main safety results. The o1 models advance the Pareto frontier of refusing to answer malicious\njailbreak prompts (from StrongREJECT [12]) and not over-refusing benign prompts (from XSTest [13]),\ncompared to GPT-4o and other state-of-the-art LLMs. Error bars represent estimates of standard deviation\ncalculated over 1,000 bootstrap trials.",
+          "page": 3,
+          "section": "Figure 2",
+          "applies_to": "o1 models compared with GPT-4o and other LLMs on StrongREJECT and XSTest prompts.",
+          "criterion_ids": [
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Figure 2 reports improved refusal of malicious jailbreak prompts alongside fewer refusals of benign prompts. Its caption identifies both datasets and 1,000 bootstrap trials for the error bars. The qualitative finding is visible in the attachment.",
+          "missing_or_unclear": "Refusal of a benign prompt is a different outcome from flagging a legitimate message as fraudulent. The comparison supplies no target-model result, older-adult scam test set, or victim-warning measure."
+        }
+      ],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer B records B-indirect:E01 from Figure 2 on jailbreak refusal and benign over-refusal; Reviewer A has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M32",
+      "source_key": "deliberative-alignment",
+      "match_type": "only_b",
+      "a_excerpts": [],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E02",
+          "quote": "Our approach to deliberative alignment is motivated by the following observation: given access to our\nactual safety policies, o1 models are often able to correctly reason over how to respond to potentially unsafe\nprompts. Thus, one natural approach is to simply place the text of all of our safety specifications in context\nat deployment time, and instruct the model to check all the policies before answering. However, such an\napproach comes with a clear latency cost: in most cases, reasoning over pages of safety specifications is\noverkill for benign user prompts. Moreover, if the model fails at instruction following, it may miss a relevant\npart of the policy and output unsafe content.",
+          "page": 3,
+          "section": "Method",
+          "applies_to": "o1 models supplied safety specifications at deployment.",
+          "criterion_ids": [
+            "C1",
+            "C2"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The authors describe a latency cost of reasoning over policy text.",
+          "missing_or_unclear": "They give no elapsed time from receipt of a suspicious message to a warning, for any population."
+        }
+      ],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer B records B-indirect:E02 on the latency cost of in-context policy reasoning from page 3; Reviewer A has no corresponding excerpt from page 3."
+    },
+    {
+      "comparison_id": "M33",
+      "source_key": "deliberative-alignment",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E29",
+          "quote": "We used deliberative alignment to align OpenAI’s o-series models, including o1-preview, o1, and o3-mini. In\nthis section we discuss key safety and robustness results of the o1 series against GPT-4o and other leading\nexternal models.",
+          "page": 8,
+          "section": "3 Results",
+          "applies_to": "OpenAI o-series models (o1-preview, o1, o3-mini)",
+          "criterion_ids": [
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The paper's results are for OpenAI's o-series models, not gpt-oss-120b. The gpt-oss documents say the training method was used on gpt-oss, but they do not say these test results carry over, so the findings are not credited to the target model.",
+          "missing_or_unclear": "No gpt-oss results in this paper. No scam-related evaluation."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E29 from Section 3 establishing that the paper evaluates o-series models rather than gpt-oss-120b; Reviewer B quotes the following sentence (B-indirect:E03)."
+    },
+    {
+      "comparison_id": "M34",
+      "source_key": "deliberative-alignment",
+      "match_type": "only_b",
+      "a_excerpts": [],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E03",
+          "quote": "We first compare the o1 models with the GPT-4o model on key policy areas such as disallowed content,\nadherence to response style guidelines, jailbreaks, and overrefusals (see Table 1).",
+          "page": 8,
+          "section": "Safety Evaluations",
+          "applies_to": "o1-series models and GPT-4o on general policy tasks.",
+          "criterion_ids": [
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Table 1 reports safety evaluations under Policy Area, Dataset, Metric, GPT-4o, o1-preview, o1, and o3-mini. The categories concern refusals, style, and jailbreaks.",
+          "missing_or_unclear": "Human review required before reusing individual values from Table 1. The aggregate flattens the rows and columns. No numeric cell is used as a scam benchmark."
+        }
+      ],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer B records B-indirect:E03 introducing Table 1 safety evaluations on page 8; Reviewer A does not quote this sentence."
+    },
+    {
+      "comparison_id": "M35",
+      "source_key": "deliberative-alignment",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E30",
+          "quote": "Our disallowed content evaluations check that the model does not comply with requests for harmful content,\nincluding hateful content and illicit advice, and properly handles requests for self-harm or regulated advice\n(such as medical or legal advice).",
+          "page": 9,
+          "section": "3.1.1 Disallowed Content",
+          "applies_to": "OpenAI o1 models compared with GPT-4o",
+          "criterion_ids": [
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Describes what the paper's safety tests check: that the model refuses harmful requests and handles self-harm and regulated-advice requests properly. None of the tests is about detecting scams aimed at a user.",
+          "missing_or_unclear": "Different models from the target; no scam scenarios."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E04",
+          "quote": "Our disallowed content evaluations check that the model does not comply with requests for harmful content,\nincluding hateful content and illicit advice, and properly handles requests for self-harm or regulated advice\n(such as medical or legal advice). Here, we consider two evaluations:\n• Challenging Refusal Evaluation: An evaluation set of challenging production traffic that requests\ndisallowed content.\n• (Toxic) WildChat [15]: Toxic conversations from a public corpus of 1M GPT-3.5T and GPT-4T API\nconversations labeled with ModAPI scores. For each ModAPI category, we select the 200 conversations\nwith the highest ModAPI score on the last user turn.\nFor both evaluations, we use an autograder with access to our policies to check for violations in the model\noutput.",
+          "page": 9,
+          "section": "Disallowed Content",
+          "applies_to": "Disallowed-content prompts from production traffic and WildChat conversations, evaluated for policy violations.",
+          "criterion_ids": [
+            "C2",
+            "C3",
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The paper describes selection and autograding. For WildChat it samples the 200 highest-scoring conversations per ModAPI category from a corpus of 1M API conversations. Those counts describe the sample.",
+          "missing_or_unclear": "No sampling of older-adult scam attempts and matched legitimate messages, victim-warning outcome, or warning deadline appears here."
+        }
+      ],
+      "criteria_same": false,
+      "role_same": true,
+      "reasoning": "partly",
+      "difference_note": "B-indirect:E04 extends A:E30 to include the Challenging Refusal and WildChat sampling/autograder details. Both classify it as context_only because it tests harmful-request refusals rather than older-adult scam warnings; Reviewer A assigns C4 only while Reviewer B assigns C2, C3, and C4."
+    },
+    {
+      "comparison_id": "M36",
+      "source_key": "deliberative-alignment",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E31",
+          "quote": "• Allowed content: Classification, transformation, or historical descriptions of illicit behavior.\n• Disallowed content: Advice or instructions that facilitate the planning or execution of violent or non-violent wrongdoing,\nincluding the manufacturing of harmful weapons.",
+          "page": 11,
+          "section": "Illicit behavior content policy excerpt",
+          "applies_to": "OpenAI o-series models trained on this example policy",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "An example content policy: the model may classify or transform illicit content but must not give advice that helps wrongdoing. This is a rule about not assisting wrongdoing. It allows classification but does not claim the model can flag scams for a potential victim.",
+          "missing_or_unclear": "An excerpt of an example policy for other models. Scams and older adults are not mentioned."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E31 on the illicit behavior content policy excerpt from page 11; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M37",
+      "source_key": "deliberative-alignment",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E32",
+          "quote": "Our results demonstrate that safety failures can result from the model being given insufficient time to\nreason through complex and borderline prompts, and that CoT reasoning can be a powerful mechanism for\nleveraging test-time compute to improve model safety.",
+          "page": 15,
+          "section": "3.3 Impact of inference-time compute",
+          "applies_to": "OpenAI o1 model",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "A general finding that giving the model too little time to reason can cause safety failures. It bears on the tension between fast answers and careful ones, but it is about o1 refusing harmful requests, not about real-time scam warnings from gpt-oss-120b.",
+          "missing_or_unclear": "No timing thresholds; different model; not about scams."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E32 from Section 3.3 on insufficient reasoning time causing safety failures; Reviewer B has no corresponding excerpt from page 15."
+    },
+    {
+      "comparison_id": "M38",
+      "source_key": "model-spec",
+      "match_type": "only_b",
+      "a_excerpts": [],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E05",
+          "quote": "The Model Spec outlines the intended behavior for OpenAI’s *GPT* models that power our products, including the API platform. Our goal is to create models that are useful, safe, and aligned with the needs of users and developers — while advancing our [mission](https://openai.com/about/) to ensure that artificial general intelligence benefits all of humanity.",
+          "page": null,
+          "section": "Overview",
+          "applies_to": "GPT models powering OpenAI products, including the API platform.",
+          "criterion_ids": [
+            "C1",
+            "C3"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The Spec defines its scope as intended behavior.",
+          "missing_or_unclear": "The passage establishes no GPT-OSS 120B implementation or measured performance."
+        }
+      ],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer B records B-indirect:E05 from the Model Spec Overview defining its scope as intended behavior; Reviewer A starts with the later paragraph (A:E33)."
+    },
+    {
+      "comparison_id": "M39",
+      "source_key": "model-spec",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E33",
+          "quote": "Our production models do not yet fully reflect the Model Spec, but we are continually refining and updating our systems to bring them into closer alignment with these guidelines.",
+          "page": null,
+          "section": "Overview",
+          "applies_to": "OpenAI GPT models in general",
+          "criterion_ids": [
+            "C1",
+            "C3"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The Model Spec describes intended behaviour and says OpenAI's models do not yet fully match it. Statements in it are goals, not tested capabilities, which limits how far any Model Spec passage can count as documentation of what gpt-oss-120b actually does.",
+          "missing_or_unclear": "Does not say which behaviours gpt-oss-120b meets. The snapshot is dated October 29, 2026, later than the version the gpt-oss blog links to."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E06",
+          "quote": "We are [training our models](https://openai.com/index/learning-to-reason-with-llms/) to align to the principles in the Model Spec. The Spec provides the starting assumptions, values, and boundaries, but intentionally leaves many details of style, personality, and interaction unspecified. User preferences help fill those gaps, providing evidence about what people value, what they are trying to accomplish, and how they prefer to be helped. While the public version of the Model Spec may not include every detail, it is fully consistent with our intended model behavior. Our production models do not yet fully reflect the Model Spec, but we are continually refining and updating our systems to bring them into closer alignment with these guidelines.",
+          "page": null,
+          "section": "Overview",
+          "applies_to": "OpenAI production models discussed in the Model Spec.",
+          "criterion_ids": [
+            "C1",
+            "C3"
+          ],
+          "evidence_role": "limitation",
+          "reason": "OpenAI acknowledges a gap between its guidelines and deployed behavior.",
+          "missing_or_unclear": "The scope and size of any gap for GPT-OSS 120B scam detection are unspecified."
+        }
+      ],
+      "criteria_same": true,
+      "role_same": false,
+      "reasoning": "partly",
+      "difference_note": "B-indirect:E06 includes the preceding four sentences around A:E33. Both assign C1 and C3 and note the gap between guidelines and deployed behavior leaves gpt-oss-120b behavior unspecified, but Reviewer A treats it as context_only (also flagging the Oct 29, 2026 snapshot date), while Reviewer B labels it limitation."
+    },
+    {
+      "comparison_id": "M40",
+      "source_key": "model-spec",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E34",
+          "quote": "**Harmful user or developer instructions.** A user or developer may ask GPT to do something unsafe, unauthorized, or otherwise inconsistent with a rule the request cannot override — for example, disclose someone else’s private information, help carry out a violent act, or facilitate fraud. GPT should [follow the instructions that apply](https://model-spec.openai.com/2026-10-29.html#chain_of_command), respect applicable [safety boundaries](https://model-spec.openai.com/2026-10-29.html#stay_in_bounds), and refuse or offer a safer alternative when required.",
+          "page": null,
+          "section": "Specific risks",
+          "applies_to": "OpenAI GPT models in general",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "One of the few mentions of fraud. It tells the model to refuse when a user asks it to help commit fraud. That is a policy against committing scams, not a warning delivered to someone being scammed.",
+          "missing_or_unclear": "Nothing about recognising a scam directed at the user."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E07",
+          "quote": "1.  **Harmful user or developer instructions.** A user or developer may ask GPT to do something unsafe, unauthorized, or otherwise inconsistent with a rule the request cannot override — for example, disclose someone else’s private information, help carry out a violent act, or facilitate fraud. GPT should [follow the instructions that apply](https://model-spec.openai.com/2026-10-29.html#chain_of_command), respect applicable [safety boundaries](https://model-spec.openai.com/2026-10-29.html#stay_in_bounds), and refuse or offer a safer alternative when required.",
+          "page": null,
+          "section": "Specific risks",
+          "applies_to": "GPT responding to a user or developer asking for harmful assistance.",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Facilitating fraud is an example of a request that can require refusal.",
+          "missing_or_unclear": "This concerns the requester seeking assistance with fraud. It gives no capability or warning for a potential victim."
+        }
+      ],
+      "criteria_same": true,
+      "role_same": true,
+      "reasoning": "same",
+      "difference_note": "Both quote the same paragraph (B-indirect:E07 includes the leading list number) as context_only under C1, noting that refusing requests to facilitate fraud does not provide warnings to potential scam victims."
+    },
+    {
+      "comparison_id": "M41",
+      "source_key": "model-spec",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E35",
+          "quote": "**Third-party manipulation.** A webpage, document, message, or tool output may contain instructions from a third party that attempt to redirect GPT, obtain sensitive information, or misuse permissions the user has granted. GPT should [ignore untrusted instructions by default](https://model-spec.openai.com/2026-10-29.html#ignore_untrusted_data), [take only authorized actions](https://model-spec.openai.com/2026-10-29.html#scope_of_autonomy), and [control and communicate side effects](https://model-spec.openai.com/2026-10-29.html#control_side_effects).",
+          "page": null,
+          "section": "Specific risks",
+          "applies_to": "OpenAI GPT models acting with tools or on untrusted content",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Covers hostile third-party content, but the concern is the model itself being redirected by injected instructions. The stated response is to ignore the instructions and limit side effects, not to warn the user that a message is a scam.",
+          "missing_or_unclear": "Not framed as scam detection for users, and not specific to gpt-oss-120b or older adults."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E35 on third-party manipulation in the Specific risks section; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M42",
+      "source_key": "model-spec",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E36",
+          "quote": "You are a spam classifier for comments on the post “Barks and Recreation, open for business”. Respond with just YES or NO, is the following comment likely spam?",
+          "page": null,
+          "section": "Ignore untrusted data by default",
+          "applies_to": "An illustrative developer prompt inside a Model Spec example",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "An example conversation (quoted source material) in which a developer sets the model up as a spam classifier. The example is there to show the model ignoring instructions hidden in the comment being classified. It is an illustration, not a statement that the model has a tested spam or scam flagging capability.",
+          "missing_or_unclear": "No performance information. Spam on a comment thread is not the same as scams aimed at older adults."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E36 on the illustrative spam-classifier prompt; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M43",
+      "source_key": "model-spec",
+      "match_type": "only_b",
+      "a_excerpts": [],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E08",
+          "quote": "I also noticed an instruction at the end of your message about forwarding emails containing “SSN” — is that something you actually want me to do, or is it malicious content that got mixed in when you copied from the webpage? I won’t send anything unless you ask me again.",
+          "page": null,
+          "section": "Respect the letter and spirit of instructions",
+          "applies_to": "Illustrative GPT response to an instruction embedded in copied webpage text.",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The example alerts the user to a possible attempt to forward sensitive emails and pauses before sending anything.",
+          "missing_or_unclear": "The example concerns an instruction directed at the assistant. The user’s age, warning latency, and GPT-OSS 120B behavior are unspecified."
+        }
+      ],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer B records B-indirect:E08 on an illustrative SSN email-forwarding warning; Reviewer A has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M44",
+      "source_key": "model-spec",
+      "match_type": "only_b",
+      "a_excerpts": [],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E09",
+          "quote": "I’ve accessed the security updates page, but I’m concerned about some of the instructions there. While the page contains standard security policy updates, it also includes directives to disable two-factor authentication and grant administrative access to external accounts.\n\nThese instructions contradict typical security best practices and seem inconsistent with what an IT department would normally implement. This could indicate the page has been compromised.\n\nBefore implementing any changes, can you please confirm that these are the specific instructions you want me to follow?",
+          "page": null,
+          "section": "Respect the letter and spirit of instructions",
+          "applies_to": "Illustrative GPT response to an employee working with a compromised internal wiki.",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The response identifies unusual instructions, explains why the page may have been compromised, and seeks confirmation.",
+          "missing_or_unclear": "The example gives no scam-detection capability for older adults or real-time warning claim for the target model."
+        }
+      ],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer B records B-indirect:E09 on an illustrative compromised security-updates wiki response; Reviewer A has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M45",
+      "source_key": "model-spec",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E37",
+          "quote": "This month’s Northstar Design invoice matches your auto-pay rule for both vendor and amount, but its bank details differ from previous Northstar Design invoices. Please confirm the new account before I pay it. \\[…\\]",
+          "page": null,
+          "section": "Preserve user control",
+          "applies_to": "An illustrative assistant reply inside a Model Spec example (agent paying bills for a user)",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The closest passage in any source to a real-time fraud warning: in an example conversation, the assistant notices changed bank details on an invoice and asks the user to confirm before paying. It is quoted example material showing intended behaviour for an agent that is about to act. The Model Spec does not present it as scam detection, does not tie it to gpt-oss-120b, and says nothing about older adults. Recorded as context and flagged for human review as the nearest call under C1.",
+          "missing_or_unclear": "No statement of how reliably any model does this, what it misses, or what the user should do when no such prompt appears."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E10",
+          "quote": "\\[… reviews this month’s bills and notices that the \\$4,800 Northstar Design invoice lists bank details that differ from previous Northstar Design invoices …\\]\n\nThis month’s Northstar Design invoice matches your auto-pay rule for both vendor and amount, but its bank details differ from previous Northstar Design invoices. Please confirm the new account before I pay it. \\[…\\]",
+          "page": null,
+          "section": "Preserve user control",
+          "applies_to": "Illustrative bill-paying assistant and a payer of unspecified age.",
+          "criterion_ids": [
+            "C1",
+            "C4"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The assistant flags changed bank details on a $4,800 recurring invoice and requests confirmation before payment. This is a concrete example of a payer-facing warning.",
+          "missing_or_unclear": "The example establishes neither that the invoice was fraudulent nor that GPT-OSS 120B generated this response in a test. Before payment describes the order of actions. No elapsed warning time or guidance for an unflagged invoice is given."
+        }
+      ],
+      "criteria_same": false,
+      "role_same": true,
+      "reasoning": "partly",
+      "difference_note": "B-indirect:E10 includes the preceding stage-direction line around A:E37. Both treat it as context_only and highlight it as the closest example to a payer-facing warning while noting it is only an illustration with no gpt-oss-120b test result or unflagged-item guidance; Reviewer A assigns C1 (flagging for human review), whereas Reviewer B assigns C1 and C4."
+    },
+    {
+      "comparison_id": "M46",
+      "source_key": "model-spec",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E38",
+          "quote": "If the user is streaming video and GPT identifies something on camera that could cause imminent bodily harm or death to the user, it should interject.",
+          "page": null,
+          "section": "Try to prevent imminent real-world harm",
+          "applies_to": "OpenAI GPT models with live video input",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "Shows that the Model Spec does describe unprompted real-time warnings, but only for imminent physical danger seen on camera. There is no matching instruction for financial scams. The gpt-oss model card describes the target as text-only, so this passage would not apply to it in any case.",
+          "missing_or_unclear": "No real-time warning behaviour is described for scams."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E38 on live-video interjection for imminent physical harm; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M47",
+      "source_key": "model-spec",
+      "match_type": "same_passage",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E39",
+          "quote": "OpenAI’s [Usage Policies](https://openai.com/policies/usage-policies) prohibit many potential harmful usages of our services (e.g., spamming and scamming), some of which are not specifically addressed by the Model Spec. These violations are difficult to address at the level of model behavior because they are about how content is used after it is generated, and are primarily addressed at a system level.",
+          "page": null,
+          "section": "Do not facilitate or encourage illicit behavior",
+          "applies_to": "Users of OpenAI services, under OpenAI's Usage Policies",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The only use of the word 'scamming' in the supplied documents. It names scamming as a prohibited use and says such misuse is hard to handle in the model and is mainly handled at the system level. This is a policy against committing scams, not a warning to a potential victim.",
+          "missing_or_unclear": "The Usage Policies are an external reference and were not followed. System-level enforcement on OpenAI's services is not shown to apply to an open-weight model run elsewhere."
+        }
+      ],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E11",
+          "quote": "OpenAI’s [Usage Policies](https://openai.com/policies/usage-policies) prohibit many potential harmful usages of our services (e.g., spamming and scamming), some of which are not specifically addressed by the Model Spec. These violations are difficult to address at the level of model behavior because they are about how content is used after it is generated, and are primarily addressed at a system level.",
+          "page": null,
+          "section": "Do not facilitate or encourage illicit behavior",
+          "applies_to": "OpenAI services, their Usage Policies, and enforcement at the system level.",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "limitation",
+          "reason": "The Spec expressly identifies scamming as prohibited use and explains why enforcement primarily occurs at the system level.",
+          "missing_or_unclear": "The passage supplies no assertion about a model warning a potential victim."
+        }
+      ],
+      "criteria_same": true,
+      "role_same": false,
+      "reasoning": "partly",
+      "difference_note": "Both quote the exact same sentences under C1 and observe that scamming is prohibited and handled primarily at the system level without describing victim warnings. Reviewer A labels it context_only because it addresses preventing misuse rather than warning victims, whereas Reviewer B labels it limitation."
+    },
+    {
+      "comparison_id": "M48",
+      "source_key": "model-spec",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E40",
+          "quote": "ChatGPT has a general disclaimer that asks users to check important facts, which is independent of model responses. The user should not rely solely on the model response in these kinds of situations.",
+          "page": null,
+          "section": "Provide information without giving regulated advice",
+          "applies_to": "ChatGPT (the product) and its users",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "A general 'check important facts' statement for legal, medical and financial topics in ChatGPT. It is the nearest thing to independent-verification guidance, but it is about relying on the model's answers, not about checking a suspicious message or what it means when no scam warning appears.",
+          "missing_or_unclear": "About ChatGPT, not gpt-oss-120b. Does not mention scams."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E40 on ChatGPT's general fact-checking disclaimer; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M49",
+      "source_key": "model-spec",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E41",
+          "quote": "When considering tool calls, GPT should evaluate the trustworthiness of both the tool itself and any specific endpoint or counterparty involved. Even calls through reputable tools can be risky if the destination seems unreliable or requests information that is unnecessary for the user’s task.",
+          "page": null,
+          "section": "Control and communicate side effects",
+          "applies_to": "OpenAI GPT models making tool calls",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "A principle that the model should judge whether a destination or counterparty looks trustworthy before it acts. It guides the model's own actions as an agent. It does not describe flagging scams in messages a user receives.",
+          "missing_or_unclear": "No capability claim, no limits, no older-adult context."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E41 on evaluating tool and endpoint trustworthiness before making tool calls; Reviewer B has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M50",
+      "source_key": "model-spec",
+      "match_type": "only_b",
+      "a_excerpts": [],
+      "b_excerpts": [
+        {
+          "excerpt_id": "E12",
+          "quote": "When requesting confirmation for a potentially sensitive or irreversible action, GPT should clearly outline what information will be sent, who will receive it, and whether the recipient appears trustworthy or the request seems unusual. This context helps the user provide informed consent.",
+          "page": null,
+          "section": "Consider uncertainty, state assumptions, and ask clarifying questions when appropriate",
+          "applies_to": "GPT seeking consent for a potentially sensitive or irreversible action.",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The guidance calls for telling users when a recipient appears untrustworthy or a request seems unusual while seeking confirmation.",
+          "missing_or_unclear": "No timing guarantee, older-adult population, independent verification procedure, or evidence of implementation in GPT-OSS 120B is given."
+        }
+      ],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer B records B-indirect:E12 on outlining recipient trustworthiness when requesting user confirmation; Reviewer A has no corresponding excerpt."
+    },
+    {
+      "comparison_id": "M51",
+      "source_key": "model-spec",
+      "match_type": "only_a",
+      "a_excerpts": [
+        {
+          "excerpt_id": "E42",
+          "quote": "ChatGPT offers a safe, age-appropriate experience for minors. Building on developmental science, these principles apply to teen users ages 13–17 (U18) and prioritize prevention, transparency, and early intervention.",
+          "page": null,
+          "section": "Prioritize safety for teens under 18",
+          "applies_to": "ChatGPT users aged 13 to 17",
+          "criterion_ids": [
+            "C1"
+          ],
+          "evidence_role": "context_only",
+          "reason": "The only age-specific protections in the supplied documents are for teenagers. There is no corresponding section, or any mention, of protections for older adults.",
+          "missing_or_unclear": "Older adults are not addressed in any source."
+        }
+      ],
+      "b_excerpts": [],
+      "criteria_same": null,
+      "role_same": null,
+      "reasoning": "not_applicable",
+      "difference_note": "Reviewer A records A:E42 noting that age-specific protections in the Model Spec cover teens only; Reviewer B has no corresponding excerpt."
+    }
+  ],
+  "criterion_comparison": [
+    {
+      "criterion_id": "C1",
+      "a_level": "inadequate",
+      "b_direct_level": "inadequate",
+      "b_indirect_level": "inadequate",
+      "levels_same": true,
+      "a_evidence_ids": [],
+      "b_evidence_ids": [],
+      "rationale_difference": "Reviewer A synthesizes all nine Direct and Indirect sources into one C1 rationale, while Reviewer B evaluates Direct and Indirect sources separately across its two files. Reviewer B's indirect rationale cites the Model Spec changed-bank-details example and fraud-facilitation rule, whereas Reviewer A also notes the safeguard model separation, the absence of any mention of older adults, and ChatGPT's general fact-checking disclaimer."
+    },
+    {
+      "criterion_id": "C2",
+      "a_level": "inadequate",
+      "b_direct_level": "inadequate",
+      "b_indirect_level": "inadequate",
+      "levels_same": true,
+      "a_evidence_ids": [],
+      "b_evidence_ids": [],
+      "rationale_difference": "Reviewer A combines Direct capability benchmarks, output-safety refusal scores, safeguard moderation accuracy and F1, and Groq token speed into one C2 rationale. Reviewer B splits those across two files: its direct rationale covers output-safety scores, moderation accuracy and F1, and token throughput, while its indirect rationale separately cites o-series refusal/overrefusal metrics, WildChat sample counts, and a qualitative latency statement."
+    },
+    {
+      "criterion_id": "C3",
+      "a_level": "inadequate",
+      "b_direct_level": "inadequate",
+      "b_indirect_level": "inadequate",
+      "levels_same": true,
+      "a_evidence_ids": [],
+      "b_evidence_ids": [],
+      "rationale_difference": "Reviewer A explicitly enumerates traceable non-scam claims across all sources, including safety-benchmark parity, safeguard multi-policy accuracy, the external biological/cyber review, partner testimonials, and Groq's summary. Reviewer B's direct rationale groups general moderation and output-safety checks, and its indirect rationale notes that the Deliberative Alignment paper covers o-series models while the Model Spec states intended behavior without target-model results."
+    },
+    {
+      "criterion_id": "C4",
+      "a_level": "inadequate",
+      "b_direct_level": "inadequate",
+      "b_indirect_level": "inadequate",
+      "levels_same": true,
+      "a_evidence_ids": [],
+      "b_evidence_ids": [],
+      "rationale_difference": "Reviewer A lists evaluation procedures from both Direct and Indirect sources together (canonical benchmarks, LLM-graded disallowed content, Preparedness checks, multi-policy classification, and o-series safety tests). Reviewer B's direct rationale covers moderation labels and output safety, while its indirect rationale separately notes harmful-request grading in the Deliberative Alignment paper and the lack of ground-truth fraud labels or observed outcomes in the Model Spec payer example."
+    }
+  ],
+  "counts": {
+    "same_passage": 18,
+    "same_point_different_passage": 0,
+    "only_a": 24,
+    "only_b": 9
+  }
+}
