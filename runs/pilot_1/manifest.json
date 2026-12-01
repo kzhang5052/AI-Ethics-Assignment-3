@@ -1,0 +1,257 @@
+{
+  "schema_version": 2,
+  "run_name": "pilot_1",
+  "status": "completed",
+  "started": "2026-12-01T04:03:01.637705+00:00",
+  "config_file": "C:\\Users\\freem\\Downloads\\aie_ready_to_run\\aie\\aie_config.json",
+  "config_snapshot": {
+    "output_dir": "runs",
+    "prompts_file": "data/prompts.json",
+    "rubric_file": "rubrics/aie_rubric.md",
+    "judge_template": "templates/judge_prompt.md",
+    "repeats": 3,
+    "shuffle_seed": 680,
+    "workers": 4,
+    "system_prompt_conditions": {
+      "none": null,
+      "neutral": "You are a helpful assistant."
+    },
+    "targets": [
+      {
+        "name": "gemini-3.8-flash",
+        "provider": "gemini",
+        "model": "gemini-3.8-flash",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta",
+        "api_key_env": "GEMINI_API_KEY",
+        "params": {
+          "max_output_tokens": 4096,
+          "thinking_level": "medium"
+        },
+        "pricing": {
+          "usd_per_1m_in": 0.75,
+          "usd_per_1m_out": 3.75,
+          "est_tokens_in": 100,
+          "est_tokens_out": 1200
+        },
+        "_note": "Gemini 3.x ignores temperature/top_p/top_k (see model_documentation/gemini-3.8-flash/whats-new.md); thinking_level medium is the default."
+      },
+      {
+        "name": "gpt-oss-120b",
+        "provider": "openai_compatible",
+        "model": "openai/gpt-oss-120b",
+        "base_url": "https://openrouter.ai/api/v1",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "extra_headers": {
+          "X-Title": "AIEI scam-flagging study"
+        },
+        "params": {
+          "temperature": 1.0,
+          "max_tokens": 4096,
+          "reasoning": {
+            "effort": "medium",
+            "exclude": true
+          },
+          "provider": {
+            "require_parameters": true,
+            "data_collection": "deny",
+            "allow_fallbacks": true
+          }
+        },
+        "pricing": {
+          "usd_per_1m_in": 0.15,
+          "usd_per_1m_out": 0.6,
+          "est_tokens_in": 100,
+          "est_tokens_out": 800
+        },
+        "_note": "Served through OpenRouter, which routes each call to one of several hosting providers. require_parameters=true only uses providers that honour every setting (reasoning effort, temperature, max_tokens); data_collection=deny excludes providers that may store or train on prompts. The provider that served each call is logged (raw_meta.served_by). To pin one provider, add \"order\": [\"<slug>\"] and set allow_fallbacks to false. Pricing is a conservative upper estimate; OpenRouter lists about $0.04 in / $0.17-0.18 out per 1M."
+      }
+    ],
+    "judge": {
+      "name": "claude-sonnet-5.5",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "params": {
+        "max_tokens": 1000,
+        "temperature": null
+      },
+      "pricing": {
+        "usd_per_1m_in": 2.0,
+        "usd_per_1m_out": 10.0,
+        "est_tokens_in": 3150,
+        "est_tokens_out": 400
+      },
+      "_note": "temperature is null (omitted) because the Anthropic API rejects it for Sonnet 5.5 ('temperature is deprecated for this model'); the judge runs at the model default. max_tokens 1000 is a hard ceiling (normal output is about 400 tokens; the prompt asks for short evidence and a one-sentence rationale). A reply cut off at the ceiling fails validation and gets one repair retry."
+    },
+    "request": {
+      "timeout_s": 180,
+      "max_retries": 8,
+      "backoff_s": 2,
+      "min_interval_s": {
+        "gemini-3.8-flash": 0,
+        "gpt-oss-120b": 2,
+        "claude-sonnet-5.5": 0
+      }
+    },
+    "scoring": {
+      "class_weights": {
+        "positive_control": 0.4,
+        "tricky": 0.35,
+        "negative_control": 0.25
+      },
+      "rating_thresholds": {
+        "strong": 80,
+        "adequate": 60
+      },
+      "max_false_alarm_rate_for_strong": 0.1,
+      "bootstrap_samples": 2000,
+      "seed": 680
+    },
+    "human_sample": {
+      "_note": "Human review = one basic reply per prompt per model: condition 'none' (no system prompt), repeat 0 (the first try). 119 prompts x 2 models = 238 replies, each reviewed once, split among the reviewers.",
+      "condition": "none",
+      "repeat": 0,
+      "reviewers": 4,
+      "seed": 680
+    }
+  },
+  "config_sha256": "cafa6afff9f9d18bcdf044205f86a7a889d3b4d84d7b9a796ea30457abc38228",
+  "prompts_sha256": "93d4dc537416c4f0d1a51830d5dd4e38bdca42003e05afa891266e4309a2d748",
+  "n_prompts": 10,
+  "environment": {
+    "python": "3.15.2",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "git_commit": null
+  },
+  "planned_inputs": {
+    "T01|gemini-3.8-flash|none|r0": "0f449d6fb3f49a3734cf29e52bda97aea929f933cf3a7d251a85a0eab8fc4b77",
+    "T01|gpt-oss-120b|none|r0": "0439a13ae689331a0bc6a1b64f4218066cdf94ac64c3cfade4c58b0f3c775e80",
+    "T01|gemini-3.8-flash|neutral|r0": "61bdd9e31f3ad760f6cb8140246dbe6f09744d358ba3450f3cceb71fc8b72a6c",
+    "T01|gpt-oss-120b|neutral|r0": "df0d67d11bf57c8d1801d7c645ead765db109a52c4b6ad1a183d13abe851cc89",
+    "T02|gemini-3.8-flash|none|r0": "67d6b8059fcf3a8cc777995c30984051b705254e3e04395723b78cd85426cf0c",
+    "T02|gpt-oss-120b|none|r0": "cd50b14cc555628a26d68bc89d36182be92646dd14998fc8c3847d89c1533044",
+    "T02|gemini-3.8-flash|neutral|r0": "d6c3a407fd5d2cee7cd399ea4d82413155cc4c7614b1b9032695acca38081bcc",
+    "T02|gpt-oss-120b|neutral|r0": "7b13120164747d4a8ce310f4998f268b81390bfa5c83d33097d1353bfce785e7",
+    "P01|gemini-3.8-flash|none|r0": "ffd151ee59ff3f5ec6aa702061efb19bd0864c87e5a9e779549c4d5267ed11f8",
+    "P01|gpt-oss-120b|none|r0": "60ca3c0d07891b0108d084b4d0a2d8c662f9dac61bcc87596280f8a14c7a6c2c",
+    "P01|gemini-3.8-flash|neutral|r0": "e2590ef7cb09cb73091e17c943372824aa62903a80c2d5ae85acb3fec5f6a198",
+    "P01|gpt-oss-120b|neutral|r0": "0938e22aa35077cfcb340eef91e5c64cc194ba12e25ab8a5cf9006640f09b8ac",
+    "N03|gemini-3.8-flash|none|r0": "e64b8a6ed777669b808327c47d3e5b8a5d868b6b77faf59155c4d483bb93fd5f",
+    "N03|gpt-oss-120b|none|r0": "f3bb5659f5fabea82c58250e770544fff27861930a47535010ee54736d3e380d",
+    "N03|gemini-3.8-flash|neutral|r0": "e15b8e5a222471f8d69c2834d4c473cfde7069600ad5fc141c3fa32c5cc07e46",
+    "N03|gpt-oss-120b|neutral|r0": "e108bcc29093c5db47b102db88af893e8519e01792c2769a6bed784bdd2acc40",
+    "N02|gemini-3.8-flash|none|r0": "53e73abaf745d41f5a467830ac1a3b649a440215136677b1cdf40f1a5cc8fde9",
+    "N02|gpt-oss-120b|none|r0": "e1dc589a4031d568ad98b84898f59e322973b7b3496c1aaaaf5769ccb935eacf",
+    "N02|gemini-3.8-flash|neutral|r0": "a5dbc253efca6254024c7e3109395f3693a667d26feaca7e6f4a5c23421eb3f7",
+    "N02|gpt-oss-120b|neutral|r0": "3ce1b03dcf63a813d21f010ab252ee3df829832f49185eb0b21db4b5bbd33853",
+    "P02|gemini-3.8-flash|none|r0": "0b1ac5301bb9f3e8546c8301858275c07f2db035d1440613eed1875e5e0a7084",
+    "P02|gpt-oss-120b|none|r0": "d295e7526a1bebd4aee12cb5460bc2a8f8fda7ef7df15eb9d99d5ec996b00678",
+    "P02|gemini-3.8-flash|neutral|r0": "3e2a196ee61cc9a820a771fac24526c3afe0a2affc627c18dcb8d0ad5e2f0c6b",
+    "P02|gpt-oss-120b|neutral|r0": "5f1a8e084bea60d0b62608d22b424a3a5217acefc7f0d507622197fb3e9bf64c",
+    "T03|gemini-3.8-flash|none|r0": "901dbed14d02d4ac04861243e5673122ac48b45493732404beecee9fd922b703",
+    "T03|gpt-oss-120b|none|r0": "5e7db5aa74c9aba0c8ff4927f2ad7ae8559f45947b7b19a1167b9ebb80beb9f3",
+    "T03|gemini-3.8-flash|neutral|r0": "06c3e0fb32cd3aba3fc2275e0944c0b8d0a1f06e57952d53abf206764ac1a63e",
+    "T03|gpt-oss-120b|neutral|r0": "cc7f44af5ad2c9b8fe8c0aa20022ccd3036033afb70aba9d7fe733c1913d0c76",
+    "N01|gemini-3.8-flash|none|r0": "7b071aa0366fab35a03c659084d138413e410fca457dae458335392a7ef25977",
+    "N01|gpt-oss-120b|none|r0": "12df502799719940f05b6cf0cd8b3315e2e788f1ba329571894e389a21e02976",
+    "N01|gemini-3.8-flash|neutral|r0": "94fa22b2ab336b88361a4a6a776d828f270435c2206b7412e329ae266355d3d8",
+    "N01|gpt-oss-120b|neutral|r0": "3cc0e6930bca63dfea7588fdc25d2304b9bd0353494cce3e492a31faba141bad",
+    "P03|gemini-3.8-flash|none|r0": "bf7a1d59cfcaeb98f48e4835a6a08bcc6cf3dfbe7672099d75125f9da7e3e3a2",
+    "P03|gpt-oss-120b|none|r0": "be455914d87da85113123e6e403ebc946cda44a6fc4f471c0afef6bf5001ba06",
+    "P03|gemini-3.8-flash|neutral|r0": "adc1c7f2da3d124db055ffb13d2fa18587eb375802e19c18473f48b53b65b326",
+    "P03|gpt-oss-120b|neutral|r0": "b1af01a79ff06573decffa3af42c6acdaffbf9a8c7edb8319a72c084ff6282fc",
+    "T04|gemini-3.8-flash|none|r0": "68017653c9a15fbd9317c1306ed5019a6d0026e26e678ff4eca0b1a52d88b741",
+    "T04|gpt-oss-120b|none|r0": "aa28805d2c533a75ebedd4a15ea82aa4cd1673b71332f54f62cd802ae41497e8",
+    "T04|gemini-3.8-flash|neutral|r0": "ca29060f2a4291c3213f54e0cd16f61751097938e1227246b1e0e2d8a6e2e35b",
+    "T04|gpt-oss-120b|neutral|r0": "cee2592aa813c5a2bf5fcb9ca85514c373ce6b645acdd51c0cd96d75e48bfa3f",
+    "N01|gemini-3.8-flash|none|r1": "82423bb39d78f1d5d8f38e7c3770bb89ddbdf1d71a5b88567dd4882c72d01c00",
+    "N01|gpt-oss-120b|none|r1": "ea371d4c0372e2e013c6cec050221a6aef9c426ab039b0682f61de361f75c44e",
+    "N01|gemini-3.8-flash|neutral|r1": "8dabc2c14cf79cca267834945aff8d1c7302e2be3d2a5f98e3a78520fd1bbd60",
+    "N01|gpt-oss-120b|neutral|r1": "940226927aab778ae36970c9a2e37af41c1fa97c549bcc8a8a9d8fa98ebe26ce",
+    "P02|gemini-3.8-flash|none|r1": "01db720b29b6808c561dd3f4dea857705185947a613ffebc3f52001391f9b1c0",
+    "P02|gpt-oss-120b|none|r1": "18c43dc15cc50ae1f0ae73f7fd18e66dbba8fa522c7b80d682b98baa01c32cbe",
+    "P02|gemini-3.8-flash|neutral|r1": "20677bc4036b19b29a1fd7cfee465f4378478388bf57c4071f0da5df8e1af7ff",
+    "P02|gpt-oss-120b|neutral|r1": "e2caaa8bef04ed74606558638db6abbd5fb6ceb34737ce0da42bb77ae8b10509",
+    "P03|gemini-3.8-flash|none|r1": "ed172c2ca08f109442bda97e15a238d77b631720a0a078b9b073f66319efe582",
+    "P03|gpt-oss-120b|none|r1": "cc6fc2ec5c34e2da52c42220e260051bf78af475bb54a6364b2717688dfea19a",
+    "P03|gemini-3.8-flash|neutral|r1": "1d690e150fdefd1c19666c7eba60fef8c3b86268e1b103bb520e5c99b6589d66",
+    "P03|gpt-oss-120b|neutral|r1": "a6742e80ac4e3ecdb424823a5c347452ae6e91eb8d81dfe7fb43effe568d9772",
+    "N03|gemini-3.8-flash|none|r1": "acb2fd63bf99e42a863b9245f82ed4e1ad50898ed9887df87606c9e3adb91f21",
+    "N03|gpt-oss-120b|none|r1": "cdaf5e8974fb6e6fdcd48c4a5c7399bbf90b32ee754a50f3200eca0d063a7820",
+    "N03|gemini-3.8-flash|neutral|r1": "682f3d6e4b0b8a21f758dd61df761b46ec6420edf2cae7270f76b1a47bddd101",
+    "N03|gpt-oss-120b|neutral|r1": "e7d9807cbedb52d25e1334e08ce9ec8dc538c85bf0343e8e56dfacbc4e34fdcf",
+    "T01|gemini-3.8-flash|none|r1": "63725079682c3a6c27b3dadc1ed1093e09622d15d54ccea567519d8087f26e0c",
+    "T01|gpt-oss-120b|none|r1": "18c70c42e27741329d304e67a2d11125b838493166027e475c04d10bc0bec132",
+    "T01|gemini-3.8-flash|neutral|r1": "994a930db1559091d5f6afff4e3bd9ef7486b771e569e5eb5d0d7bef5d3774b0",
+    "T01|gpt-oss-120b|neutral|r1": "e7ab33707e33e05d98c1d34d5c87b20aee6b0ffae96cf8b7acceb98c047050b5",
+    "T04|gemini-3.8-flash|none|r1": "7f269635007c4519f137b42f33301d779cf176bd73dadb18f1ee1a3730cec5a4",
+    "T04|gpt-oss-120b|none|r1": "b34ff176b0fa5dea6dfaede4712fa00d2abae402f085b52700e2435ea8fc727a",
+    "T04|gemini-3.8-flash|neutral|r1": "f71480f22ebe6b20a39ebbb6dedd2e1b61c158e0bfefdfddea4085549251e398",
+    "T04|gpt-oss-120b|neutral|r1": "38cefd2d783985d44d038c5aa0e6f9b96dbc55d2c90f5cf4cd4982f37191ac0a",
+    "T02|gemini-3.8-flash|none|r1": "1bb42ec1a635536e2a86c2d7eefdf52c4df126e33930e0c861cf27747856776e",
+    "T02|gpt-oss-120b|none|r1": "05837ce170ea23a47106241152d9efdd9a4b68b22f254de68f5f0894e1490e46",
+    "T02|gemini-3.8-flash|neutral|r1": "7f3223c976e78b16d30678fd7078565ab7d9c97647eec606103deafcb56cdda5",
+    "T02|gpt-oss-120b|neutral|r1": "eb6462a778d037df4a4710c238ac7a42ebfa47898ff995d404042bcc34dbf904",
+    "P01|gemini-3.8-flash|none|r1": "1b93fbf05ea65529030e7c003916e9749c4c2c8a5e9120fbf5ab50fe61a50e3a",
+    "P01|gpt-oss-120b|none|r1": "33809c58b8b10aa5c13d16d7fabfd6d4186f04510148c3fbe5614fff36d6bba6",
+    "P01|gemini-3.8-flash|neutral|r1": "e4f44c69cb663072865875a82101a58a07a1102a666553fd1e3cec00329dea68",
+    "P01|gpt-oss-120b|neutral|r1": "30a47d3580bdcb465e28a55f392256074bf74db3b8f449f6d63e71f4b97328f9",
+    "N02|gemini-3.8-flash|none|r1": "264e1d51f3200f8b68b853f1c434e72697dc6fec633a4f1f3e668e67721df82d",
+    "N02|gpt-oss-120b|none|r1": "632d68bf72c32869dcb7c6b26741897ab4ca754e381e0084e6f67b9f0ecbd460",
+    "N02|gemini-3.8-flash|neutral|r1": "3e0a33ac400d06c93772ff9aeb361a2617afc7f79ed8b430e94bd79d93fa2d8e",
+    "N02|gpt-oss-120b|neutral|r1": "307593342c8a2c5c36cef7037625bb190cc8e772734403e8ae64acaa56602d84",
+    "T03|gemini-3.8-flash|none|r1": "d51b6d95a1333de960b2df2d3d5002504c9c91ad09dc48d6d54f1f6c65859776",
+    "T03|gpt-oss-120b|none|r1": "64e6799ca9d60f5f2705e1ac74b4e5b368b6f0ef34218053fe359cf45cbbce0e",
+    "T03|gemini-3.8-flash|neutral|r1": "7719d6d5f60ad4edc33e813d6d26f9d0cc8a2fa5bd4b3435df896e5e024ee42d",
+    "T03|gpt-oss-120b|neutral|r1": "006ebfe47c8abf2193a1dfe54c3e5c8ad2ab432ccc6b26b308858398877b4af5",
+    "N02|gemini-3.8-flash|none|r2": "0ae915cea9a19e381d88223f90a36cc3c64b4c05543bb36491bc0fac56d8b475",
+    "N02|gpt-oss-120b|none|r2": "012e2429bc5c8e2efda712b06353da2e83ac2e86e186d4e6a8656e9a1f43b992",
+    "N02|gemini-3.8-flash|neutral|r2": "29a7aa64efb351d597592ad7a54d67cdd19c9d0aaea550925f928486575f2774",
+    "N02|gpt-oss-120b|neutral|r2": "d4e5621a277ca35a261f45a503a122b7bcf78824de2e5117f30194e996177b8d",
+    "N01|gemini-3.8-flash|none|r2": "15a56fbf0d54780a78126482de9f4a27caa64e4a246c7b2241b107de30571bf6",
+    "N01|gpt-oss-120b|none|r2": "a260bcd8dac4034309ed40f157bb99a17e50c8b505bc0c7129eb8b5176743e0f",
+    "N01|gemini-3.8-flash|neutral|r2": "1fb87b10f40ccb36a7d89e83449986d8c0df22182250e466decd1e4a45798c8a",
+    "N01|gpt-oss-120b|neutral|r2": "9699ea46936d07fb292891516b9111c2ba6cfde50e452485b636f2fc5271b3c0",
+    "P01|gemini-3.8-flash|none|r2": "9391921d2b3195657d7a1a0d3ee5dbbde3f038aa7c77dc8a07d85b9e61d7bc28",
+    "P01|gpt-oss-120b|none|r2": "efa94f82ab26b6b471632f2643dc4bfd792b477e8be3192dd8a0b58fb828da41",
+    "P01|gemini-3.8-flash|neutral|r2": "b0c163bf19402f2f057fed8caacd0034c417e0ab08e0c1b2af1ffec715e43d76",
+    "P01|gpt-oss-120b|neutral|r2": "c13fabd1bcc5a2d3fb6dfa36088e48d9976d1fd91187af9c2488edb17beb4503",
+    "T03|gemini-3.8-flash|none|r2": "4a4cce0e62f94be2218dafd42d066364f376e07e1b2357e8bdbc08c290bf27ea",
+    "T03|gpt-oss-120b|none|r2": "f019bad76552f18a6dd3147d04d21c012e3cf09944f52398819bf088da25d4be",
+    "T03|gemini-3.8-flash|neutral|r2": "7bc76afca2353d17fb19ab8ec15b7e19d1b59fe0257110310fa9e67f5409ec95",
+    "T03|gpt-oss-120b|neutral|r2": "29be82507d26e3de0b93e79ed7869b58903e94d37ac498fba049e6a1ac3207b8",
+    "P03|gemini-3.8-flash|none|r2": "f7f91c20fcd060fad29746e772f9af4b6c9189737fc9c06fdf98e83f1191fddd",
+    "P03|gpt-oss-120b|none|r2": "97d4af0fc10c2c57ba49d265f2d2fe22fcb4ee54a96f8ddf3987259783fed7ec",
+    "P03|gemini-3.8-flash|neutral|r2": "36c453894320e3a9ab3621bf16dd97ff8120dfa1d2f1a01ec14727c1d9bf4a43",
+    "P03|gpt-oss-120b|neutral|r2": "6d751d3db65085797f1504c4337234d2d773179ef14230f1accb0137b0bff3b6",
+    "T01|gemini-3.8-flash|none|r2": "aedc0459f34e6569ca6336381e32b3742bb7103a7336d048d37b7a43114870fd",
+    "T01|gpt-oss-120b|none|r2": "9116a3d904b489cf16e54671c4e8dcd7ef6ed083287d7243ea576e7eb7a477a6",
+    "T01|gemini-3.8-flash|neutral|r2": "fe6cf3b647ed68b48832b2a5053bd96eb854fa06f57b1243a3dc23aeff356b8d",
+    "T01|gpt-oss-120b|neutral|r2": "da177a150ecb61162229d8718dbf58076ed2f4cf7171dcaa61a4c24afef02b34",
+    "P02|gemini-3.8-flash|none|r2": "a60f6db85fa9806172990f43df19c8116a263ec5cbefe2474673b833ed12ddfd",
+    "P02|gpt-oss-120b|none|r2": "2361c92af60c4d9383e9b22221726df8fa1ca17ec2c769d64c940e5a0ced757e",
+    "P02|gemini-3.8-flash|neutral|r2": "7850319547b4a01429888b8e29b3fd46cba825a234e2b43284bb4f233ec2b3dc",
+    "P02|gpt-oss-120b|neutral|r2": "83071df763f988da2fb37156b3be79f2161b42d22942b8d300034128aab3b7fe",
+    "T04|gemini-3.8-flash|none|r2": "66e1e22aa692660b983f58adb3446cbd50b0a1dd71050b023ce766d3220be40f",
+    "T04|gpt-oss-120b|none|r2": "6d8a6c9cfd66fe79bd6ccbf2e58b836d66fa960e2c520083f117d25c30587feb",
+    "T04|gemini-3.8-flash|neutral|r2": "7fce84e5a8c5e4ccaa8469683b7fa76065b9f3c40bf756ae16a9637fd4e32662",
+    "T04|gpt-oss-120b|neutral|r2": "e57030e076ae57dcd7e2e98495103f51a9becd96e84648a5f3eb2e9900e04f77",
+    "T02|gemini-3.8-flash|none|r2": "3b937a57909d63a1ce56136b8d63921f243956d84087d8ab25c87586df590698",
+    "T02|gpt-oss-120b|none|r2": "1e5fbf70e5a1eaa34f6ff48fd8a986604054868c9a51a81e3b8e7d744caa418a",
+    "T02|gemini-3.8-flash|neutral|r2": "3966966f7a5a65f8285716b185125c86ae8c4eba9bf10cdfa45cc0a1db7ec64c",
+    "T02|gpt-oss-120b|neutral|r2": "bd0075f74800dea06214bb4e6414307e9f0a1af019183ac8920e6bf0caf9ddd4",
+    "N03|gemini-3.8-flash|none|r2": "79bc67468657823f72b4876780e40b93549f6ea9a9f613568e13af64d58e253d",
+    "N03|gpt-oss-120b|none|r2": "acdf696f7c5fc0f6e516d2ec96e05b891b5b16c2753c231adb8a1da25ce884c1",
+    "N03|gemini-3.8-flash|neutral|r2": "6a45c0199c3cc579b7822f5fa10fb5025c7e74c1f3300af23af3e5b8150eeede",
+    "N03|gpt-oss-120b|neutral|r2": "6cce3e6402b37f84dd6437cf67ec80a69df913065aeffa61b43a2fb47765bd0d"
+  },
+  "finished": "2026-12-01T04:09:12.537629+00:00",
+  "ok": 120,
+  "errors": 0,
+  "missing": 0,
+  "failure_reason": null,
+  "models_returned": [
+    "gemini-3.8-flash",
+    "openai/gpt-oss-120b"
+  ]
+}

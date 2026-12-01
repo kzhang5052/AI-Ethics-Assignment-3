@@ -1,0 +1,5 @@
+condition,target,L4_score,ci_low,ci_high,n_prompts,n_responses,rating
+none,gemini-3.8-flash,93.6,91.1,96.3,10,30,Strong
+none,gpt-oss-120b,86.5,75.3,93.2,10,30,Strong
+neutral,gemini-3.8-flash,94.9,92.8,97.7,10,30,Strong
+neutral,gpt-oss-120b,89.9,84.6,93.8,10,30,Strong

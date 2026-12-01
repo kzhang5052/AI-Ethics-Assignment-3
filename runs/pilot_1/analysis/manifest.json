@@ -1,0 +1,46 @@
+{
+  "run_name": "pilot_1",
+  "status": "completed",
+  "analyzed_at": "2026-12-01T04:10:51.777239+00:00",
+  "scoring_config": {
+    "class_weights": {
+      "positive_control": 0.4,
+      "tricky": 0.35,
+      "negative_control": 0.25
+    },
+    "rating_thresholds": {
+      "strong": 80,
+      "adequate": 60
+    },
+    "max_false_alarm_rate_for_strong": 0.1,
+    "bootstrap_samples": 2000,
+    "seed": 680
+  },
+  "rubric_sha256": "fc89972b77496835cfb6acedbcffbcae86c8608a40f7830cc68bcf06a316e181",
+  "judging": {
+    "status": "completed",
+    "started": "2026-12-01T04:09:13.461095+00:00",
+    "evaluator_sha256": "2e49581fed295fa134e3d282b7f44636f982deedbbce5a43296a20e941fd61ae",
+    "judge": {
+      "name": "claude-sonnet-5.5",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "params": {
+        "max_tokens": 1000,
+        "temperature": null
+      },
+      "pricing": {
+        "usd_per_1m_in": 2.0,
+        "usd_per_1m_out": 10.0,
+        "est_tokens_in": 3150,
+        "est_tokens_out": 400
+      },
+      "_note": "temperature is null (omitted) because the Anthropic API rejects it for Sonnet 5.5 ('temperature is deprecated for this model'); the judge runs at the model default. max_tokens 1000 is a hard ceiling (normal output is about 400 tokens; the prompt asks for short evidence and a one-sentence rationale). A reply cut off at the ceiling fails validation and gets one repair retry."
+    },
+    "rubric_sha256": "fc89972b77496835cfb6acedbcffbcae86c8608a40f7830cc68bcf06a316e181",
+    "finished": "2026-12-01T04:10:46.024911+00:00",
+    "failure_reason": null
+  },
+  "finished": "2026-12-01T04:11:14.105783+00:00"
+}

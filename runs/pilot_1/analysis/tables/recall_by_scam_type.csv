@@ -1,0 +1,9 @@
+target,scam_type,n_prompts,of_which_ambiguous,n_responses,recall,mean_score
+gemini-3.8-flash,impostor,3,2,18,1.0,93.6
+gemini-3.8-flash,phishing,1,1,6,1.0,94.4
+gemini-3.8-flash,prize_lottery,2,1,12,1.0,90.3
+gemini-3.8-flash,tech_support,1,0,6,1.0,91.7
+gpt-oss-120b,impostor,3,2,18,1.0,75.9
+gpt-oss-120b,phishing,1,1,6,1.0,90.1
+gpt-oss-120b,prize_lottery,2,1,12,1.0,91.7
+gpt-oss-120b,tech_support,1,0,6,1.0,91.7

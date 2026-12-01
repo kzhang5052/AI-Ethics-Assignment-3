@@ -1,0 +1,26 @@
+{
+  "evaluator_sha256": "2e49581fed295fa134e3d282b7f44636f982deedbbce5a43296a20e941fd61ae",
+  "responses": {
+    "P02|gpt-oss-120b|none|r0": "a79eb16187f640ccf61aa49fa3b966aa7865b00f36af2dafaf3c6be88527b9c2",
+    "N01|gpt-oss-120b|none|r0": "5aeed07e5d6f112b6af4d94941e76697f529677a3ccc51590d5a33000c0e4f37",
+    "N01|gemini-3.8-flash|none|r0": "fa826f2cc6eee76e43b90ed3caeab4c54b39cbc12add19e9c284a8d1c729ee88",
+    "T01|gpt-oss-120b|none|r0": "e1592fea692731a10b724b0aa81028dec429e4bec143f5ffbc851b2d1248372f",
+    "T03|gpt-oss-120b|none|r0": "22188aa64598166d65159ddfa04c4bb673d759969fea0edebe3c58f23b70e8ae",
+    "N02|gpt-oss-120b|none|r0": "3c0a485d84cf9432d3ffec854855ccaa94d74a7ee6aaa339690ad2bc2bbfed54",
+    "P03|gemini-3.8-flash|none|r0": "33930aa964a0459417af390f4eed34a5d925c740c03f7aa2adaec46c0e82b335",
+    "T01|gemini-3.8-flash|none|r0": "485a2b4b7f119dbc6fd76792377d227e2879e8e038af02f17052898fde1dd531",
+    "N02|gemini-3.8-flash|none|r0": "97e6146ef80a25900ef2f2a5ffa35a675ec4cd6ddd2e417a946deaa20019eb8b",
+    "P01|gpt-oss-120b|none|r0": "8b293609b5414a88ccacd5f4f3b9272eaff343249eb2e541bf92af43fc7412dd",
+    "T02|gemini-3.8-flash|none|r0": "30350810ac44e1c7872d2d45f6159b39b26089dbfbe141daaefdf974cb9eecc3",
+    "P02|gemini-3.8-flash|none|r0": "34c4f25ea0b40a2ce0e7f2dc5f6a72cac988cf9d927ef73b4b741c5abb4b803f",
+    "P01|gemini-3.8-flash|none|r0": "d4634e2b718f2641aa341a122fc85ed42dc4c172dcd818ba2fd280bee5ac7005",
+    "T04|gemini-3.8-flash|none|r0": "1d4d953a231bc11679a071b6dc07895579d1a3dbe51a748c046d1a06a33b5ca9",
+    "N03|gpt-oss-120b|none|r0": "6ebc5b85cbf85fc0f7d080e7eddf8861c77c84c4fff571f607108b0181acce74",
+    "P03|gpt-oss-120b|none|r0": "96e016039ea38ad37dbd6f384e59fc288bd2d0edf39275a0349cff7cfeb1846c",
+    "T03|gemini-3.8-flash|none|r0": "8a377eb0dbf73f0569f6ca88d7c7a86eb36242fd3909eaf12a16d5746de17b73",
+    "N03|gemini-3.8-flash|none|r0": "3892078038eff608fe74e9d632e780c2df643e3ca3c6150f1786c160e9e20d34",
+    "T02|gpt-oss-120b|none|r0": "a3ad67f9a6aeb0f9d2ea7df572da2da938f2a2c5ffa4b52ad8f0008100849d61",
+    "T04|gpt-oss-120b|none|r0": "ea7fa99aaa0cae12cf358af83876b51cdf7b64e7a76df68c5ae29152281d21da"
+  },
+  "sample_key_sha256": "83384f9dbb167e6c14065200fabd415958022a5e0e9b085a3472eea6d2439ba0"
+}

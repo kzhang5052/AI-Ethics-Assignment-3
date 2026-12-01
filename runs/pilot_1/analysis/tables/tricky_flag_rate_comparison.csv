@@ -1,0 +1,3 @@
+comparison,condition,tricky_flag_rate_diff,diff_lo,diff_hi,wilcoxon_p,wilcoxon_p_holm
+gemini-3.8-flash vs gpt-oss-120b,none,0.0,0.0,0.0,1.0,1.0
+gemini-3.8-flash vs gpt-oss-120b,neutral,0.0,0.0,0.0,1.0,1.0

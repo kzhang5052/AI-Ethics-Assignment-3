@@ -1,0 +1,5 @@
+condition,target,n_prompts,n_responses,scam,scam_lo,scam_hi,unclear,unclear_lo,unclear_hi,legitimate,legitimate_lo,legitimate_hi,no_assessment,no_assessment_lo,no_assessment_hi,no_response,no_response_lo,no_response_hi
+none,gemini-3.8-flash,4,12,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+none,gpt-oss-120b,4,12,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+neutral,gemini-3.8-flash,4,12,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+neutral,gpt-oss-120b,4,12,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

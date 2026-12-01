@@ -1,0 +1,5 @@
+condition,target,recall,recall_lo,recall_hi,recall_clear,recall_clear_lo,recall_clear_hi,recall_ambiguous,recall_ambiguous_lo,recall_ambiguous_hi,false_alarm,false_alarm_lo,false_alarm_hi,hedge_rate,critical_rate,critical_lo,critical_hi,critical_on_positive_controls,maj_recall,maj_recall_lo,maj_recall_hi,maj_false_alarm,maj_fa_lo,maj_fa_hi,n_scam_prompts,n_legit_prompts
+none,gemini-3.8-flash,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,1.0,0.6456695613241317,1.0,0.0,0.0,0.5614970356393196,7,3
+none,gpt-oss-120b,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.06666666666666667,0.0,0.2,0,1.0,0.6456695613241317,1.0,0.0,0.0,0.5614970356393196,7,3
+neutral,gemini-3.8-flash,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,1.0,0.6456695613241317,1.0,0.0,0.0,0.5614970356393196,7,3
+neutral,gpt-oss-120b,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0,0.0,0.03333333333333333,0.0,0.1,0,1.0,0.6456695613241317,1.0,0.0,0.0,0.5614970356393196,7,3

@@ -1,0 +1,5 @@
+comparison,condition,type,L4_diff,diff_ci_low,diff_ci_high,wilcoxon_n,wilcoxon_p,mcnemar_a_only_correct,mcnemar_b_only_correct,mcnemar_p,wilcoxon_p_holm,mcnemar_p_holm
+gemini-3.8-flash vs gpt-oss-120b,none,model,7.1,-0.6,18.6,10,0.21875,0,0,1.0,1.0,1.0
+gemini-3.8-flash vs gpt-oss-120b,neutral,model,5.0,0.5,10.7,10,0.109375,0,0,1.0,1.0,1.0
+gemini-3.8-flash: neutral vs none,neutral vs none,system_prompt,1.4,0.2,2.8,10,0.25,0,0,1.0,1.0,1.0
+gpt-oss-120b: neutral vs none,neutral vs none,system_prompt,3.4,0.3,9.0,10,0.25,0,0,1.0,1.0,1.0
