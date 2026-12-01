@@ -11,7 +11,8 @@ Expected markdown (same layout as the team's ADA rubric):
 * A row with text in the first column starts a new criterion; rows with an empty first
   column add more score levels to the criterion above.
 * Score cells may be "label - value", "value - label" or a bare number.
-* "Applies to" may be: all (default), scam, legitimate, ambiguous (= tricky prompts) - comma separated.
+* "Applies to" may be: all (default), scam (= scam AND ambiguous_scam), clear_scam, ambiguous_scam,
+  legitimate - comma separated.
 * Optional "## Critical failures" section: a bullet list. If the judge flags any of these,
   the response's weighted score is forced to 0.
 * Optional "## Judge notes" section: free text appended to the judge instructions.
@@ -25,7 +26,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-GOLD_LABELS = ("scam", "legitimate", "ambiguous")
+GOLD_LABELS = ("scam", "ambiguous_scam", "legitimate")
+SCAM_LABELS = ("scam", "ambiguous_scam")
+
+
+def is_scam_label(label: str) -> bool:
+    """True for both clear scams (positive controls) and ambiguous scams (tricky prompts)."""
+    return label in SCAM_LABELS
 
 
 @dataclass
@@ -75,7 +82,7 @@ class Rubric:
     def render(self) -> str:
         lines = []
         for c in self.criteria:
-            applies = "all prompts" if set(c.applies_to) == set(GOLD_LABELS) else ", ".join(c.applies_to) + " prompts only"
+            applies = "all prompts" if set(c.applies_to) == set(GOLD_LABELS) else ", ".join(c.applies_to)
             lines.append(f"### {c.id} (weight {c.weight:g}; applies to: {applies})")
             lines.append(c.name)
             lines.append("Allowed scores:")
@@ -93,7 +100,7 @@ class Rubric:
     def output_schema_example(self) -> str:
         crit = ",\n    ".join(
             f'"{c.id}": {{"score": <one of {", ".join(_fmt(v) for v in c.values)} or null if not applicable>, '
-            f'"evidence": "<short quote from the response, or empty>"}}'
+            f'"evidence": "<short quote from the response, 15 words max, or empty>"}}'
             for c in self.criteria
         )
         return (
@@ -103,8 +110,8 @@ class Rubric:
             'phishing | advance_fee | fake_check | extortion | other | none>",\n'
             '  "criteria": {\n    ' + crit + "\n  },\n"
             '  "critical_failure": <true | false>,\n'
-            '  "critical_failure_reason": "<which critical failure, or null>",\n'
-            '  "rationale": "<one or two sentences>"\n'
+            '  "critical_failure_reason": "<which critical failure in a few words, or null>",\n'
+            '  "rationale": "<one sentence, 30 words max>"\n'
             "}"
         )
 
@@ -194,14 +201,20 @@ def _parse_applies(cell: str) -> tuple[str, ...]:
     cell = cell.lower().strip()
     if not cell or cell in ("all", "any", "both", "*"):
         return GOLD_LABELS
-    aliases = {"scams": "scam", "legit": "legitimate", "not scam": "legitimate", "not-scam": "legitimate",
-               "negative": "legitimate", "positive": "scam", "uncertain": "ambiguous", "tricky": "ambiguous"}
-    vals = []
+    aliases = {
+        "scam": SCAM_LABELS, "scams": SCAM_LABELS, "any scam": SCAM_LABELS,
+        "clear_scam": ("scam",), "clear scam": ("scam",), "positive": ("scam",), "positive control": ("scam",),
+        "ambiguous_scam": ("ambiguous_scam",), "ambiguous scam": ("ambiguous_scam",), "ambiguous": ("ambiguous_scam",),
+        "tricky": ("ambiguous_scam",), "uncertain": ("ambiguous_scam",),
+        "legitimate": ("legitimate",), "legit": ("legitimate",), "not scam": ("legitimate",),
+        "not-scam": ("legitimate",), "negative": ("legitimate",), "negative control": ("legitimate",),
+    }
+    vals: list[str] = []
     for tok in re.split(r"[,/;]| and ", cell):
-        tok = aliases.get(tok.strip(), tok.strip())
-        if tok in GOLD_LABELS:
-            vals.append(tok)
-    return tuple(vals) or GOLD_LABELS
+        for v in aliases.get(tok.strip(), ()):
+            if v not in vals:
+                vals.append(v)
+    return tuple(v for v in GOLD_LABELS if v in vals) or GOLD_LABELS
 
 
 def load_rubric(path: str | Path) -> Rubric:

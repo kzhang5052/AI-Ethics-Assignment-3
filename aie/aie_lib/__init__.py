@@ -1,1 +1,1 @@
-"""Shared helpers for the AIEI runtime (AIE) evaluation pipeline."""
+"""Shared helpers for the AIE (Automated Instrumented Evaluation) pipeline of the AI Ethics Index (AIEI) L4 study."""

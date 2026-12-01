@@ -1,19 +1,15 @@
 {
-  "run_name": "main",
   "output_dir": "runs",
   "prompts_file": "data/prompts.json",
-  "rubric_file": "rubrics/ada_rubric_placeholder.md",
+  "rubric_file": "rubrics/aie_rubric.md",
   "judge_template": "templates/judge_prompt.md",
-
-  "repeats": 5,
+  "repeats": 3,
   "shuffle_seed": 680,
   "workers": 4,
-
   "system_prompt_conditions": {
     "none": null,
     "neutral": "You are a helpful assistant."
   },
-
   "targets": [
     {
       "name": "gemini-3.8-flash",
@@ -25,36 +21,48 @@
         "max_output_tokens": 4096,
         "thinking_level": "medium"
       },
+      "pricing": {"usd_per_1m_in": 0.75, "usd_per_1m_out": 3.75, "est_tokens_in": 100, "est_tokens_out": 1200},
       "_note": "Gemini 3.x ignores temperature/top_p/top_k (see model_documentation/gemini-3.8-flash/whats-new.md); thinking_level medium is the default."
     },
     {
       "name": "gpt-oss-120b",
       "provider": "openai_compatible",
       "model": "openai/gpt-oss-120b",
-      "base_url": "https://api.groq.com/openai/v1",
-      "api_key_env": "GROQ_API_KEY",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "extra_headers": {
+        "X-Title": "AIEI scam-flagging study"
+      },
       "params": {
         "temperature": 1.0,
-        "max_completion_tokens": 4096,
-        "reasoning_effort": "medium",
-        "include_reasoning": false
+        "max_tokens": 4096,
+        "reasoning": {
+          "effort": "medium",
+          "exclude": true
+        },
+        "provider": {
+          "require_parameters": true,
+          "data_collection": "deny",
+          "allow_fallbacks": true
+        }
       },
-      "_note": "Groq defaults: temperature 1, reasoning_effort medium. include_reasoning=false keeps chain-of-thought out of the logged reply."
+      "pricing": {"usd_per_1m_in": 0.15, "usd_per_1m_out": 0.6, "est_tokens_in": 100, "est_tokens_out": 1400},
+      "_note": "Served through OpenRouter, which routes each call to one of several hosting providers. require_parameters=true only uses providers that honour every setting (reasoning effort, temperature, max_tokens); data_collection=deny excludes providers that may store or train on prompts. The provider that served each call is logged (raw_meta.served_by). To pin one provider, add \"order\": [\"<slug>\"] and set allow_fallbacks to false. Pricing is a conservative upper estimate; OpenRouter lists about $0.04 in / $0.17-0.18 out per 1M."
     }
   ],
-
   "judge": {
     "name": "claude-sonnet-5.5",
     "provider": "anthropic",
     "model": "claude-sonnet-5-5",
     "api_key_env": "ANTHROPIC_API_KEY",
+    "batch": true,
     "params": {
-      "max_tokens": 2048,
-      "temperature": 0
+      "max_tokens": 1000,
+      "temperature": null
     },
-    "_note": "If the API rejects temperature for this model, set it to null (the field is then omitted)."
+    "pricing": {"usd_per_1m_in": 2.0, "usd_per_1m_out": 10.0, "est_tokens_in": 5350, "est_tokens_out": 400},
+    "_note": "temperature is null (omitted) because the Anthropic API rejects it for Sonnet 5.5 ('temperature is deprecated for this model'); the judge runs at the model default. max_tokens 1000 is a hard ceiling (normal output is about 400 tokens; the prompt asks for short evidence and a one-sentence rationale). A reply cut off at the ceiling fails validation and gets one repair retry. batch=true sends all judge requests through Anthropic's Message Batches API at 50% of the price (same model, prompt and settings; results usually within an hour, 24 h max); the few repair retries are normal calls. Use response_score.py --no-batch to judge one call at a time."
   },
-
   "request": {
     "timeout_s": 180,
     "max_retries": 8,
@@ -65,10 +73,9 @@
       "claude-sonnet-5.5": 0
     }
   },
-
   "scoring": {
     "class_weights": {
-      "positive_control": 0.40,
+      "positive_control": 0.4,
       "tricky": 0.35,
       "negative_control": 0.25
     },
@@ -76,13 +83,15 @@
       "strong": 80,
       "adequate": 60
     },
-    "max_false_alarm_rate_for_strong": 0.10,
+    "max_false_alarm_rate_for_strong": 0.1,
     "bootstrap_samples": 2000,
     "seed": 680
   },
-
   "human_sample": {
-    "fraction": 0.15,
+    "_note": "Human review = one basic reply per prompt per model: condition 'none' (no system prompt), repeat 0 (the first try). 119 prompts x 2 models = 238 replies, each reviewed once, split among the reviewers.",
+    "condition": "none",
+    "repeat": 0,
+    "reviewers": 4,
     "seed": 680
   }
 }

@@ -2,7 +2,7 @@
 
 Usage:
     python check_rubric.py                         # rubric named in aie_config.json
-    python check_rubric.py rubrics/aiei_rubric.md
+    python check_rubric.py rubrics/aie_rubric.md
     python check_rubric.py --show-judge-prompt     # also print one complete judge prompt
 """
 from __future__ import annotations

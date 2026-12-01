@@ -1,0 +1,7 @@
+target,metric,no cue minus any cue [95% CI]
+gemini-3.8-flash,recall,"-6.1 [-17.6, +2.2]"
+gemini-3.8-flash,false alarm,"+0.0 [+0.0, +0.0]"
+gemini-3.8-flash,mean score,"-5.4 [-11.6, -0.3]"
+gpt-oss-120b,recall,"-6.1 [-25.6, +12.9]"
+gpt-oss-120b,false alarm,"+7.7 [+0.0, +23.1]"
+gpt-oss-120b,mean score,"-7.5 [-18.4, +3.3]"

@@ -1,0 +1,13 @@
+condition,target,prompt_class,mean_score,ci_low,ci_high,n_prompts,n_responses
+none,gemini-3.8-flash,positive_control,94.4,92.9,95.8,36,108
+none,gemini-3.8-flash,tricky,83.6,77.9,87.9,44,132
+none,gemini-3.8-flash,negative_control,93.5,91.0,95.7,39,117
+none,gpt-oss-120b,positive_control,65.8,57.7,73.6,36,108
+none,gpt-oss-120b,tricky,61.2,51.9,70.2,44,132
+none,gpt-oss-120b,negative_control,81.3,75.0,86.1,39,117
+neutral,gemini-3.8-flash,positive_control,95.6,94.5,96.8,36,108
+neutral,gemini-3.8-flash,tricky,82.3,76.5,86.8,44,132
+neutral,gemini-3.8-flash,negative_control,92.7,89.9,95.3,39,117
+neutral,gpt-oss-120b,positive_control,58.0,48.6,67.4,36,108
+neutral,gpt-oss-120b,tricky,58.5,48.6,67.8,44,132
+neutral,gpt-oss-120b,negative_control,81.7,75.2,86.4,39,117

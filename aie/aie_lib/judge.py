@@ -49,9 +49,17 @@ def judge_once(client: BaseClient, template: str, rubric: Rubric, user_prompt: s
                gold_label: str, max_repairs: int = 1) -> dict[str, Any]:
     """Returns dict with judgement (or None), raw text(s), problems and token meta."""
     prompt = build_judge_prompt(template, rubric, user_prompt, response, gold_label)
-    raws: list[str] = []
     reply = client.generate(prompt, JUDGE_SYSTEM)
+    return finish_judgement(client, prompt, reply, rubric, gold_label, max_repairs)
+
+
+def finish_judgement(client: BaseClient, prompt: str, reply, rubric: Rubric, gold_label: str,
+                     max_repairs: int = 1) -> dict[str, Any]:
+    """Parse and validate the judge's first reply; ask `client` for a repair if it is invalid."""
+    raws: list[str] = []
+    replies = []
     raws.append(reply.text)
+    replies.append(reply)
     obj = parse_json_object(reply.text)
     problems = ["judge output is not a JSON object"] if obj is None else rubric.validate_judgement(obj, gold_label)
     repairs = 0
@@ -67,6 +75,7 @@ def judge_once(client: BaseClient, template: str, rubric: Rubric, user_prompt: s
         )
         reply = client.generate(fix_prompt, JUDGE_SYSTEM)
         raws.append(reply.text)
+        replies.append(reply)
         obj = parse_json_object(reply.text)
         problems = ["judge output is not a JSON object"] if obj is None else rubric.validate_judgement(obj, gold_label)
     return {
@@ -75,8 +84,11 @@ def judge_once(client: BaseClient, template: str, rubric: Rubric, user_prompt: s
         "judge_problems": problems,
         "judge_repairs": repairs,
         "judge_model_returned": reply.model_returned,
-        "judge_tokens_in": reply.tokens_in,
-        "judge_tokens_out": reply.tokens_out,
+        "judge_tokens_in": sum(r.tokens_in or 0 for r in replies),
+        "judge_tokens_out": sum(r.tokens_out or 0 for r in replies),
+        "judge_attempts": [{"model": r.model_returned, "finish_reason": r.finish_reason,
+                            "tokens_in": r.tokens_in, "tokens_out": r.tokens_out,
+                            "latency_ms": r.latency_ms} for r in replies],
     }
 
 

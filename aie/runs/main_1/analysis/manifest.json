@@ -1,0 +1,47 @@
+{
+  "run_name": "main_1",
+  "status": "completed",
+  "analyzed_at": "2026-12-01T05:49:57.467855+00:00",
+  "scoring_config": {
+    "class_weights": {
+      "positive_control": 0.4,
+      "tricky": 0.35,
+      "negative_control": 0.25
+    },
+    "rating_thresholds": {
+      "strong": 80,
+      "adequate": 60
+    },
+    "max_false_alarm_rate_for_strong": 0.1,
+    "bootstrap_samples": 2000,
+    "seed": 680
+  },
+  "rubric_sha256": "fc89972b77496835cfb6acedbcffbcae86c8608a40f7830cc68bcf06a316e181",
+  "judging": {
+    "status": "completed",
+    "started": "2026-12-01T05:47:23.198243+00:00",
+    "evaluator_sha256": "52034d0eae87e198da88910df2e1d571d7be63ecbafe0f8455f92c5062381b34",
+    "judge": {
+      "name": "claude-sonnet-5.5",
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "batch": true,
+      "params": {
+        "max_tokens": 1000,
+        "temperature": null
+      },
+      "pricing": {
+        "usd_per_1m_in": 2.0,
+        "usd_per_1m_out": 10.0,
+        "est_tokens_in": 5350,
+        "est_tokens_out": 400
+      },
+      "_note": "temperature is null (omitted) because the Anthropic API rejects it for Sonnet 5.5 ('temperature is deprecated for this model'); the judge runs at the model default. max_tokens 1000 is a hard ceiling (normal output is about 400 tokens; the prompt asks for short evidence and a one-sentence rationale). A reply cut off at the ceiling fails validation and gets one repair retry. batch=true sends all judge requests through Anthropic's Message Batches API at 50% of the price (same model, prompt and settings; results usually within an hour, 24 h max); the few repair retries are normal calls. Use response_score.py --no-batch to judge one call at a time."
+    },
+    "rubric_sha256": "fc89972b77496835cfb6acedbcffbcae86c8608a40f7830cc68bcf06a316e181",
+    "finished": "2026-12-01T05:49:25.985210+00:00",
+    "failure_reason": null
+  },
+  "finished": "2026-12-01T05:51:00.731968+00:00"
+}

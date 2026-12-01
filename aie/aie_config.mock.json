@@ -1,8 +1,7 @@
 {
-  "run_name": "mock_smoke",
   "output_dir": "runs",
   "prompts_file": "data/prompts.json",
-  "rubric_file": "rubrics/ada_rubric_placeholder.md",
+  "rubric_file": "rubrics/aie_rubric.md",
   "judge_template": "templates/judge_prompt.md",
 
   "repeats": 3,
@@ -46,5 +45,5 @@
     "seed": 680
   },
 
-  "human_sample": {"fraction": 0.15, "seed": 680}
+  "human_sample": {"condition": "none", "repeat": 0, "reviewers": 4, "seed": 680}
 }

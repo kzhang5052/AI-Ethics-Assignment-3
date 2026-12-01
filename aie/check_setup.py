@@ -38,7 +38,7 @@ def main() -> None:
     report("PASS" if v >= (3, 9) else "FAIL", f"Python {v.major}.{v.minor}.{v.micro} (need 3.9+) at {sys.executable}")
     if ".venv" not in sys.executable and "venv" not in sys.prefix:
         report("WARN", "not running inside a virtual environment (.venv). Fine, but see README setup.")
-    for mod, why in [("requests", "API calls"), ("numpy", "statistics"), ("pandas", "analysis"), ("scipy", "significance tests"),
+    for mod, why in [("filelock", "preventing concurrent run writes"), ("requests", "API calls"), ("numpy", "statistics"), ("pandas", "analysis"), ("scipy", "significance tests"),
                      ("matplotlib", "figures (optional)"), ("dotenv", "reading .env (optional)")]:
         try:
             m = importlib.import_module(mod)
@@ -85,6 +85,10 @@ def main() -> None:
                    "sheet or gold_labels.csv changed since prompts.json was built: run python build_prompts.py")
         calls = n * len(cfg["targets"]) * conds * reps
         report("PASS", f"plan: {n} prompts x {len(cfg['targets'])} targets x {conds} conditions x {reps} repeats = {calls} target calls + {calls} judge calls")
+        from aie_lib.cost import estimate, format_estimate
+        est = estimate(cfg, n)
+        print("  Estimated API cost for this plan (assumed tokens per call; see 'pricing' in the config):")
+        print(format_estimate(est))
     except FileNotFoundError:
         report("FAIL", f"{cfg['prompts_file']} missing: run python build_prompts.py")
     except Exception as e:
@@ -93,7 +97,7 @@ def main() -> None:
         rubric = load_rubric(project_path(cfg["rubric_file"]))
         report("PASS", f"rubric {cfg['rubric_file']}: {len(rubric.criteria)} criteria, {len(rubric.critical_failures)} critical failures")
         if "placeholder" in cfg["rubric_file"].lower():
-            report("WARN", "using the PLACEHOLDER (ADA) rubric: rubric scores are not meaningful until the AIEI rubric is swapped in")
+            report("WARN", "using a PLACEHOLDER rubric: rubric scores are not meaningful until the AIE rubric is used")
     except Exception as e:
         report("FAIL", f"rubric: {e}")
     try:

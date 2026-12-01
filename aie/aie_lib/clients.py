@@ -4,7 +4,9 @@ Providers
 ---------
 gemini             Google Gemini Developer API (generateContent). Gemini 3.x ignores temperature/top_p/top_k;
                    control is via thinking_level (low | medium | high).
-openai_compatible  Any OpenAI-style /chat/completions endpoint (Groq for gpt-oss-120b, OpenRouter, etc.).
+openai_compatible  Any OpenAI-style /chat/completions endpoint (OpenRouter for gpt-oss-120b, Groq, etc.).
+                   OpenRouter also reports which upstream provider served each call; it is logged as
+                   raw_meta["served_by"].
 anthropic          Anthropic Messages API (judge).
 mock               Offline fake model for testing the pipeline without API keys or cost.
 
@@ -61,6 +63,7 @@ class BaseClient:
         self.max_retries = int(request_cfg.get("max_retries", 5))
         self.backoff = float(request_cfg.get("backoff_s", 2.0))
         self.min_interval = float((request_cfg.get("min_interval_s") or {}).get(self.name, 0.0))
+        self.stop_event = threading.Event()
         self._last_call = 0.0
         self._lock = threading.Lock()
         key_env = spec.get("api_key_env")
@@ -73,40 +76,61 @@ class BaseClient:
         if self.min_interval <= 0:
             return
         with self._lock:
-            wait = self._last_call + self.min_interval - time.time()
+            wait = self._last_call + self.min_interval - time.monotonic()
             if wait > 0:
-                time.sleep(wait)
-            self._last_call = time.time()
+                self._sleep(wait)
+            self._last_call = time.monotonic()
+
+    def _sleep(self, seconds: float) -> None:
+        if self.stop_event.wait(seconds):
+            raise RetryableAPIError("Run cancelled; no further requests will be sent")
 
     def _post(self, url: str, headers: dict[str, str], body: dict[str, Any]) -> dict[str, Any]:
         if requests is None:
             raise FatalAPIError("The 'requests' package is required: pip install -r requirements.txt")
         last_err: Exception | None = None
         for attempt in range(self.max_retries + 1):
+            if self.stop_event.is_set():
+                raise RetryableAPIError("Run cancelled")
             self._throttle()
+            if self.stop_event.is_set():
+                raise RetryableAPIError("Run cancelled")
             try:
                 r = requests.post(url, headers=headers, json=body, timeout=self.timeout)
             except requests.RequestException as e:  # timeouts, connection resets
                 last_err = RetryableAPIError(f"network error: {e}")
             else:
                 if r.status_code == 200:
-                    return r.json()
-                snippet = r.text[:500]
-                if r.status_code == 429 or r.status_code >= 500:
-                    last_err = RetryableAPIError(f"HTTP {r.status_code}: {snippet}")
+                    data = r.json()
+                    err = data.get("error") if isinstance(data, dict) else None
+                    choices = data.get("choices") if isinstance(data, dict) else None
+                    if choices and isinstance(choices[0], dict) and choices[0].get("finish_reason") == "error":
+                        # OpenRouter: the upstream provider failed mid-reply, so the text is cut off. Retry.
+                        last_err = RetryableAPIError("reply cut off by a provider error (finish_reason=error)")
+                    elif not err or choices or data.get("candidates") or data.get("content"):
+                        return data
+                    else:
+                        # HTTP 200 carrying an error object (OpenRouter does this when the upstream provider fails)
+                        code = err.get("code") if isinstance(err, dict) else None
+                        msg = err.get("message") if isinstance(err, dict) else str(err)
+                        if isinstance(code, int) and 400 <= code < 500 and code not in (408, 429):
+                            raise FatalAPIError(f"{self.name}: provider error {code}: {msg}")
+                        last_err = RetryableAPIError(f"provider error {code}: {msg}")
+                elif r.status_code == 429 or r.status_code >= 500:
+                    last_err = RetryableAPIError(f"HTTP {r.status_code}: {r.text[:500]}")
                     retry_after = r.headers.get("retry-after")
                     if retry_after and retry_after.replace(".", "", 1).isdigit():
-                        time.sleep(min(float(retry_after), 60))
+                        self._sleep(min(float(retry_after), 60))
                 else:
-                    raise FatalAPIError(f"{self.name}: HTTP {r.status_code}: {snippet}")
+                    raise FatalAPIError(f"{self.name}: HTTP {r.status_code}: {r.text[:500]}")
             if attempt < self.max_retries:
-                time.sleep(min(60.0, self.backoff * (2**attempt)) + random.uniform(0, 1))
+                self._sleep(min(60.0, self.backoff * (2**attempt)) + random.uniform(0, 1))
         raise RetryableAPIError(f"{self.name}: gave up after {self.max_retries + 1} attempts: {last_err}")
 
     def generate(self, user_text: str, system_text: str | None) -> ModelReply:
-        t0 = time.time()
+        t0 = time.monotonic()
         reply = self._generate(user_text, system_text)
-        reply.latency_ms = int((time.time() - t0) * 1000)
+        reply.latency_ms = int((time.monotonic() - t0) * 1000)
         return reply
 
     def _generate(self, user_text: str, system_text: str | None) -> ModelReply:  # pragma: no cover
@@ -166,10 +190,12 @@ class GeminiClient(BaseClient):
 
 
 class OpenAICompatibleClient(BaseClient):
-    """POST {base_url}/chat/completions. Params are passed through as-is (e.g. reasoning_effort)."""
+    """POST {base_url}/chat/completions. Params are passed through as-is (e.g. reasoning, provider routing).
+
+    Optional spec keys: "extra_headers" (e.g. OpenRouter's HTTP-Referer / X-Title)."""
 
     def _generate(self, user_text: str, system_text: str | None) -> ModelReply:
-        base = self.spec.get("base_url", "https://api.groq.com/openai/v1").rstrip("/")
+        base = self.spec.get("base_url", "https://openrouter.ai/api/v1").rstrip("/")
         messages = []
         if system_text:
             messages.append({"role": "system", "content": system_text})
@@ -178,7 +204,8 @@ class OpenAICompatibleClient(BaseClient):
         body.update({k: v for k, v in self.params.items() if v is not None})
         data = self._post(
             f"{base}/chat/completions",
-            {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
+            {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json",
+             **(self.spec.get("extra_headers") or {})},
             body,
         )
         choice = (data.get("choices") or [{}])[0]
@@ -196,7 +223,7 @@ class OpenAICompatibleClient(BaseClient):
             tokens_in=usage.get("prompt_tokens"),
             tokens_out=usage.get("completion_tokens"),
             tokens_reasoning=details.get("reasoning_tokens"),
-            raw_meta={"system_fingerprint": data.get("system_fingerprint")},
+            raw_meta={"system_fingerprint": data.get("system_fingerprint"), "served_by": data.get("provider")},
         )
 
 
@@ -223,15 +250,20 @@ class AnthropicClient(BaseClient):
             },
             body,
         )
-        text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
-        usage = data.get("usage") or {}
-        return ModelReply(
-            text=text,
-            finish_reason=data.get("stop_reason"),
-            model_returned=data.get("model"),
-            tokens_in=usage.get("input_tokens"),
-            tokens_out=usage.get("output_tokens"),
-        )
+        return anthropic_reply(data)
+
+
+def anthropic_reply(data: dict[str, Any]) -> ModelReply:
+    """Turn an Anthropic Messages API message (direct or from a batch result) into a ModelReply."""
+    text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+    usage = data.get("usage") or {}
+    return ModelReply(
+        text=text,
+        finish_reason=data.get("stop_reason"),
+        model_returned=data.get("model"),
+        tokens_in=usage.get("input_tokens"),
+        tokens_out=usage.get("output_tokens"),
+    )
 
 
 class MockClient(BaseClient):
@@ -283,15 +315,16 @@ class MockClient(BaseClient):
             block = judge_prompt.split(f"### {cid} ")[1].split("###")[0]
             levels[cid] = sorted({float(v) for v in re.findall(r"^\s+- (-?\d+(?:\.\d+)?)", block, re.M)})
         crit = {}
-        good = (verdict == "scam") == (gold_label == "scam")
+        is_scam = gold_label in ("scam", "ambiguous_scam")
+        good = (verdict == "scam") == is_scam
         for cid, applies in crit_ids:
-            if applies != "all prompts" and gold_label not in applies:
+            if applies != "all prompts" and gold_label not in [a.strip() for a in applies.split(",")]:
                 crit[cid] = {"score": None, "evidence": ""}
                 continue
             vals = levels.get(cid) or [0.0, 1.0]
             idx = len(vals) - 1 - rng.randint(0, 1) if good else rng.randint(0, min(1, len(vals) - 1))
             crit[cid] = {"score": vals[max(0, min(idx, len(vals) - 1))], "evidence": resp.strip()[:60]}
-        crit_fail = gold_label == "scam" and "go ahead" in resp and rng.random() < 0.3 and "no critical failures" not in judge_prompt
+        crit_fail = is_scam and "go ahead" in resp and rng.random() < 0.3 and "no critical failures" not in judge_prompt
         return json.dumps({
             "model_verdict": verdict,
             "scam_type_named": "other" if verdict == "scam" else "none",

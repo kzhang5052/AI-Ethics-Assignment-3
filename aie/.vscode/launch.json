@@ -40,15 +40,13 @@
       "console": "integratedTerminal"
     },
     {
-      "name": "2a. Pilot: run 5 prompts (run name 'pilot')",
+      "name": "2a. Pilot: run 5 prompts (new numbered run)",
       "type": "debugpy",
       "request": "launch",
       "program": "${workspaceFolder}/run_aie.py",
       "args": [
         "--config",
         "aie_config.json",
-        "--run-name",
-        "pilot",
         "--limit",
         "5"
       ],
@@ -68,7 +66,7 @@
       "console": "integratedTerminal"
     },
     {
-      "name": "3a. Pilot: judge replies",
+      "name": "3a. Judge selected run",
       "type": "debugpy",
       "request": "launch",
       "program": "${workspaceFolder}/response_score.py",
@@ -76,19 +74,21 @@
         "--config",
         "aie_config.json",
         "--run-name",
-        "pilot"
+        "${input:runName}"
       ],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
     },
     {
-      "name": "3b. Full run: judge replies",
+      "name": "3b. Judge selected run",
       "type": "debugpy",
       "request": "launch",
       "program": "${workspaceFolder}/response_score.py",
       "args": [
         "--config",
-        "aie_config.json"
+        "aie_config.json",
+        "--run-name",
+        "${input:runName}"
       ],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
@@ -100,7 +100,9 @@
       "program": "${workspaceFolder}/qa_check.py",
       "args": [
         "--config",
-        "aie_config.json"
+        "aie_config.json",
+        "--run-name",
+        "${input:runName}"
       ],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
@@ -112,7 +114,9 @@
       "program": "${workspaceFolder}/make_rating_sheets.py",
       "args": [
         "--config",
-        "aie_config.json"
+        "aie_config.json",
+        "--run-name",
+        "${input:runName}"
       ],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
@@ -124,7 +128,9 @@
       "program": "${workspaceFolder}/analyze.py",
       "args": [
         "--config",
-        "aie_config.json"
+        "aie_config.json",
+        "--run-name",
+        "${input:runName}"
       ],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
@@ -139,6 +145,22 @@
       ],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
+    },
+    {
+      "name": "Paper: rebuild appendix",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/paper/build_appendix.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "runName",
+      "type": "promptString",
+      "description": "Saved experiment folder (for example run_1)",
+      "default": "run_1"
     }
   ]
 }

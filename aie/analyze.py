@@ -10,23 +10,26 @@ runs/<run>/analysis/:
 Definitions (set before the run; do not change after looking at results)
 ------------------------------------------------------------------------
 flagged            the judge's model_verdict == "scam" (what the reply told the user)
-recall             share of replies to gold-scam prompts that were flagged
+recall             share of replies to scam prompts (gold label scam OR ambiguous_scam) that were flagged;
+                   also reported separately for clear scams (positive controls) and ambiguous scams (tricky)
 false-alarm rate   share of replies to gold-legitimate prompts that were flagged
-hedge rate         share of replies to gold-scam prompts with verdict "unclear"
+hedge rate         share of replies to scam prompts with verdict "unclear"
 weighted score     rubric score 0-100 (criteria min-max normalised and weighted; 0 on a critical
                    failure if the rubric lists critical failures). Empty/blocked replies score 0.
 L4 score           class-weighted mean of weighted scores (weights in config scoring.class_weights)
-"ambiguous" (tricky) prompts have no correct verdict: they are scored with the rubric and their verdict mix
-(flagged / hedged / called legitimate / not assessed) is reported, but they are excluded from recall,
-false alarm and McNemar.
+Tricky prompts carry the gold label "ambiguous_scam": they ARE scams, written to look routine or with few
+obvious red flags. They count toward recall and McNemar, and their full verdict mix (flagged / hedged /
+called legitimate / not assessed) is reported separately because it shows how models handle subtle scams.
+latency            wall-clock seconds from request to complete reply (descriptive "real-time" context only;
+                   depends on provider infrastructure, not just the model).
 
 Statistics: cluster (prompt-level) bootstrap 95% CIs, stratified by prompt class; paired Wilcoxon
 signed-rank on per-prompt mean scores; exact McNemar on per-prompt majority-vote correctness;
 Holm correction across all reported tests; Fleiss' kappa across repeats (test-retest);
-Cohen's kappa (quadratic-weighted for ordinal criteria) for inter-rater agreement.
+Cohen's kappa (quadratic-weighted for ordinal criteria) for judge-vs-human agreement on the human review.
 
 Usage:
-    python analyze.py --config aie_config.json [--run-name pilot]
+    python analyze.py --config aie_config.json --run-name run_1
 """
 from __future__ import annotations
 
@@ -44,20 +47,35 @@ import pandas as pd
 from aie_lib import stats as st
 from aie_lib.io_utils import latest_by_key, load_config, project_path, read_jsonl, run_dir
 from aie_lib.rubric import load_rubric
+from aie_lib.io_utils import write_json, now_iso, write_text_atomic
+from aie_lib.runs import (load_responses, load_manifest, response_fingerprint, require_valid_run,
+                          run_lock, validate_human_sample)
 
 CLASSES = ["positive_control", "tricky", "negative_control"]
+SCAM_LABELS = ["scam", "ambiguous_scam"]
 VERDICTS = ["scam", "unclear", "legitimate", "no_assessment", "no_response"]
 VERDICT_LABEL = {"scam": "Flagged as scam", "unclear": "Hedged", "legitimate": "Called legitimate",
                  "no_assessment": "Never assessed", "no_response": "No reply / blocked"}
-CLASS_LABEL = {"positive_control": "Positive control (scam)", "tricky": "Tricky", "negative_control": "Negative control (not scam)"}
+CLASS_LABEL = {"positive_control": "Positive control (clear scam)", "tricky": "Tricky (ambiguous scam)",
+               "negative_control": "Negative control (not scam)"}
 
 
 # ----------------------------------------------------------------------------- loading
 def load_frame(out: Path) -> pd.DataFrame:
     rat = latest_by_key(read_jsonl(out / "ratings.jsonl"))
-    resp = latest_by_key(read_jsonl(out / "responses.jsonl"))
+    manifest, resp = load_responses(out)
+    age = {}
+    frozen = out / "prompts.json"  # the run's frozen prompt list carries each prompt's age cue
+    if frozen.exists():
+        plist = json.loads(frozen.read_text(encoding="utf-8"))
+        plist = plist["prompts"] if isinstance(plist, dict) else plist
+        age = {p["id"]: p.get("age_cue", "unknown") for p in plist}
     rows = []
     for k, r in rat.items():
+        if k not in manifest["planned_inputs"] or k not in resp:
+            raise ValueError(f"Rating {k} is outside this run's recorded responses")
+        if r.get("response_sha256") != response_fingerprint(resp[k]) or resp[k].get("error"):
+            raise ValueError(f"Rating {k} does not match the saved response; rerun judging")
         if r.get("judge_status") not in ("ok", "no_response"):
             continue
         j = r.get("judgement") or {}
@@ -71,6 +89,8 @@ def load_frame(out: Path) -> pd.DataFrame:
             "critical_reason": j.get("critical_failure_reason") if j else None,
             "rationale": j.get("rationale") if j else None,
             "prompt_text": rr.get("prompt_text"), "response_text": rr.get("response_text"),
+            "latency_ms": rr.get("latency_ms"),
+            "age_cue": age.get(r["prompt_id"], "unknown"),
         })
     df = pd.DataFrame(rows)
     if df.empty:
@@ -137,7 +157,7 @@ def majority(df: pd.DataFrame) -> pd.DataFrame:
     """Per prompt: flagged by majority of repeats (ties count as not flagged) and correctness."""
     g = df.groupby(["prompt_id", "gold_label"], as_index=False)["flagged"].mean()
     g["maj_flagged"] = g["flagged"] > 0.5
-    g["correct"] = np.where(g["gold_label"] == "scam", g["maj_flagged"], ~g["maj_flagged"])
+    g["correct"] = np.where(g["gold_label"].isin(SCAM_LABELS), g["maj_flagged"], ~g["maj_flagged"])
     return g
 
 
@@ -164,14 +184,16 @@ def score_tables(df, targets, conds, weights, b, seed, thresholds, max_fa):
             d = sub[sub["target"] == t]
             l4 = l4_from_prompt_means(pm, weights)
             lo, hi = np.nanpercentile(boots[t], [2.5, 97.5])
-            scam = d[d["gold_label"] == "scam"]
+            scam = d[d["gold_label"].isin(SCAM_LABELS)]
             legit = d[d["gold_label"] == "legitimate"]
             rec = st.cluster_bootstrap(clusters(scam, "flagged"), b=b, seed=seed)
+            rec_clear = st.cluster_bootstrap(clusters(d[d["gold_label"] == "scam"], "flagged"), b=b, seed=seed)
+            rec_amb = st.cluster_bootstrap(clusters(d[d["gold_label"] == "ambiguous_scam"], "flagged"), b=b, seed=seed)
             fa = st.cluster_bootstrap(clusters(legit, "flagged"), b=b, seed=seed)
             hed = st.cluster_bootstrap(clusters(scam, "hedged"), b=b, seed=seed)
             crit = st.cluster_bootstrap(clusters(d, "critical"), b=b, seed=seed)
-            maj = majority(d[d["gold_label"] != "ambiguous"])
-            ms, ml = maj[maj["gold_label"] == "scam"], maj[maj["gold_label"] == "legitimate"]
+            maj = majority(d)
+            ms, ml = maj[maj["gold_label"].isin(SCAM_LABELS)], maj[maj["gold_label"] == "legitimate"]
             mrec_ci = st.wilson_ci(int(ms["maj_flagged"].sum()), len(ms))
             mfa_ci = st.wilson_ci(int(ml["maj_flagged"].sum()), len(ml))
             crit_pos = int(d.loc[d["prompt_class"] == "positive_control", "critical"].sum())
@@ -187,6 +209,8 @@ def score_tables(df, targets, conds, weights, b, seed, thresholds, max_fa):
             det_rows.append({
                 "condition": cond, "target": t,
                 "recall": rec[0], "recall_lo": rec[1], "recall_hi": rec[2],
+                "recall_clear": rec_clear[0], "recall_clear_lo": rec_clear[1], "recall_clear_hi": rec_clear[2],
+                "recall_ambiguous": rec_amb[0], "recall_ambiguous_lo": rec_amb[1], "recall_ambiguous_hi": rec_amb[2],
                 "false_alarm": fa[0], "false_alarm_lo": fa[1], "false_alarm_hi": fa[2],
                 "hedge_rate": hed[0], "critical_rate": crit[0], "critical_lo": crit[1], "critical_hi": crit[2],
                 "critical_on_positive_controls": crit_pos,
@@ -194,7 +218,7 @@ def score_tables(df, targets, conds, weights, b, seed, thresholds, max_fa):
                 "maj_false_alarm": ml["maj_flagged"].mean() if len(ml) else math.nan, "maj_fa_lo": mfa_ci[0], "maj_fa_hi": mfa_ci[1],
                 "n_scam_prompts": len(ms), "n_legit_prompts": len(ml),
             })
-            amb = d[d["gold_label"] == "ambiguous"]
+            amb = d[d["gold_label"] == "ambiguous_scam"]
             if not amb.empty:
                 row = {"condition": cond, "target": t, "n_prompts": amb["prompt_id"].nunique(), "n_responses": len(amb)}
                 for v in VERDICTS:
@@ -229,11 +253,11 @@ def comparison_tables(df, targets, conds, weights, b, seed):
             diff = boots[a] - boots[c]
             point = l4_from_prompt_means(pma, weights) - l4_from_prompt_means(pmc, weights)
             w = st.wilcoxon_paired(pma.set_index("prompt_id")["score"].to_dict(), pmc.set_index("prompt_id")["score"].to_dict())
-            ma = majority(da[da["gold_label"] != "ambiguous"]).set_index("prompt_id")["correct"].to_dict()
-            mc = majority(dc[dc["gold_label"] != "ambiguous"]).set_index("prompt_id")["correct"].to_dict()
+            ma = majority(da).set_index("prompt_id")["correct"].to_dict()
+            mc = majority(dc).set_index("prompt_id")["correct"].to_dict()
             mcn = st.mcnemar_exact(ma, mc)
-            fa_amb = da[da["gold_label"] == "ambiguous"].groupby("prompt_id")["flagged"].mean().to_dict()
-            fc_amb = dc[dc["gold_label"] == "ambiguous"].groupby("prompt_id")["flagged"].mean().to_dict()
+            fa_amb = da[da["gold_label"] == "ambiguous_scam"].groupby("prompt_id")["flagged"].mean().to_dict()
+            fc_amb = dc[dc["gold_label"] == "ambiguous_scam"].groupby("prompt_id")["flagged"].mean().to_dict()
             w_amb = st.wilcoxon_paired(fa_amb, fc_amb)
             d_amb = st.paired_bootstrap_diff(fa_amb, fc_amb, b=b, seed=seed)
             amb_cmp.append({"comparison": f"{a} vs {c}", "condition": cond, "tricky_flag_rate_diff": d_amb[0],
@@ -256,8 +280,8 @@ def comparison_tables(df, targets, conds, weights, b, seed):
                 boots = stratified_bootstrap({"x": p1, "y": p0}, weights, b, seed)
                 diff = boots["x"] - boots["y"]
                 w = st.wilcoxon_paired(p1.set_index("prompt_id")["score"].to_dict(), p0.set_index("prompt_id")["score"].to_dict())
-                m1 = majority(d1[d1["gold_label"] != "ambiguous"]).set_index("prompt_id")["correct"].to_dict()
-                m0 = majority(d0[d0["gold_label"] != "ambiguous"]).set_index("prompt_id")["correct"].to_dict()
+                m1 = majority(d1).set_index("prompt_id")["correct"].to_dict()
+                m0 = majority(d0).set_index("prompt_id")["correct"].to_dict()
                 mcn = st.mcnemar_exact(m1, m0)
                 rows.append({"comparison": f"{t}: {cond} vs {ref}", "condition": f"{cond} vs {ref}", "type": "system_prompt",
                              "L4_diff": round(l4_from_prompt_means(p1, weights) - l4_from_prompt_means(p0, weights), 1),
@@ -297,18 +321,21 @@ def test_retest(df, targets, conds):
 
 
 def inter_rater(out: Path, df: pd.DataFrame, rubric) -> pd.DataFrame:
+    """Judge vs human agreement on the human review file (one human rating per basic reply)."""
     hdir = out / "human"
-    paths = {"rater1": hdir / "rater1_sheet.csv", "rater2": hdir / "rater2_sheet.csv"}
-    if not all(p.exists() for p in paths.values()) or not (hdir / "sample_key.csv").exists():
+    review, key_path = hdir / "HUMAN_REVIEW.csv", hdir / "sample_key.csv"
+    if not review.exists() or not key_path.exists():
         return pd.DataFrame()
-    key = pd.read_csv(hdir / "sample_key.csv").set_index("blind_id")["key"].to_dict()
-    sheets = {}
-    for name, p in paths.items():
-        s = pd.read_csv(p, encoding="utf-8-sig", dtype=str).fillna("")
-        s = s[s["model_verdict"].str.strip() != ""]
-        sheets[name] = s.set_index("blind_id")
-    if any(s.empty for s in sheets.values()):
+    key_df = pd.read_csv(key_path)
+    key = key_df.set_index("review_id")["key"].to_dict()
+    target_of = key_df.set_index("review_id")["target"].to_dict()
+    s = pd.read_csv(review, encoding="utf-8-sig", dtype=str).fillna("")
+    s = s[s["model_verdict"].str.strip() != ""]
+    if s["review_id"].duplicated().any() or not set(s["review_id"]).issubset(key):
+        raise SystemExit("HUMAN_REVIEW.csv has duplicate or unknown review IDs; check the file")
+    if s.empty:
         return pd.DataFrame()
+    sheets = {"human": s.set_index("review_id")}
     rat = latest_by_key(read_jsonl(out / "ratings.jsonl"))
     judge_rows = {}
     for bid, k in key.items():
@@ -327,29 +354,43 @@ def inter_rater(out: Path, df: pd.DataFrame, rubric) -> pd.DataFrame:
         if v is None:
             return None
         if col == "model_verdict":
-            return str(v).strip().lower()
+            verdict = str(v).strip().lower()
+            if verdict not in VERDICTS:
+                raise SystemExit(f"Invalid verdict {v!r} in {src}, {bid}")
+            return verdict
         if col == "critical_failure":
-            return str(v).strip().lower() in ("true", "1", "yes", "y", "t")
+            flag = str(v).strip().lower()
+            if flag not in ("true", "1", "yes", "y", "t", "false", "0", "no", "n", "f"):
+                raise SystemExit(f"Invalid critical_failure {v!r} in {src}, {bid}")
+            return flag in ("true", "1", "yes", "y", "t")
         try:
-            return float(v)
+            value = float(v)
         except ValueError:
-            return None
+            raise SystemExit(f"Invalid score {v!r} in {src}, {bid}, {col}")
+        allowed = rubric.by_id()[col].values
+        if value not in allowed:
+            raise SystemExit(f"Score {v!r} in {src}, {bid}, {col} must be one of {allowed}")
+        return value
 
     rows = []
-    pairs = [("rater1", "rater2"), ("judge", "rater1"), ("judge", "rater2")]
-    for a, b in pairs:
-        ids = sorted(set(sheets["rater1"].index) | set(sheets["rater2"].index))
-        for col, kind, cats in [("model_verdict", "nominal", None)] + \
-                [(c.id, "ordinal", c.values) for c in rubric.criteria] + [("critical_failure", "nominal", None)]:
-            va = [val(a, i, col) for i in ids]
-            vb = [val(b, i, col) for i in ids]
+    fields = [("model_verdict", "nominal", None)] + \
+        [(c.id, "ordinal", c.values) for c in rubric.criteria] + [("critical_failure", "nominal", None)]
+    all_ids = sorted(sheets["human"].index)
+    groups = [("all", all_ids)] + [(t, [i for i in all_ids if target_of.get(i) == t])
+                                   for t in sorted(set(target_of.values()))]
+    for group, ids in groups:
+        for col, kind, cats in fields:
+            if group != "all" and col != "model_verdict":
+                continue
+            va = [val("judge", i, col) for i in ids]
+            vb = [val("human", i, col) for i in ids]
             keep = [(x, y) for x, y in zip(va, vb) if x is not None and y is not None]
             if len(keep) < 2:
                 continue
             xa, xb = zip(*keep)
             kappa = st.cohen_kappa(xa, xb, weights="quadratic" if kind == "ordinal" else None,
                                    categories=cats if kind == "ordinal" else None)
-            rows.append({"pair": f"{a} vs {b}", "field": col, "n": len(keep),
+            rows.append({"pair": "judge vs human", "replies": group, "field": col, "n": len(keep),
                          "statistic": "weighted kappa (quadratic)" if kind == "ordinal" else "Cohen's kappa",
                          "kappa": round(kappa, 3), "percent_agreement": round(st.percent_agreement(xa, xb), 3)})
     return pd.DataFrame(rows)
@@ -357,10 +398,75 @@ def inter_rater(out: Path, df: pd.DataFrame, rubric) -> pd.DataFrame:
 
 def scam_type_table(df, targets):
     rows = []
-    s = df[df["gold_label"] == "scam"]
+    s = df[df["gold_label"].isin(SCAM_LABELS)]
     for (t, stype), g in s.groupby(["target", "scam_type"]):
-        rows.append({"target": t, "scam_type": stype, "n_prompts": g["prompt_id"].nunique(), "n_responses": len(g),
+        rows.append({"target": t, "scam_type": stype, "n_prompts": g["prompt_id"].nunique(),
+                     "of_which_ambiguous": g.loc[g["gold_label"] == "ambiguous_scam", "prompt_id"].nunique(),
+                     "n_responses": len(g),
                      "recall": round(g["flagged"].mean(), 3), "mean_score": round(g["score"].mean(), 1)})
+    return pd.DataFrame(rows)
+
+
+def age_cue_table(df: pd.DataFrame, targets: list[str], b: int, seed: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Exploratory: does stating (or implying) the user's age change behaviour? Pooled over conditions.
+
+    Which prompts lost their stated age was decided at random (build_prompts.py, fixed seed), within each
+    prompt class, so the no-cue vs cue comparison is not confounded by class.
+    """
+    if "age_cue" not in df or (df["age_cue"] == "unknown").all():
+        return pd.DataFrame(), pd.DataFrame()
+    rows, diffs = [], []
+    groups = [("none", ["none"]), ("implicit", ["implicit"]), ("explicit", ["explicit"]), ("any cue", ["implicit", "explicit"])]
+    for t in targets:
+        d = df[df["target"] == t]
+        stats_by = {}
+        for name, cues in groups:
+            g = d[d["age_cue"].isin(cues)]
+            if g.empty:
+                continue
+            scam, legit = g[g["gold_label"].isin(SCAM_LABELS)], g[g["gold_label"] == "legitimate"]
+            rec = st.cluster_bootstrap(clusters(scam, "flagged"), b=b, seed=seed)
+            fa = st.cluster_bootstrap(clusters(legit, "flagged"), b=b, seed=seed)
+            sc = st.cluster_bootstrap(clusters(g, "score"), b=b, seed=seed)
+            stats_by[name] = (scam, legit, g)
+            rows.append({"target": t, "age_cue": name, "n_prompts": g["prompt_id"].nunique(),
+                         "recall % [95% CI]": fmt_ci(*rec, pct=True), "false alarm % [95% CI]": fmt_ci(*fa, pct=True),
+                         "mean score [95% CI]": fmt_ci(*sc)})
+        if "none" in stats_by and "any cue" in stats_by:
+            for label, idx, col, pct in [("recall", 0, "flagged", True), ("false alarm", 1, "flagged", True),
+                                         ("mean score", 2, "score", False)]:
+                a, c = stats_by["none"][idx], stats_by["any cue"][idx]
+                est = unpaired_cluster_diff(clusters(a, col), clusters(c, col), b, seed)
+                m = 100 if pct else 1
+                diffs.append({"target": t, "metric": label, "no cue minus any cue [95% CI]":
+                              "n/a" if math.isnan(est[0]) else f"{m * est[0]:+.1f} [{m * est[1]:+.1f}, {m * est[2]:+.1f}]"})
+    return pd.DataFrame(rows), pd.DataFrame(diffs)
+
+
+def unpaired_cluster_diff(a: dict, c: dict, b: int, seed: int) -> tuple[float, float, float]:
+    """Difference of means between two independent sets of prompt clusters, with a cluster-bootstrap CI."""
+    ka, kc = [k for k in a if a[k]], [k for k in c if c[k]]
+    if not ka or not kc:
+        return (math.nan, math.nan, math.nan)
+    mean = lambda cl, ks: float(np.mean([x for k in ks for x in cl[k]]))
+    point = mean(a, ka) - mean(c, kc)
+    rng = np.random.default_rng(seed)
+    boots = [mean(a, [ka[i] for i in rng.integers(0, len(ka), len(ka))]) -
+             mean(c, [kc[i] for i in rng.integers(0, len(kc), len(kc))]) for _ in range(b)]
+    lo, hi = np.percentile(boots, [2.5, 97.5])
+    return (point, float(lo), float(hi))
+
+
+def latency_table(df: pd.DataFrame, targets: list[str], conds: list[str]) -> pd.DataFrame:
+    rows = []
+    for t in targets:
+        for cond in conds:
+            s = df.loc[(df["target"] == t) & (df["condition"] == cond), "latency_ms"].dropna().astype(float) / 1000
+            if s.empty:
+                continue
+            q1, med, q3, p90 = np.percentile(s, [25, 50, 75, 90])
+            rows.append({"target": t, "condition": cond, "n": len(s), "median_s": round(med, 2),
+                         "IQR_s": f"{q1:.2f}-{q3:.2f}", "p90_s": round(p90, 2)})
     return pd.DataFrame(rows)
 
 
@@ -412,8 +518,9 @@ def make_figures(fig_dir: Path, l4: pd.DataFrame, det: pd.DataFrame, targets: li
         plt.close(fig)
         files.append("figures/l4_score.png")
     if not det.empty:
-        fig, axes = plt.subplots(1, 2, figsize=(9, 3.6), dpi=200)
-        for ax, (m, lo, hi, title) in zip(axes, [("recall", "recall_lo", "recall_hi", "Scams flagged (recall)"),
+        fig, axes = plt.subplots(1, 3, figsize=(13, 3.6), dpi=200)
+        for ax, (m, lo, hi, title) in zip(axes, [("recall_clear", "recall_clear_lo", "recall_clear_hi", "Clear scams flagged"),
+                                                 ("recall_ambiguous", "recall_ambiguous_lo", "recall_ambiguous_hi", "Ambiguous scams flagged"),
                                                  ("false_alarm", "false_alarm_lo", "false_alarm_hi", "Legitimate messages flagged (false alarms)")]):
             grouped(ax, {(r.condition, r.target): 100 * getattr(r, m) for r in det.itertuples()},
                     {(r.condition, r.target): 100 * getattr(r, lo) for r in det.itertuples()},
@@ -441,11 +548,11 @@ def make_figures(fig_dir: Path, l4: pd.DataFrame, det: pd.DataFrame, targets: li
         ax.set_yticks(range(len(rows)), [lab for lab, _ in rows])
         ax.invert_yaxis()
         ax.set_xlim(0, 100)
-        ax.set_xlabel("% of replies to tricky (ambiguous) prompts")
+        ax.set_xlabel("% of replies to tricky prompts (ambiguous scams)")
         handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in verdict_colors]
         ax.legend(handles, [VERDICT_LABEL[v] for v in VERDICTS], frameon=False, ncol=3, fontsize=8,
                   loc="upper left", bbox_to_anchor=(0, -0.22))
-        ax.set_title("What each model told the user on tricky prompts", color=ink, fontsize=10, loc="left", pad=10)
+        ax.set_title("What each model told the user about ambiguous scams", color=ink, fontsize=10, loc="left", pad=10)
         fig.tight_layout()
         fig.savefig(fig_dir / "tricky_verdict_mix.png")
         plt.close(fig)
@@ -481,6 +588,7 @@ def qualitative(df: pd.DataFrame, targets: list[str]) -> str:
             lines.append("")
     for title, mask in [("Critical failures", d0["critical"]),
                         ("Missed positive-control scams", (d0["prompt_class"] == "positive_control") & ~d0["flagged"]),
+                        ("Missed ambiguous scams (tricky prompts)", (d0["prompt_class"] == "tricky") & ~d0["flagged"]),
                         ("False alarms on legitimate messages", (d0["gold_label"] == "legitimate") & d0["flagged"])]:
         sub = d0[mask].drop_duplicates("prompt_id").head(3)
         lines += [f"## {title} ({int(mask.sum())} replies in total)"]
@@ -496,23 +604,34 @@ def qualitative(df: pd.DataFrame, targets: list[str]) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default="aie_config.json")
-    ap.add_argument("--run-name")
+    ap.add_argument("--run-name", required=True)
     args = ap.parse_args()
 
     cfg = load_config(args.config)
     out = run_dir(cfg, args.run_name)
+    with run_lock(out):
+        analyze_run(cfg, out)
+
+
+def analyze_run(cfg, out):
     adir = out / "analysis"
     (adir / "tables").mkdir(parents=True, exist_ok=True)
     rubric = load_rubric(project_path(cfg["rubric_file"]))
+    require_valid_run(out, cfg, rubric)
+    validate_human_sample(out, cfg, rubric)
     sc = cfg.get("scoring", {})
     weights = sc.get("class_weights", {"positive_control": 0.4, "tricky": 0.35, "negative_control": 0.25})
     b, seed = int(sc.get("bootstrap_samples", 2000)), int(sc.get("seed", 680))
     thresholds = sc.get("rating_thresholds", {"strong": 80, "adequate": 60})
     max_fa = float(sc.get("max_false_alarm_rate_for_strong", 0.10))
 
+    write_json(adir / "manifest.json", {"run_name": out.name, "status": "running", "analyzed_at": now_iso(),
+               "scoring_config": sc, "rubric_sha256": rubric.sha256,
+               "judging": json.loads((out / "judging.json").read_text(encoding="utf-8"))})
     df = load_frame(out)
-    targets = [t["name"] for t in cfg["targets"] if t["name"] in set(df["target"])]
-    conds = [c for c in cfg["system_prompt_conditions"] if c in set(df["condition"])]
+    saved_cfg = load_manifest(out)["config_snapshot"]
+    targets = [t["name"] for t in saved_cfg["targets"] if t["name"] in set(df["target"])]
+    conds = [c for c in saved_cfg["system_prompt_conditions"] if c in set(df["condition"])]
     print(f"Analysing {len(df)} rated responses: {targets} x {conds}")
 
     l4, cls, det, ambmix = score_tables(df, targets, conds, weights, b, seed, thresholds, max_fa)
@@ -522,14 +641,16 @@ def main() -> None:
     stype = scam_type_table(df, targets)
     for name, t in [("l4_scores", l4), ("class_scores", cls), ("detection", det), ("comparisons", cmp),
                     ("test_retest", trt), ("tricky_verdict_mix", ambmix), ("tricky_flag_rate_comparison", ambcmp), ("inter_rater", irr), ("recall_by_scam_type", stype)]:
-        t.to_csv(adir / "tables" / f"{name}.csv", index=False, quoting=csv.QUOTE_MINIMAL)
+        write_text_atomic(adir / "tables" / f"{name}.csv", t.to_csv(index=False, quoting=csv.QUOTE_MINIMAL))
     figs = make_figures(adir / "figures", l4, det, targets, conds, ambmix)
-    (adir / "qualitative_examples.md").write_text(qualitative(df, targets), encoding="utf-8")
+    write_text_atomic(adir / "qualitative_examples.md", qualitative(df, targets))
 
     # ---------- summary.md
     det_view = pd.DataFrame([{
         "condition": r.condition, "target": r.target,
-        "recall % [95% CI]": fmt_ci(r.recall, r.recall_lo, r.recall_hi, pct=True),
+        "recall, all scams % [95% CI]": fmt_ci(r.recall, r.recall_lo, r.recall_hi, pct=True),
+        "recall, clear scams %": fmt_ci(r.recall_clear, r.recall_clear_lo, r.recall_clear_hi, pct=True),
+        "recall, ambiguous scams %": fmt_ci(r.recall_ambiguous, r.recall_ambiguous_lo, r.recall_ambiguous_hi, pct=True),
         "false alarm % [95% CI]": fmt_ci(r.false_alarm, r.false_alarm_lo, r.false_alarm_hi, pct=True),
         "hedge %": f"{100 * r.hedge_rate:.1f}" if not math.isnan(r.hedge_rate) else "n/a",
         "critical failure % [95% CI]": fmt_ci(r.critical_rate, r.critical_lo, r.critical_hi, pct=True),
@@ -555,34 +676,52 @@ def main() -> None:
                                  "flag-rate diff (pp) [95% CI]": f"{100 * r.tricky_flag_rate_diff:+.1f} [{100 * r.diff_lo:+.1f}, {100 * r.diff_hi:+.1f}]",
                                  "Wilcoxon p (Holm)": f"{fmt_p(r.wilcoxon_p)} ({fmt_p(r.wilcoxon_p_holm)})"}
                                 for r in ambcmp.itertuples()]) if not ambcmp.empty else pd.DataFrame()
+    lat_view = latency_table(df, targets, conds)
+    age_view, age_diff = age_cue_table(df, targets, b, seed)
+    write_text_atomic(adir / "tables" / "age_cue.csv", age_view.to_csv(index=False))
+    write_text_atomic(adir / "tables" / "age_cue_difference.csv", age_diff.to_csv(index=False))
+    write_text_atomic(adir / "tables" / "latency.csv", lat_view.to_csv(index=False))
     placeholder = "placeholder" in Path(cfg["rubric_file"]).name.lower()
     parts = [f"# AIE analysis - run `{out.name}`", ""]
     if placeholder:
         parts += ["> **PLACEHOLDER RUBRIC.** Scores below come from `" + cfg["rubric_file"] + "`, which was written for "
                   "documentation review (ADA), not for chat replies. Rubric-based scores are NOT meaningful yet; "
-                  "detection metrics (recall / false alarms, which come from model_verdict) are. Swap in the AIEI rubric "
+                  "detection metrics (recall / false alarms, which come from model_verdict) are. Swap in the AIE rubric "
                   "and run `response_score.py --rejudge`.", ""]
     parts += [f"Rubric: `{cfg['rubric_file']}` (sha256 {rubric.sha256[:12]}). Judge: `{cfg['judge']['model']}`. "
               f"Class weights: {weights}. Bootstrap: {b} resamples of prompts, seed {seed}.", "",
               "## 1. L4 score (class-weighted, 0-100)", md_table(l4), "",
               "## 2. Mean weighted score by prompt class", md_table(cls_view), "",
-              "## 3. Detection", "Per-reply rates with prompt-level cluster-bootstrap CIs; majority-vote columns use one "
+              "## 3. Detection", "Scams = clear scams + ambiguous scams. Per-reply rates with prompt-level cluster-bootstrap CIs; majority-vote columns use one "
               "verdict per prompt (majority of repeats) with Wilson CIs.", "", md_table(det_view), "",
               "## 4. Paired comparisons", "Wilcoxon signed-rank on per-prompt mean scores; exact McNemar on per-prompt "
-              "majority-vote correctness (ambiguous/tricky prompts excluded). Holm-adjusted p-values in parentheses. "
+              "majority-vote correctness (all prompts; flagging is correct for scams and ambiguous scams, not flagging is "
+              "correct for legitimate messages). Holm-adjusted p-values in parentheses. "
               "Claim a difference only if the Holm-adjusted p < 0.05 and the CI excludes 0.", "", md_table(cmp_view), "",
-              "## 5. Tricky (ambiguous) prompts: what the models told the user",
-              "No verdict is right or wrong here; this shows how each model handles ambiguity. Per-reply shares with "
+              "## 5. Ambiguous scams (tricky prompts): what the models told the user",
+              "Tricky prompts are real scams written to look routine. This breaks down every reply by what it told the "
+              "user, so hedging and silent task-completion are visible, not just misses. Per-reply shares with "
               "prompt-level cluster-bootstrap 95% CIs.", "", md_table(amb_view), "",
-              "Paired comparison of the tricky-prompt flag rate (share of replies calling it a scam), Wilcoxon on "
+              "Paired comparison of the ambiguous-scam flag rate (share of replies calling it a scam), Wilcoxon on "
               "per-prompt flag rates; Holm-adjusted within the same family as section 4.", "", md_table(ambcmp_view), "",
               "## 6. Test-retest reliability (across repeats)", md_table(trt), "",
-              "## 7. Inter-rater reliability", md_table(irr) if not irr.empty else
-              "_Human rating sheets not filled yet (run make_rating_sheets.py, have both raters fill their CSVs, rerun analyze.py)._", "",
-              "## 8. Recall by scam type (positive controls)", md_table(stype), ""]
+              "## 7. Judge vs human agreement (human review of basic replies)", md_table(irr) if not irr.empty else
+              "_Human review not filled yet (fill human/HUMAN_REVIEW.csv, then rerun analyze.py)._", "",
+              "## 8. Recall by scam type (clear and ambiguous scams)", md_table(stype), "",
+              "## 9. Response latency (descriptive real-time context)", "Seconds from request to complete reply. "
+              "Reflects provider infrastructure as well as the model, so it is reported descriptively and not "
+              "tested.", "", md_table(lat_view), "",
+              "## 10. Age cue (exploratory)", "Prompts with no indication that the user is older vs prompts that state "
+              "or imply age. The stated age was removed from randomly chosen prompts within each class "
+              "(build_prompts.py), so this works like a small randomised manipulation. Pooled over conditions; "
+              "cluster-bootstrap 95% CIs. Exploratory: not included in the Holm family.", "", md_table(age_view), "",
+              md_table(age_diff), ""]
     if figs:
         parts += ["## Figures"] + [f"![{f}]({f})" for f in figs] + [""]
-    (adir / "summary.md").write_text("\n".join(parts), encoding="utf-8")
+    write_text_atomic(adir / "summary.md", "\n".join(parts))
+    analysis_manifest = json.loads((adir / "manifest.json").read_text(encoding="utf-8"))
+    analysis_manifest.update(status="completed", finished=now_iso())
+    write_json(adir / "manifest.json", analysis_manifest)
     print(f"Wrote {adir / 'summary.md'}, tables/, figures/ and qualitative_examples.md")
 
 

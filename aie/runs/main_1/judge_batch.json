@@ -1,0 +1,10 @@
+{
+  "batch_id": "msgbatch_018UDs6gBAxBLqjTrmuGxmGn",
+  "status": "collected",
+  "created": "2026-12-01T05:47:23.694494+00:00",
+  "evaluator_sha256": "52034d0eae87e198da88910df2e1d571d7be63ecbafe0f8455f92c5062381b34",
+  "ids": {
+    "j00000": "T40|gpt-oss-120b|none|r2"
+  },
+  "collected": "2026-12-01T05:49:25.647037+00:00"
+}

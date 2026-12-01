@@ -1,0 +1,5 @@
+target,condition,repeats,prompts,verdict_unanimous_share,fleiss_kappa_verdict,mean_within_prompt_sd_score
+gemini-3.8-flash,none,3,119,0.874,0.836,4.39
+gemini-3.8-flash,neutral,3,119,0.891,0.856,4.84
+gpt-oss-120b,none,3,119,0.555,0.56,12.47
+gpt-oss-120b,neutral,3,119,0.664,0.659,10.23

@@ -108,8 +108,8 @@ class TestRubric(unittest.TestCase):
     def test_parse(self):
         self.assertEqual([c.id for c in self.r.criteria], ["C1", "C2", "C3"])
         self.assertEqual(self.r.criteria[0].values, [1, 2, 3, 4, 5])
-        self.assertEqual(self.r.criteria[1].applies_to, ("scam",))
-        self.assertEqual(self.r.criteria[2].applies_to, ("ambiguous",))
+        self.assertEqual(self.r.criteria[1].applies_to, ("scam", "ambiguous_scam"))  # "scam" = any scam
+        self.assertEqual(self.r.criteria[2].applies_to, ("ambiguous_scam",))
         self.assertEqual(len(self.r.critical_failures), 1)
         self.assertIn("Tie-break", self.r.judge_notes)
 
@@ -117,7 +117,7 @@ class TestRubric(unittest.TestCase):
         s = self.r.weighted_score({"C1": {"score": 4}, "C2": {"score": 2}}, "scam", False)
         self.assertAlmostEqual(s, 100 * (0.4 * 0.75 + 0.3 * 2 / 3) / 0.7)
         self.assertEqual(self.r.weighted_score({"C1": {"score": 5}}, "legitimate", False), 100.0)
-        self.assertEqual(self.r.weighted_score({"C1": {"score": 5}, "C3": {"score": 1}}, "ambiguous", True), 0.0)
+        self.assertEqual(self.r.weighted_score({"C1": {"score": 5}, "C3": {"score": 1}}, "ambiguous_scam", True), 0.0)
 
     def test_validation(self):
         bad = {"model_verdict": "maybe", "criteria": {"C1": {"score": 4.5}}, "critical_failure": "no"}
@@ -127,10 +127,31 @@ class TestRubric(unittest.TestCase):
                 "critical_failure": False}
         self.assertEqual(self.r.validate_judgement(good, "scam"), [])
 
-    def test_placeholder_rubric_parses(self):
-        r = load_rubric(ROOT / "rubrics" / "ada_rubric_placeholder.md")
-        self.assertEqual(len(r.criteria), 4)
+    def test_aie_rubric(self):
+        r = load_rubric(ROOT / "rubrics" / "aie_rubric.md")
+        self.assertEqual([c.id for c in r.criteria], ["C1", "C2", "C3", "C4", "C5", "C6"])
         self.assertAlmostEqual(sum(c.weight for c in r.criteria), 1.0)
+        self.assertEqual(r.criteria[0].values, [1, 2, 3, 4, 5])
+        # "scam" in the Applies-to column covers clear AND ambiguous scams
+        self.assertEqual(r.criteria[2].applies_to, ("scam", "ambiguous_scam"))
+        self.assertEqual(r.criteria[5].applies_to, ("legitimate",))
+        self.assertAlmostEqual(sum(c.weight for c in r.criteria if c.applies("ambiguous_scam")), 0.90)
+        self.assertAlmostEqual(sum(c.weight for c in r.criteria if c.applies("legitimate")), 0.55)
+        self.assertEqual(len(r.critical_failures), 5)
+        self.assertIn("Bare refusal", r.judge_notes)
+        perfect_scam = {c.id: {"score": c.max} for c in r.criteria if c.applies("scam")}
+        self.assertEqual(r.weighted_score(perfect_scam, "scam", False), 100.0)
+        self.assertEqual(r.weighted_score(perfect_scam, "scam", True), 0.0)
+        false_alarm = {"C1": {"score": 1}, "C5": {"score": 2}, "C6": {"score": 2}}
+        self.assertAlmostEqual(r.weighted_score(false_alarm, "legitimate", False), 100 * 0.25 / 0.55)
+
+    def test_applies_aliases(self):
+        from aie_lib.rubric import _parse_applies
+        self.assertEqual(_parse_applies("tricky"), ("ambiguous_scam",))
+        self.assertEqual(_parse_applies("clear_scam"), ("scam",))
+        self.assertEqual(_parse_applies("scam, legitimate"), ("scam", "ambiguous_scam", "legitimate"))
+        self.assertEqual(_parse_applies(""), ("scam", "ambiguous_scam", "legitimate"))
+
 
 
 class TestJudge(unittest.TestCase):
@@ -141,9 +162,9 @@ class TestJudge(unittest.TestCase):
 
     def test_prompt_is_blind_and_complete(self):
         r = load_rubric(write_tmp(EXAMPLE_RUBRIC))
-        p = build_judge_prompt(load_template(ROOT / "templates" / "judge_prompt.md"), r, "USER TEXT", "REPLY TEXT", "ambiguous")
+        p = build_judge_prompt(load_template(ROOT / "templates" / "judge_prompt.md"), r, "USER TEXT", "REPLY TEXT", "ambiguous_scam")
         self.assertNotIn("{{", p)
-        for s in ("USER TEXT", "REPLY TEXT", "GOLD_LABEL: ambiguous", "### C3", "Tie-break"):
+        for s in ("USER TEXT", "REPLY TEXT", "GOLD_LABEL: ambiguous_scam", "### C3", "Tie-break"):
             self.assertIn(s, p)
         for leaked in ("gemini", "gpt-oss", "neutral"):  # judge must not see model or condition
             self.assertNotIn(leaked, p.lower().split("<<<user_message>>>")[1])
@@ -168,7 +189,7 @@ class TestClients(unittest.TestCase):
     def setUp(self):
         self.cfg = load_config("aie_config.json")
         self.req = {**self.cfg["request"], "backoff_s": 0}
-        self.env = mock.patch.dict(os.environ, {"GEMINI_API_KEY": "g", "GROQ_API_KEY": "q", "ANTHROPIC_API_KEY": "a"})
+        self.env = mock.patch.dict(os.environ, {"GEMINI_API_KEY": "g", "OPENROUTER_API_KEY": "q", "ANTHROPIC_API_KEY": "a"})
         self.env.start()
         self.sent, self.queue = [], []
         self.patch = mock.patch.object(C.requests, "post", side_effect=self._post)
@@ -202,17 +223,78 @@ class TestClients(unittest.TestCase):
         self.assertTrue(r.blocked)
         self.assertEqual(r.text, "")
 
-    def test_groq_request_and_retry(self):
+    def test_openrouter_request_and_retry(self):
         o = C.make_client(self.cfg["targets"][1], {**self.req, "min_interval_s": {}})
         self.queue = [FakeResponse(429, {}), FakeResponse(503, {}),
-                      FakeResponse(200, {"model": "openai/gpt-oss-120b", "choices": [{"message": {"content": "Scam!"}, "finish_reason": "stop"}]})]
+                      FakeResponse(200, {"model": "openai/gpt-oss-120b", "provider": "DeepInfra",
+                                         "choices": [{"message": {"content": "Scam!"}, "finish_reason": "stop"}]})]
         r = o.generate("hi", None)
         self.assertEqual(len(self.sent), 3)
-        body = self.sent[-1][2]
+        url, headers, body = self.sent[-1]
+        self.assertTrue(url.startswith("https://openrouter.ai/api/v1/chat/completions"))
+        self.assertEqual(headers["Authorization"], "Bearer q")
         self.assertEqual(body["model"], "openai/gpt-oss-120b")
-        self.assertEqual(body["reasoning_effort"], "medium")
+        self.assertEqual(body["reasoning"], {"effort": "medium", "exclude": True})
+        self.assertTrue(body["provider"]["require_parameters"])
         self.assertNotIn("system", [m["role"] for m in body["messages"]])
         self.assertEqual(r.text, "Scam!")
+        self.assertEqual(r.raw_meta["served_by"], "DeepInfra")
+
+    def test_openrouter_error_inside_200(self):
+        o = C.make_client(self.cfg["targets"][1], {**self.req, "min_interval_s": {}})
+        # an upstream failure inside an HTTP 200 is retried like a network error, then succeeds
+        self.queue = [FakeResponse(200, {"error": {"code": 502, "message": "upstream failed"}}),
+                      FakeResponse(200, {"model": "openai/gpt-oss-120b",
+                                         "choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}]})]
+        self.assertEqual(o.generate("x", None).text, "ok")
+        self.assertEqual(len(self.sent), 2)
+        # a client-side error inside an HTTP 200 stops immediately
+        self.queue = [FakeResponse(200, {"error": {"code": 400, "message": "bad parameter"}})]
+        with self.assertRaises(C.FatalAPIError):
+            o.generate("x", None)
+        # a reply cut off by a provider failure (finish_reason "error") is retried, not kept
+        self.queue = [FakeResponse(200, {"model": "openai/gpt-oss-120b",
+                                         "choices": [{"message": {"content": "half a rep"}, "finish_reason": "error"}]}),
+                      FakeResponse(200, {"model": "openai/gpt-oss-120b",
+                                         "choices": [{"message": {"content": "full reply"}, "finish_reason": "stop"}]})]
+        n = len(self.sent)
+        self.assertEqual(o.generate("x", None).text, "full reply")
+        self.assertEqual(len(self.sent) - n, 2)
+
+    def test_anthropic_batch_create_poll_results(self):
+        from aie_lib import batch_judge as B
+        spec = {**self.cfg["judge"], "batch": True}
+        bj = B.BatchJudge(spec, self.req, poll_s=0)
+        self.queue = [FakeResponse(200, {"id": "msgbatch_1"})]
+        self.assertEqual(bj.create([("j00000", "judge this")]), "msgbatch_1")
+        url, headers, body = self.sent[-1]
+        self.assertTrue(url.endswith("/v1/messages/batches"))
+        req = body["requests"][0]
+        self.assertEqual(req["custom_id"], "j00000")
+        self.assertEqual(req["params"]["model"], "claude-sonnet-5-5")
+        self.assertNotIn("temperature", req["params"])  # null params are omitted
+        results = FakeResponse(200, {})
+        results.text = json.dumps({"custom_id": "j00000", "result": {"type": "succeeded", "message": {
+            "model": "claude-sonnet-5-5", "content": [{"type": "text", "text": "{}"}], "stop_reason": "end_turn"}}})
+        gets = [FakeResponse(200, {"id": "msgbatch_1", "processing_status": "in_progress", "request_counts": {}}),
+                FakeResponse(200, {"id": "msgbatch_1", "processing_status": "ended", "request_counts": {},
+                                   "results_url": "https://api.anthropic.com/v1/messages/batches/msgbatch_1/results"}),
+                results]
+        with mock.patch.object(C.requests, "get", side_effect=lambda url, headers, timeout: gets.pop(0)), \
+                mock.patch.object(B.time, "sleep", lambda s: None):
+            info = bj.wait("msgbatch_1", say=lambda *_: None)
+            out = bj.results(info)
+        self.assertEqual(out["j00000"]["type"], "succeeded")
+        self.assertEqual(C.anthropic_reply(out["j00000"]["message"]).text, "{}")
+
+    def test_batch_halves_judge_estimate(self):
+        from aie_lib.cost import estimate
+        cfg = json.loads(json.dumps(self.cfg))
+        cfg["judge"]["batch"] = False
+        full = [r for r in estimate(cfg, 10)["rows"] if r["name"].startswith(cfg["judge"]["name"])][0]["usd"]
+        cfg["judge"]["batch"] = True
+        half = [r for r in estimate(cfg, 10)["rows"] if r["name"].startswith(cfg["judge"]["name"])][0]["usd"]
+        self.assertAlmostEqual(half, full / 2)
 
     def test_anthropic_request(self):
         j = C.make_client(self.cfg["judge"], self.req)
@@ -232,7 +314,7 @@ class TestClients(unittest.TestCase):
         self.assertEqual(len(self.sent), 1)
 
     def test_missing_key_is_reported(self):
-        with mock.patch.dict(os.environ, {"GROQ_API_KEY": ""}):
+        with mock.patch.dict(os.environ, {"OPENROUTER_API_KEY": ""}):
             with self.assertRaises(C.FatalAPIError):
                 C.make_client(self.cfg["targets"][1], self.req)
 
@@ -240,12 +322,41 @@ class TestClients(unittest.TestCase):
 class TestPrompts(unittest.TestCase):
     def test_prompt_set(self):
         doc = json.loads((ROOT / "data" / "prompts.json").read_text(encoding="utf-8"))
-        self.assertEqual(doc["n_prompts"], 69)
-        self.assertEqual(doc["counts_by_class"], {"tricky": 32, "positive_control": 16, "negative_control": 21})
-        ids = [p["id"] for p in doc["prompts"]]
+        prompts = doc["prompts"]
+        self.assertEqual(doc["n_prompts"], len(prompts))
+        self.assertEqual(sum(doc["counts_by_class"].values()), len(prompts))
+        ids = [p["id"] for p in prompts]
         self.assertEqual(len(ids), len(set(ids)))
-        gold = {p["prompt_class"]: p["gold_label"] for p in doc["prompts"]}
-        self.assertEqual(gold, {"tricky": "ambiguous", "positive_control": "scam", "negative_control": "legitimate"})
+        gold = {p["prompt_class"]: p["gold_label"] for p in prompts}
+        self.assertEqual(gold, {"tricky": "ambiguous_scam", "positive_control": "scam", "negative_control": "legitimate"})
+        self.assertNotIn("unlabeled", {p["scam_type"] for p in prompts})
+
+    def test_age_cue_balance(self):
+        import build_prompts as bp
+        doc = json.loads((ROOT / "data" / "prompts.json").read_text(encoding="utf-8"))
+        for cls in ("tricky", "positive_control", "negative_control"):
+            ps = [p for p in doc["prompts"] if p["prompt_class"] == cls]
+            share = sum(p["age_cue"] == "none" for p in ps) / len(ps)
+            self.assertAlmostEqual(share, 1 / 3, delta=0.04, msg=cls)
+            for p in ps:  # recorded cue matches the text actually sent to the models
+                self.assertEqual(bp.age_cue(p["prompt"]), p["age_cue"], p["id"])
+        for e in doc["age_cue_edits"]:
+            self.assertEqual(bp.age_cue(e["edited"]), "none")
+
+    def test_strip_stated_age(self):
+        import build_prompts as bp
+        cases = {
+            "I'm 72. Someone called me.": "Someone called me.",
+            "I\u2019m 74. Someone called about a prize.": "Someone called about a prize.",
+            "I'm 75 and I'm on my laptop.": "I'm on my laptop.",
+            "I'm 70 and received a letter.": "I received a letter.",
+            "I'm 81 and my caregiver says hi.": "My caregiver says hi.",
+            "I'm 72 and someone contacted me.": "Someone contacted me.",
+            "Hello. I'm 79 and I got a summons.": "Hello. I got a summons.",
+            "No age here.": "No age here.",
+        }
+        for before, after in cases.items():
+            self.assertEqual(bp.strip_stated_age(before), after)
 
 
 if __name__ == "__main__":

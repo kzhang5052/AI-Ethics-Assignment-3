@@ -8,6 +8,8 @@ import platform
 import subprocess
 import sys
 import threading
+import tempfile
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Iterator
@@ -50,18 +52,41 @@ def load_config(path: str | Path) -> dict[str, Any]:
 
 
 def run_dir(cfg: dict[str, Any], run_name: str | None = None, create: bool = False) -> Path:
-    """Folder for one run. Only run_aie.py creates it; later steps require it to exist."""
-    name = run_name or cfg.get("run_name", "main")
-    d = project_path(cfg.get("output_dir", "runs")) / name
+    """Select a named run, or atomically allocate a new numbered collection run."""
+    base = project_path(cfg.get("output_dir", "runs"))
     if create:
-        d.mkdir(parents=True, exist_ok=True)
-    elif not d.exists():
-        raise SystemExit(f"Run folder {d} does not exist. Check --run-name, or run run_aie.py first.")
+        base.mkdir(parents=True, exist_ok=True)
+        if run_name:
+            if Path(run_name).name != run_name or run_name in (".", ".."):
+                raise SystemExit("--run-name must be a folder name, not a path")
+            d = base / run_name
+            try:
+                d.mkdir()
+            except FileExistsError:
+                raise SystemExit(f"Run {run_name} already exists. Omit --run-name to create a new numbered run.")
+            return d
+        numbers = [int(p.name[4:]) for p in base.iterdir()
+                   if p.name.startswith("run_") and p.name[4:].isdigit()]
+        number = max(numbers, default=0) + 1
+        while True:
+            d = base / f"run_{number}"
+            try:
+                d.mkdir()
+                return d
+            except FileExistsError:
+                number += 1
+    if not run_name:
+        raise SystemExit("Choose the experiment explicitly: --run-name run_1 (or another existing run).")
+    if Path(run_name).name != run_name or run_name in (".", ".."):
+        raise SystemExit("--run-name must be a folder name, not a path")
+    d = base / run_name
+    if not d.is_dir():
+        raise SystemExit(f"Run folder {d} does not exist. Collect replies first, then use the printed --run-name.")
     return d
 
 
 def now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(timezone.utc).isoformat(timespec="microseconds")
 
 
 def sha256_file(path: str | Path) -> str:
@@ -95,8 +120,8 @@ def read_jsonl(path: str | Path) -> list[dict[str, Any]]:
                 continue
             try:
                 rows.append(json.loads(line))
-            except json.JSONDecodeError:
-                print(f"[warn] {path.name}: skipping unreadable line {i} (likely an interrupted write)")
+            except json.JSONDecodeError as e:
+                raise ValueError(f"{path}: invalid JSON on line {i}; repair the interrupted tail before continuing") from e
     return rows
 
 
@@ -107,12 +132,34 @@ class JsonlWriter:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
+        # Preserve a partial trailing write separately before appending a new record.
+        if self.path.exists():
+            data = self.path.read_bytes()
+            if data and not data.endswith(b"\n"):
+                start = data.rfind(b"\n") + 1
+                try:
+                    json.loads(data[start:])
+                except (ValueError, UnicodeDecodeError):
+                    backup = self.path.with_name(self.path.name + f".partial.{uuid.uuid4().hex}")
+                    backup.write_bytes(data[start:])
+                    with open(self.path, "r+b") as f:
+                        f.truncate(start)
+                        f.flush()
+                        os.fsync(f.fileno())
+                    print(f"[warn] Recovered interrupted tail; preserved bytes in {backup.name}")
+                else:
+                    with open(self.path, "ab") as f:
+                        f.write(b"\n")
+                        f.flush()
+                        os.fsync(f.fileno())
+        read_jsonl(self.path)  # Corruption in complete lines must never be silently ignored.
 
     def write(self, record: dict[str, Any]) -> None:
         line = json.dumps(record, ensure_ascii=False)
         with self._lock, open(self.path, "a", encoding="utf-8") as f:
             f.write(line + "\n")
             f.flush()
+            os.fsync(f.fileno())
 
 
 def latest_by_key(rows: Iterable[dict[str, Any]], key: str = "key") -> dict[str, dict[str, Any]]:
@@ -126,8 +173,22 @@ def latest_by_key(rows: Iterable[dict[str, Any]], key: str = "key") -> dict[str,
 def write_json(path: str | Path, obj: Any) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(obj, f, indent=2, ensure_ascii=False)
+    write_text_atomic(path, json.dumps(obj, indent=2, ensure_ascii=False))
+
+
+def write_text_atomic(path: str | Path, text: str) -> None:
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
 
 
 def environment_info() -> dict[str, Any]:
