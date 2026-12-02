@@ -116,9 +116,12 @@ class RunTests(unittest.TestCase):
         self.grade(out)
         self.config['judge']['model'] = 'new-mock-judge'
         self.save_config()
+        # A judged run is checked against the settings it was judged with, so QA still passes...
+        self.command(qa_check, '--run-name', out.name)
+        # ...and judging again with different settings needs an explicit --rejudge (it costs money).
         with self.assertRaises(SystemExit):
-            self.command(qa_check, '--run-name', out.name)
-        self.grade(out)
+            self.grade(out)
+        self.command(response_score, '--run-name', out.name, '--rejudge')
         ratings = latest_by_key(read_jsonl(out / 'ratings.jsonl'))
         self.assertTrue(all(r['judge_model_requested'] == 'new-mock-judge' for r in ratings.values()))
         self.assertEqual(len(read_jsonl(out / 'ratings.jsonl')), 2 * len(ratings))
@@ -136,10 +139,24 @@ class RunTests(unittest.TestCase):
         self.config['rubric_file'] = str(rubric)
         self.config['judge']['params']['salt'] = 'new parameter'
         self.save_config()
-        self.grade(out)
+        with self.assertRaises(SystemExit):
+            self.grade(out)
+        self.command(response_score, '--run-name', out.name, '--rejudge')
         latest = latest_by_key(read_jsonl(out / 'ratings.jsonl'))
         self.assertTrue(all(r['evaluator_sha256'] != original for r in latest.values()))
         self.command(qa_check, '--run-name', out.name)
+
+    def test_documentation_edits_to_rubric_keep_judged_run_valid(self):
+        out = self.collect()
+        self.grade(out)
+        rubric = self.directory / 'rubric.md'
+        rubric.write_text((ROOT / self.config['rubric_file']).read_text() + '\n## Weight justification\nMore text.\n')
+        self.config['rubric_file'] = str(rubric)
+        self.save_config()
+        self.command(qa_check, '--run-name', out.name)
+        self.command(analyze, '--run-name', out.name)
+        with self.assertRaises(SystemExit):  # no silent paid re-judge
+            self.grade(out)
 
     def test_same_timestamp_changed_reply_is_rejected_then_regraded(self):
         out = self.collect()
@@ -252,7 +269,7 @@ class RunTests(unittest.TestCase):
         validate_human_sample(out, load_config(self.path), self.rubric)
         self.config['judge']['model'] = 'new-judge'
         self.save_config()
-        self.grade(out)
+        self.command(response_score, '--run-name', out.name, '--rejudge')
         with self.assertRaises(SystemExit):
             validate_human_sample(out, load_config(self.path), self.rubric)
 

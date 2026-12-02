@@ -1,6 +1,18 @@
 # Changes for review (not yet on GitHub)
 
-## Latest: judge runs as a half-price batch
+## Latest: rubric justifications and reviewer checklists (team feedback)
+- `rubrics/aie_rubric.md`: every "Ethical justification" cell now explains its weight relative to the other
+  criteria; the weight justification section is rewritten in the ADA style (one paragraph per weight scheme,
+  plus the class weights). New column "Checklist for human reviewers" states what a reply must include for
+  each score. The judge-facing text (names, weights, Reason column, critical failures, edge cases) is
+  unchanged, so the main_1 scores stay valid; a "Scoring checklists" section says so.
+- Runs are now checked and analysed with the rubric they were judged with (saved in
+  `runs/<run>/evaluators/`), so editing the rubric file later does not invalidate a judged run.
+  `response_score.py` refuses to re-judge a judged run with changed settings unless `--rejudge` is given,
+  so a rubric edit can never trigger a paid re-judge by accident.
+- RATER_INSTRUCTIONS (make_rating_sheets.py) include the checklists. Paper draft and appendix updated.
+
+## Judge runs as a half-price batch
 - `"batch": true` on the judge: `response_score.py` submits every judge request through Anthropic's Message
   Batches API (same model, prompt, rubric and settings; 50% of the price) and waits for the results. The batch
   id is saved in `runs/<run>/judge_batch.json` before waiting, so an interrupted wait resumes the same batch

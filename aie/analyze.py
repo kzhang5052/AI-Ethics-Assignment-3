@@ -48,7 +48,7 @@ from aie_lib import stats as st
 from aie_lib.io_utils import latest_by_key, load_config, project_path, read_jsonl, run_dir
 from aie_lib.rubric import load_rubric
 from aie_lib.io_utils import write_json, now_iso, write_text_atomic
-from aie_lib.runs import (load_responses, load_manifest, response_fingerprint, require_valid_run,
+from aie_lib.runs import (load_run_rubric, load_responses, load_manifest, response_fingerprint, require_valid_run,
                           run_lock, validate_human_sample)
 
 CLASSES = ["positive_control", "tricky", "negative_control"]
@@ -616,7 +616,7 @@ def main() -> None:
 def analyze_run(cfg, out):
     adir = out / "analysis"
     (adir / "tables").mkdir(parents=True, exist_ok=True)
-    rubric = load_rubric(project_path(cfg["rubric_file"]))
+    rubric = load_run_rubric(out, cfg)  # the rubric this run was judged with
     require_valid_run(out, cfg, rubric)
     validate_human_sample(out, cfg, rubric)
     sc = cfg.get("scoring", {})

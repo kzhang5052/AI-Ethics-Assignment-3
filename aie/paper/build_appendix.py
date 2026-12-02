@@ -56,6 +56,15 @@ def main() -> None:
         prompts_doc = json.loads((ROOT / cfg["prompts_file"]).read_text(encoding="utf-8"))
     prompts = prompts_doc["prompts"]
     rubric = load_rubric(ROOT / run_cfg["rubric_file"])
+    judged_sha = None
+    if args.run_name:
+        from aie_lib.runs import load_run_rubric  # the rubric text the run was judged with
+        judged = load_run_rubric(rdir, run_cfg)
+        if judged.sha256 != rubric.sha256:
+            if judged.render() != rubric.render() or judged.render_critical() != rubric.render_critical():
+                rubric = judged  # judge-facing text changed since the run: describe what was actually used
+            else:
+                judged_sha = judged.sha256
     template = (ROOT / run_cfg["judge_template"]).read_text(encoding="utf-8")
     targets, judge = run_cfg["targets"], run_cfg["judge"]
     reps, conds = run_cfg["repeats"], run_cfg["system_prompt_conditions"]
@@ -208,6 +217,12 @@ def main() -> None:
     add("")
     add(f"Full rubric with level descriptions, ethical justifications, edge cases and weight justification: "
         f"`{run_cfg['rubric_file']}` (sha256 `{rubric.sha256[:12]}`).")
+    if judged_sha:
+        add("")
+        add(f"The judge was run with an earlier version of this file (sha256 `{judged_sha[:12]}`) that had the same "
+            "criteria, weights, level descriptions, critical failures and edge cases. Only the ethical and weight "
+            "justifications and the human-reviewer checklists were added afterwards; the judge never sees those "
+            "parts, so scores are unaffected.")
     add("")
     add("TABLE A-IV")
     add("AIE Rubric Criteria, Scope and Weights")

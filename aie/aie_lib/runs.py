@@ -70,19 +70,57 @@ def evaluator_spec(cfg, rubric, template):
             "template": template, "system_prompt": JUDGE_SYSTEM, "max_repairs": 1}
 
 
+EVALUATOR_KEYS = ("judge", "rubric_sha256", "template", "system_prompt", "max_repairs")
+
+
+def recorded_evaluator(out):
+    """The judge settings and rubric text this run was judged with (runs/<run>/evaluators/<hash>.json)."""
+    stage_path = out / "judging.json"
+    if not stage_path.exists():
+        return None
+    h = json.loads(stage_path.read_text(encoding="utf-8")).get("evaluator_sha256")
+    path = out / "evaluators" / f"{h}.json"
+    if not h or not path.exists():
+        return None
+    rec = json.loads(path.read_text(encoding="utf-8"))
+    if fingerprint({k: rec.get(k) for k in EVALUATOR_KEYS}) != h:
+        return None
+    return rec
+
+
+def load_run_rubric(out, cfg):
+    """The rubric a run was judged with. Editing rubrics/*.md later (wording, justifications) does not change
+    how an already-judged run is scored or validated; only response_score.py --rejudge applies a new rubric."""
+    from .io_utils import project_path
+    from .rubric import load_rubric
+    rec = recorded_evaluator(out)
+    path = project_path(cfg["rubric_file"])
+    if rec and rec.get("rubric_text"):
+        return load_rubric(path, text=rec["rubric_text"])
+    return load_rubric(path)
+
+
 def rating_is_current(rating, response, evaluator_sha256):
     return (rating.get("response_sha256") == response_fingerprint(response)
             and rating.get("evaluator_sha256") == evaluator_sha256)
 
 
-def validate_run(out, cfg, rubric, template=None):
+def validate_run(out, cfg, rubric, template=None, recorded=True):
     """Return blocking problems; never let an incomplete/stale experiment look final."""
     from .io_utils import project_path
     template = load_template(project_path(cfg["judge_template"])) if template is None else template
     manifest, responses = load_responses(out)
     ratings = latest_by_key(read_jsonl(out / "ratings.jsonl"))
-    evaluator_hash = fingerprint(evaluator_spec(cfg, rubric, template))
     problems = []
+    rec = recorded_evaluator(out) if recorded else None
+    if rec:
+        # Check the run against the judge settings it was actually judged with.
+        evaluator_hash = fingerprint({k: rec.get(k) for k in EVALUATOR_KEYS})
+        if rubric.sha256 != rec.get("rubric_sha256"):
+            problems.append("the rubric given for this check is not the one the run was judged with "
+                            "(use load_run_rubric)")
+    else:
+        evaluator_hash = fingerprint(evaluator_spec(cfg, rubric, template))
     stage_path = out / "judging.json"
     if not stage_path.exists():
         problems.append("judging has not completed")
@@ -149,7 +187,9 @@ def validate_human_sample(out, cfg, rubric):
         if fingerprint(list(csv.DictReader(handle))) != sample.get("sample_key_sha256"):
             raise SystemExit("Human sample key was changed; restore the original or regenerate sheets.")
     from .io_utils import project_path
-    evaluator_hash = fingerprint(evaluator_spec(cfg, rubric, load_template(project_path(cfg["judge_template"]))))
+    rec = recorded_evaluator(out)
+    evaluator_hash = (fingerprint({k: rec.get(k) for k in EVALUATOR_KEYS}) if rec else
+                      fingerprint(evaluator_spec(cfg, rubric, load_template(project_path(cfg["judge_template"])))))
     _, responses = load_responses(out)
     if sample["evaluator_sha256"] != evaluator_hash or any(
             key not in responses or response_fingerprint(responses[key]) != value

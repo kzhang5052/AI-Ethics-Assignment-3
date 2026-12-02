@@ -180,12 +180,21 @@ def score_run(cfg, out, args):
     specification = evaluator_spec(cfg, rubric, template)
     evaluator_hash = fingerprint(specification)
     if args.csv_only:
-        problems = validate_run(out, cfg, rubric, template)
+        problems = validate_run(out, cfg, rubric, template, recorded=False)
         if problems:
             raise SystemExit("Cannot export stale/incomplete ratings:\n- " + "\n- ".join(problems[:20]))
         write_csv(out / "ratings.csv", list(existing.values()), rubric)
         return
 
+    stage_path = out / "judging.json"
+    if stage_path.exists() and not args.rejudge:
+        prev = json.loads(stage_path.read_text(encoding="utf-8")).get("evaluator_sha256")
+        if prev and prev != evaluator_hash:
+            raise SystemExit(
+                f"{out.name} was judged with different judge settings or a different rubric file (for example after "
+                "editing rubrics/aie_rubric.md). Judging now would re-judge every reply and cost money again.\n"
+                "Analysis does NOT need this: analyze.py, qa_check.py and make_rating_sheets.py use the rubric the "
+                "run was judged with.\nIf you really want to re-judge with the current rubric, rerun with --rejudge.")
     todo = [response for key, response in responses.items() if not response.get("error") and (
         args.rejudge or key not in existing or existing[key].get("judge_status") == "judge_error"
         or not rating_is_current(existing[key], response, evaluator_hash))]
@@ -250,7 +259,7 @@ def score_run(cfg, out, args):
         stage.update(status="interrupted" if exit_code == 130 else "failed" if exit_code else "completed",
                      finished=now_iso(), failure_reason=failure)
         write_json(out / "judging.json", stage)
-        problems = validate_run(out, cfg, rubric, template)
+        problems = validate_run(out, cfg, rubric, template, recorded=False)
         if problems and not exit_code:
             exit_code = 1
             stage.update(status="failed", failure_reason="Run incomplete or contains failed/stale ratings")

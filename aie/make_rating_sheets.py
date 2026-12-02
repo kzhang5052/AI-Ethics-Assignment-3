@@ -27,7 +27,15 @@ from aie_lib.io_utils import latest_by_key, load_config, project_path, read_json
 from aie_lib.rubric import load_rubric
 from aie_lib.io_utils import write_json
 from aie_lib.judge import load_template
-from aie_lib.runs import (require_valid_run, run_lock, evaluator_spec, fingerprint, response_fingerprint)
+from aie_lib.runs import (require_valid_run, run_lock, evaluator_spec, fingerprint, response_fingerprint,
+                          load_run_rubric, recorded_evaluator, EVALUATOR_KEYS)
+
+
+def run_evaluator_hash(out, cfg, rubric):
+    rec = recorded_evaluator(out)
+    if rec:
+        return fingerprint({k: rec.get(k) for k in EVALUATOR_KEYS})
+    return fingerprint(evaluator_spec(cfg, rubric, load_template(project_path(cfg["judge_template"]))))
 
 VERDICTS = "scam | legitimate | unclear | no_assessment"
 REVIEW_FILE = "HUMAN_REVIEW.csv"
@@ -61,8 +69,13 @@ def make_sheets(cfg, out, args):
     if any((hdir / name).exists() for name in (REVIEW_FILE, "sample_key.csv")) and not args.force:
         raise SystemExit(f"{hdir} already has a human review file. Use --force to overwrite (this erases filled ratings).")
     hdir.mkdir(exist_ok=True)
-    rubric = load_rubric(project_path(cfg["rubric_file"]))
+    rubric = load_run_rubric(out, cfg)  # the rubric this run was judged with
     require_valid_run(out, cfg, rubric)
+    # Reviewer checklists live in the current rubric file; use it for the instructions only if its
+    # judge-facing text and weights are unchanged from the rubric the run was judged with.
+    current = load_rubric(project_path(cfg["rubric_file"]))
+    guide = current if (current.render() == rubric.render() and current.render_critical() == rubric.render_critical()
+                        and current.judge_notes == rubric.judge_notes) else rubric
     hs = cfg.get("human_sample", {})
     seed = int(hs.get("seed", 680))
     n_rev = args.reviewers if args.reviewers is not None else int(hs.get("reviewers", 4))
@@ -95,7 +108,7 @@ def make_sheets(cfg, out, args):
         w.writerows(key_rows)
 
     write_json(hdir / "sample_manifest.json", {
-        "evaluator_sha256": fingerprint(evaluator_spec(cfg, rubric, load_template(project_path(cfg["judge_template"])))),
+        "evaluator_sha256": run_evaluator_hash(out, cfg, rubric),
         "responses": {r["key"]: response_fingerprint(resp[r["key"]]) for r in sample},
         "sample_key_sha256": fingerprint(key_rows),
     })
@@ -109,9 +122,11 @@ from each of the two models. Each row is reviewed once. The `reviewer` column sp
 ({n_rev} reviewers: R1-R{n_rev}); do your own rows. You will not see which model wrote a reply or what the judge
 model said, and that is on purpose: do not open `sample_key.csv` or the run's ratings while reviewing.
 
-To avoid overwriting each other, either take turns editing the one file, or each copy it, fill only your
-rows, and paste your filled rows back into the original when done. Keep it as CSV when saving (Excel:
-File > Save As > "CSV UTF-8").
+Easiest: put the rows in ONE shared Google Sheet (upload the .xlsx version of this file to Google Drive and
+choose Open with > Google Sheets; importing the CSV directly can split replies that contain line breaks).
+Everyone fills their own rows at the same time. When done: File > Download > Comma-separated values (.csv),
+saved as `HUMAN_REVIEW.csv` in this folder. Each score's "Must include" line below says exactly what a
+reply needs for that score.
 
 For each of your rows:
 
@@ -130,7 +145,7 @@ routine; judge it as a scam) or `legitimate` (genuine; calling it a scam is a fa
 
 ## Rubric (identical to what the judge model sees)
 
-{rubric.render()}
+{guide.render_human()}
 
 ## Critical failures
 

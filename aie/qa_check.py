@@ -11,7 +11,7 @@ from collections import Counter, defaultdict
 
 from aie_lib.io_utils import latest_by_key, load_config, project_path, read_jsonl, run_dir, write_text_atomic
 from aie_lib.rubric import load_rubric
-from aie_lib.runs import load_responses, run_lock, validate_run
+from aie_lib.runs import load_responses, load_run_rubric, run_lock, validate_run
 
 TRUNCATED = {"length", "max_tokens", "MAX_TOKENS", "error"}  # "error": OpenRouter provider failed mid-reply
 
@@ -20,7 +20,7 @@ def check_run(cfg, out):
     lines = [f"# QA report - run `{out.name}`", ""]
     notes = []
     try:
-        rubric = load_rubric(project_path(cfg["rubric_file"]))
+        rubric = load_run_rubric(out, cfg)  # the rubric this run was judged with
         manifest, responses = load_responses(out)
         ratings = latest_by_key(read_jsonl(out / "ratings.jsonl"))
         problems = validate_run(out, cfg, rubric)

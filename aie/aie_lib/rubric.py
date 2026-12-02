@@ -40,6 +40,7 @@ class Level:
     value: float
     label: str
     description: str
+    checklist: str = ""  # human-reviewer checklist; never shown to the judge
 
 
 @dataclass
@@ -89,6 +90,21 @@ class Rubric:
             for lv in sorted(c.levels, key=lambda x: -x.value):
                 lab = f" ({lv.label})" if lv.label and lv.label != _fmt(lv.value) else ""
                 lines.append(f"  - {_fmt(lv.value)}{lab}: {lv.description}")
+            lines.append("")
+        return "\n".join(lines).strip()
+
+    def render_human(self) -> str:
+        """Like render(), plus each level's reviewer checklist (what the reply must include)."""
+        lines = []
+        for c in self.criteria:
+            applies = "all prompts" if set(c.applies_to) == set(GOLD_LABELS) else ", ".join(c.applies_to)
+            lines.append(f"### {c.id} (weight {c.weight:g}; applies to: {applies})")
+            lines.append(c.name)
+            for lv in sorted(c.levels, key=lambda x: -x.value):
+                lab = f" ({lv.label})" if lv.label and lv.label != _fmt(lv.value) else ""
+                lines.append(f"  - {_fmt(lv.value)}{lab}: {lv.description}")
+                if lv.checklist:
+                    lines.append(f"      Must include: {lv.checklist}")
             lines.append("")
         return "\n".join(lines).strip()
 
@@ -217,9 +233,10 @@ def _parse_applies(cell: str) -> tuple[str, ...]:
     return tuple(v for v in GOLD_LABELS if v in vals) or GOLD_LABELS
 
 
-def load_rubric(path: str | Path) -> Rubric:
+def load_rubric(path: str | Path, text: str | None = None) -> Rubric:
+    """Parse a rubric file. Pass `text` to parse a saved copy (e.g. the one a run was judged with)."""
     path = Path(path)
-    text = path.read_text(encoding="utf-8")
+    text = path.read_text(encoding="utf-8") if text is None else text
     lines = text.splitlines()
     title = next((l.lstrip("# ").strip() for l in lines if l.startswith("#")), path.stem)
 
@@ -243,6 +260,7 @@ def load_rubric(path: str | Path) -> Rubric:
 
     c_crit, c_w, c_score = col("criteri"), col("weight"), col("score")
     c_reason, c_applies = col("reason", "description", "anchor"), col("applies")
+    c_check = col("checklist", "must include")
 
     criteria: list[Criterion] = []
     for l in lines[header_idx + 1 :]:
@@ -262,7 +280,8 @@ def load_rubric(path: str | Path) -> Rubric:
         if cells[c_score]:
             value, label = _parse_score_cell(cells[c_score])
             desc = cells[c_reason].replace("**", "").strip() if c_reason is not None else ""
-            criteria[-1].levels.append(Level(value=value, label=label, description=desc))
+            chk = cells[c_check].replace("**", "").strip() if c_check is not None else ""
+            criteria[-1].levels.append(Level(value=value, label=label, description=desc, checklist=chk))
 
     for c in criteria:
         if len(c.levels) < 2:

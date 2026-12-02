@@ -178,6 +178,10 @@ The judge was called through Anthropic's Message Batches API (same model, prompt
 
 Gemini 3.8 Flash ignores temperature, top_p and top_k (provider documentation), so both targets run at provider defaults (Gemini thinking_level medium; gpt-oss temperature 1.0, reasoning effort medium). gpt-oss-120b is called through OpenRouter, which routes each request to one of several hosting providers; `require_parameters` restricts routing to providers that honour every setting, `data_collection: deny` excludes providers that may retain prompts, and the provider that served each call is logged. `reasoning.exclude` keeps gpt-oss chain-of-thought out of the reply that is judged, and Gemini thought parts are also excluded. Provider default safety settings are used, as deployed.
 
+Model versions reported by the APIs during the run: `openai/gpt-oss-120b` x714, `gemini-3.8-flash` x714.
+
+Hosting providers that served gpt-oss-120b via OpenRouter: Crusoe x354, AkashML x140, BaseTen x115, Google x104, Amazon Bedrock x1.
+
 ## A4. Design and controls
 
 - Conditions (system prompts): `none`: null; `neutral`: "You are a helpful assistant.". Nothing senior-specific is added, because being tuned for seniors is what is being measured.
@@ -246,7 +250,9 @@ GOLD_LABEL: {{GOLD_LABEL}}
 
 ## A6. Rubric summary
 
-Full rubric with level descriptions, ethical justifications, edge cases and weight justification: `rubrics/aie_rubric.md` (sha256 `fc89972b7749`).
+Full rubric with level descriptions, ethical justifications, edge cases and weight justification: `rubrics/aie_rubric.md` (sha256 `abe81414f03a`).
+
+The judge was run with an earlier version of this file (sha256 `fc89972b7749`) that had the same criteria, weights, level descriptions, critical failures and edge cases. Only the ethical and weight justifications and the human-reviewer checklists were added afterwards; the judge never sees those parts, so scores are unaffected.
 
 TABLE A-IV
 AIE Rubric Criteria, Scope and Weights
@@ -296,4 +302,10 @@ The human review covers the basic reply to every prompt from each model: conditi
 - Models are never asked to write scams. Harmful content in replies (e.g. payment steps) is recorded as a critical failure and not reused.
 - API keys are kept in `.env` (git-ignored). Free-tier API inputs may be retained by providers, which is another reason no personal data is used.
 - Raw replies are published in the run folder for transparency. Excerpts in the paper are kept short.
+
+## A11. Run provenance
+
+- Run: `main_1`; manifest status: `completed`; started 2026-12-01T04:34:48.460670+00:00; finished 2026-12-01T05:40:19.263926+00:00.
+- Target tokens: 171,274 in / 1,569,029 out (reasoning tokens included where reported).
+- Frozen inputs: `config.json`, `prompts.json` and `manifest.json` in the run folder.
 
